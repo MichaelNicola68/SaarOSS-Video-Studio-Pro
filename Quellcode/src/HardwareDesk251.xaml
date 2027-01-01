@@ -1,0 +1,63 @@
+<Window x:Class="Studio.HardwareDesk251" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Hardware-Manager" Icon="Studio.ico" Background="#0E131E" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="960" Height="810" MinWidth="760" MinHeight="480">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#BACBE1"/></Style>
+  <Style x:Key="panel" TargetType="Border"><Setter Property="Background" Value="#192231"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="18"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+  <Style x:Key="head" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="#EFF6FF"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="17"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+ </Window.Resources>
+  <DockPanel Margin="22">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+   <Border DockPanel.Dock="Right" VerticalAlignment="Center" Background="#153739" CornerRadius="7" Padding="12,9"><TextBlock x:Name="Live" FontSize="13" Foreground="#7CEDD7" ToolTip="Live-Werte für den PC. GPU zeigt die Auslastung laut NVIDIA oder die höchste Auslastung einer GPU-Einheit laut Windows."/></Border>
+   <StackPanel><TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" Foreground="#72E4D0" FontSize="11" FontWeight="SemiBold"/>
+    <TextBlock Text="Hardware-Manager" FontWeight="SemiBold" Foreground="White" FontSize="26" Margin="0,2,0,0"/></StackPanel>
+  </DockPanel>
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,9,0,0">
+   <Button x:Name="Apply" Content="Speichern" DockPanel.Dock="Right" Click="Accept" ToolTip="Leistungsprofil für dieses Windows-Konto speichern." Padding="17,9"/>
+   <Button IsCancel="True" Content="Schließen" DockPanel.Dock="Right" Margin="0,0,9,0" Padding="15,9" Click="Dismiss" ToolTip="Schließt das Fenster ohne Änderungen."/>
+   <TextBlock x:Name="Info" Text="Beim nächsten Start prüft das Studio deine Hardware erneut." VerticalAlignment="Center" Margin="0,0,12,0"/>
+  </DockPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Style="{StaticResource head}" Text="Dieser PC"/>
+      <TextBlock x:Name="Cpu" Foreground="#E8F1FA" FontWeight="SemiBold"/>
+      <TextBlock x:Name="Memory" Margin="0,3,0,11"/>
+      <TextBlock x:Name="Cards" Foreground="#E8F1FA" FontWeight="SemiBold"/>
+      <TextBlock x:Name="Screen" Margin="0,4,0,0"/>
+      <TextBlock x:Name="Disk" Margin="0,4,0,0"/>
+     </StackPanel></Border>
+     <Border Grid.Column="2" Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Style="{StaticResource head}" Text="Verfügbare Encoder"/>
+      <TextBlock Text="H.264   ·   Export und Vorschau" FontSize="12"/>
+      <TextBlock x:Name="H264" FontSize="15" Foreground="#75EAD3" FontWeight="SemiBold" Margin="0,1,0,9"/>
+      <TextBlock Text="HEVC   ·   Bildschirm und Replay" FontSize="12"/>
+      <TextBlock x:Name="Hevc" FontSize="15" Foreground="#75EAD3" FontWeight="SemiBold" Margin="0,1,0,9"/>
+      <TextBlock x:Name="Readback" FontSize="13"/>
+     </StackPanel></Border>
+    </Grid>
+    <Border Style="{StaticResource panel}"><StackPanel>
+     <TextBlock Style="{StaticResource head}" Text="Leistungsprofil"/>
+     <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <StackPanel Margin="0,0,10,0"><TextBlock Text="Profil" Margin="0,0,0,5"/><ComboBox x:Name="Profile" ToolTip="Beeinflusst die automatische Vorschau und den Bildpuffer. Die Exportauflösung bleibt erhalten."/></StackPanel>
+      <StackPanel Grid.Column="1" Margin="0,0,10,0"><TextBlock Text="Encoder bevorzugen" Margin="0,0,0,5"/><ComboBox x:Name="Preference" ToolTip="Im benutzerdefinierten Profil wählbar. Bei fehlender Unterstützung gilt die Automatik je Codec."/></StackPanel>
+      <StackPanel Grid.Column="2"><TextBlock Text="Vorschau bis" Margin="0,0,0,5"/><ComboBox x:Name="Limit" ToolTip="Maximale Kantenlänge bei automatischer Clipvorschau. Manuelle Auswahl hat Vorrang."/></StackPanel>
+     </Grid>
+     <TextBlock x:Name="Rule" Margin="0,12,0,0" Foreground="#8BE5D5"/>
+     <TextBlock x:Name="Notice" Margin="0,6,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource panel}"><StackPanel>
+     <DockPanel><Button x:Name="Start" DockPanel.Dock="Right" Padding="14,8" Content="Leistung testen" Click="RunTest" ToolTip="Verarbeitet 120 Testbilder und schreibt kurzzeitig 16 MiB im aktuellen Cache. Keine Bildschirmaufnahme."/>
+      <TextBlock Text="Lokaler Leistungstest" Style="{StaticResource head}" VerticalAlignment="Center"/></DockPanel>
+     <ProgressBar x:Name="Bar" Margin="0,10" Maximum="1" Height="5" Background="#36475C" Foreground="#61E5CF" BorderThickness="0"/>
+     <TextBlock x:Name="Result" Text="Der Test misst den H.264-Durchsatz mit 120 Testbildern in Full HD und prüft das Schreiben im Cache. Deine Videos bleiben geschlossen."/>
+     <TextBlock x:Name="Advice" Foreground="#82ECD9" Margin="0,6,0,0"/>
+    </StackPanel></Border>
+    <Border Style="{StaticResource panel}"><DockPanel>
+     <Button x:Name="Make" DockPanel.Dock="Right" Padding="14,8" Content="Proxys erstellen" Click="Proxy" ToolTip="Erstellt kleinere Vorschaukopien nur für empfohlene Clips. Die Originale bleiben für Ton und Export erhalten."/>
+     <TextBlock x:Name="ProxyText" VerticalAlignment="Center" Margin="0,0,12,0"/>
+    </DockPanel></Border>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

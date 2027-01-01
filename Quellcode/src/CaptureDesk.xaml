@@ -1,0 +1,141 @@
+<Window x:Class="Studio.CaptureDesk" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Aufnahme" Icon="Studio.ico" Background="#0D121D" Foreground="#F3F7FF" FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterOwner" ShowInTaskbar="True" Width="1130" Height="805" MinWidth="885" MinHeight="585" UseLayoutRounding="True" PreviewKeyDown="Keyed" Closing="ClosingDialog">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#B4C3D9"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Topic" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#EEF5FF"/><Setter Property="FontSize" Value="15"/></Style>
+  <Style x:Key="Caption" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Margin" Value="0,10,0,5"/></Style>
+  <Style x:Key="Box" TargetType="Border"><Setter Property="CornerRadius" Value="9"/><Setter Property="Background" Value="#192130"/><Setter Property="Padding" Value="15,12"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+ </Window.Resources>
+ <Grid Margin="20,14">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14">
+   <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal">
+    <Border Background="#1B2C32" CornerRadius="6" Padding="12,6" VerticalAlignment="Center">
+     <TextBlock Text="●   Lokal" FontWeight="SemiBold" Foreground="#69E4CF"/>
+    </Border>
+    <Button Margin="10,0,0,0" x:Name="RefreshDevices" Click="RefreshClick" Content="↻   Quellen aktualisieren" ToolTip="Monitore, offene Fenster, USB-Kameras und Audiogeräte erneut suchen. Vorschau vorher stoppen."/>
+   </StackPanel>
+   <StackPanel>
+    <TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" FontSize="11" Foreground="#65E5D2" FontWeight="SemiBold"/>
+    <TextBlock Text="Aufnahme" FontWeight="SemiBold" Foreground="#F3F7FF" FontSize="25"/>
+   </StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="325"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <ScrollViewer x:Name="Sources" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="0,0,5,0">
+     <Border Style="{StaticResource Box}">
+      <StackPanel>
+       <TextBlock Style="{StaticResource Topic}" Text="Bildquelle"/>
+       <ComboBox x:Name="Kind" Margin="0,10,0,7" ToolTip="Einen Monitor, ein Fenster, einen rechteckigen Bereich oder ausschließlich Kameras aufzeichnen." AutomationProperties.Name="Bildquelle"/>
+       <ComboBox x:Name="Screen" ToolTip="Nur ein sichtbares, nicht minimiertes Fenster mit eindeutigem Titel wählen. Bei Monitoraufnahme ist alles auf diesem Bildschirm sichtbar." AutomationProperties.Name="Monitor oder Fenster"/>
+       <Button x:Name="CenterArea" Margin="0,7,0,0" Content="16:9 mittig auswählen" Click="CenterClick" ToolTip="Größten mittigen 16:9-Ausschnitt wählen. Bei 5120 × 1440 sind das 2560 × 1440 Pixel. Links und rechts außerhalb des Bereichs wird nichts aufgenommen."/>
+       <Button x:Name="DrawArea" Margin="0,7,0,0" Content="Bereich aufziehen" Click="PickArea" ToolTip="Ein Rechteck auf dem gewählten Monitor ziehen. Esc bricht die Auswahl ab."/>
+       <TextBlock x:Name="Resolution" Foreground="#72E2D6" Margin="0,7,0,0" FontSize="12"/>
+       <CheckBox x:Name="Pointer" IsChecked="True" Content="Mauszeiger aufnehmen" ToolTip="Den Mauszeiger bei der Bildschirm- oder Fensteraufnahme mit aufzeichnen."/>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource Box}">
+      <StackPanel>
+       <TextBlock Style="{StaticResource Topic}" Text="Kameras"/>
+       <StackPanel x:Name="PhoneList"/>
+       <Button Margin="0,8,0,3" x:Name="Pair" Content="+   Handy verbinden" Click="PairClick" Background="#204145" Foreground="#78EDDA" ToolTip="Bis zu zwei Android-Handys über StudioCam verbinden. Nutze das lokale WLAN oder USB-Tethering."/>
+       <StackPanel x:Name="Cameras" Margin="0,5,0,1"/>
+       <TextBlock x:Name="CameraHint" FontSize="12" Margin="0,4,0,4"/>
+       <ComboBox x:Name="CamSize" Margin="0,4,0,0" ToolTip="Für DirectShow-Kameras. Die Handyauflösung stellst du in StudioCam ein. Bei Problemen die Gerätevorgabe wählen oder die Auflösung verringern." AutomationProperties.Name="Kameraauflösung"/>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource Box}">
+      <StackPanel>
+       <TextBlock Style="{StaticResource Topic}" Text="Getrennte Tonspuren"/>
+       <TextBlock Style="{StaticResource Caption}" Text="Mikrofon"/>
+       <ComboBox x:Name="Mic" ToolTip="Die gewählte Eingangsquelle wird als eigene WAV-Datei aufgenommen. Aus lässt das Mikrofon geschlossen." AutomationProperties.Name="Mikrofon"/>
+       <TextBlock Style="{StaticResource Caption}" Text="Systemton"/>
+       <ComboBox x:Name="Loop" ToolTip="Nimmt den gesamten Ton des gewählten Wiedergabegeräts auf, einschließlich anderer Programme und Benachrichtigungen." AutomationProperties.Name="Systemton"/>
+       <TextBlock Text="Systemton enthält alle hörbaren Apps am gewählten Ausgang." FontSize="12" Margin="0,9,0,1"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+   </ScrollViewer>
+   <Grid Grid.Column="2">
+    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Background="#151C29" CornerRadius="9" Padding="12">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel Margin="3,0,3,10">
+       <TextBlock DockPanel.Dock="Right" x:Name="Timer" Text="00:00:00" FontFamily="Consolas" FontSize="22" Foreground="#EAF2FF"/>
+       <TextBlock x:Name="StateLabel" Style="{StaticResource Topic}" VerticalAlignment="Center" Text="Vorschau"/>
+      </DockPanel>
+      <Border Grid.Row="1" Background="#080D16" CornerRadius="6">
+       <Grid>
+        <Grid x:Name="Views" ClipToBounds="True"/>
+        <StackPanel x:Name="Idle" VerticalAlignment="Center" Margin="14">
+         <Viewbox Height="76" Margin="0,0,0,13">
+          <Canvas Width="116" Height="77">
+           <Path Data="M 28,8 H 12 Q 6,8 6,14 V 28 M 88,8 H 104 Q 110,8 110,14 V 28 M 6,49 V 63 Q 6,69 12,69 H 28 M 88,69 H 104 Q 110,69 110,63 V 49" Stroke="#47647B" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <Ellipse Canvas.Left="37" Canvas.Top="17.5" Width="42" Height="42" Stroke="#61E3CE" StrokeThickness="2.5"/>
+           <Ellipse Canvas.Left="45" Canvas.Top="25.5" Width="26" Height="26" Fill="#61E3CE"/>
+          </Canvas>
+         </Viewbox>
+         <TextBlock x:Name="IdleTitle" Text="Quellen prüfen" FontSize="19" FontWeight="SemiBold" Foreground="#ECF4FF" TextAlignment="Center"/>
+         <TextBlock x:Name="IdleText" Text="Die Bildvorschau startet erst nach deinem Klick." TextAlignment="Center" Margin="0,6,0,0" MaxWidth="420"/>
+        </StackPanel>
+        <Border x:Name="CountPanel" Background="#E00C1422" Visibility="Collapsed">
+         <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="Count" FontFamily="Consolas" Foreground="#7DF5DA" FontSize="66" TextAlignment="Center"/>
+          <TextBlock Text="Aufnahme beginnt gleich   ·   Esc bricht ab" TextAlignment="Center"/>
+         </StackPanel>
+        </Border>
+       </Grid>
+      </Border>
+      <StackPanel Grid.Row="2" Margin="1,9,1,1">
+       <DockPanel>
+        <Button x:Name="Watch" Content="▷   Vorschau starten" Click="WatchClick" DockPanel.Dock="Right" ToolTip="Öffnet nur die ausgewählten Bildquellen. Die Vorschau speichert keine Dateien und nimmt keinen Ton auf."/>
+        <TextBlock x:Name="Route" FontSize="12" VerticalAlignment="Center" Foreground="#8FE6DB"/>
+       </DockPanel>
+       <StackPanel x:Name="Meters"/>
+      </StackPanel>
+     </Grid>
+    </Border>
+    <Border Grid.Row="1" Style="{StaticResource Box}" Margin="0,10,0,9">
+     <StackPanel x:Name="Settings">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="1.25*"/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <TextBlock Text="Bildrate" Margin="0,0,0,5"/>
+        <ComboBox x:Name="Rate" ToolTip="Zielbildrate der Aufnahme. 60 Bilder/s brauchen mehr Leistung und ausreichend schnelle Quellen." AutomationProperties.Name="Zielbildrate"/>
+       </StackPanel>
+       <StackPanel Grid.Column="2">
+        <TextBlock Text="Countdown" Margin="0,0,0,5"/>
+        <ComboBox x:Name="Delay" ToolTip="Wartezeit vor der ersten Aufnahme und vor jedem Fortsetzen. Esc bricht den Countdown ab." AutomationProperties.Name="Countdown"/>
+       </StackPanel>
+       <StackPanel Grid.Column="4">
+        <TextBlock Text="Videoencoder" Margin="0,0,0,5"/>
+        <TextBlock x:Name="CaptureBackend251" Text="Encoder" FontWeight="SemiBold" Margin="0,6,0,0" Foreground="#7AE5D2"/>
+       </StackPanel>
+      </Grid>
+      <DockPanel Margin="0,12,0,0">
+       <Button x:Name="PathButton" DockPanel.Dock="Right" Click="ChooseFolder" Content="Ordner wählen" ToolTip="Für jede Aufnahme wird ein neuer Unterordner mit Videos, Tonspuren und einem eigenen Projekt angelegt."/>
+       <StackPanel Margin="0,0,8,0" VerticalAlignment="Center">
+        <TextBlock x:Name="Destination" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="#E0EAFB"/>
+        <TextBlock x:Name="Space" FontSize="12" Margin="0,3,0,0"/>
+       </StackPanel>
+      </DockPanel>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="1,2,1,12">
+   <CheckBox x:Name="AutoImport" IsChecked="True" DockPanel.Dock="Right" Content="In Zeitleiste übernehmen" ToolTip="Neue V1-Clips und synchronisierte Zusatzspuren an das Projekt anhängen. Die Aufnahme bleibt auch separat gespeichert."/>
+   <TextBlock x:Name="Keys" VerticalAlignment="Center" FontSize="12"/>
+  </DockPanel>
+  <DockPanel Grid.Row="3">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+    <Button x:Name="Done" Click="CloseClick" Content="Schließen" ToolTip="Aufnahmestudio schließen. Während einer Aufnahme bitte zuerst stoppen."/>
+    <Button x:Name="Hold" Click="HoldClick" Content="Ⅱ   Pause" ToolTip="Abschnitt abschließen oder mit einem neuen Abschnitt fortsetzen. Die Pause wird nicht gespeichert."/>
+    <Button x:Name="Record" Click="RecordClick" Content="●   Aufnahme starten" Padding="16,9" Background="#FA7775" Foreground="#20101A" ToolTip="Ausgewählte Bild- und Tonquellen aufnehmen. Zum Speichern stoppen. Es werden keine vorhandenen Dateien überschrieben."/>
+   </StackPanel>
+   <TextBlock x:Name="Status" VerticalAlignment="Center" Margin="0,0,12,0" MaxHeight="60"/>
+  </DockPanel>
+ </Grid>
+</Window>

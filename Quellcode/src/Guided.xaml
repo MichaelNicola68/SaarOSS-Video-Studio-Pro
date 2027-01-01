@@ -1,0 +1,98 @@
+<Window x:Class="Studio.Guided" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Geführter Einstieg" Icon="Studio.ico" Background="#0D1421" Foreground="#F2F6FB" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="948" Height="722" MinWidth="720" MinHeight="480" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#C2D0E4"/></Style>
+  <Style x:Key="title" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="22"/><Setter Property="Foreground" Value="#F6FAFF"/></Style>
+  <Style x:Key="box" TargetType="Border"><Setter Property="CornerRadius" Value="10"/><Setter Property="Padding" Value="18"/><Setter Property="Margin" Value="0,14,0,0"/><Setter Property="Background" Value="#101928"/></Style>
+  <Style x:Key="accent" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="#73E6D3"/><Setter Property="FontWeight" Value="SemiBold"/></Style>
+ </Window.Resources>
+ <Grid Margin="24,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel>
+   <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center"><TextBlock Text="VIDEO STUDIO PRO    /    1.0 RC4" Style="{StaticResource accent}" FontSize="12" HorizontalAlignment="Right"/><TextBlock Text="Lokal auf diesem PC" HorizontalAlignment="Right" Margin="0,3,0,0"/></StackPanel>
+   <Image Source="Symbol.png" Width="44" Height="44" Margin="0,0,14,0"/>
+   <StackPanel><TextBlock Text="Mein Highlight-Video" Style="{StaticResource title}" FontSize="25"/><TextBlock Text="Geführter Einstieg" FontSize="13"/></StackPanel>
+  </DockPanel>
+  <UniformGrid x:Name="Steps" Grid.Row="1" Rows="1" Margin="-3,17,-3,14"/>
+  <Border Grid.Row="2" Background="#172335" CornerRadius="13" Padding="22,18,14,16">
+   <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <Grid x:Name="Panels" Margin="0,0,10,0">
+     <StackPanel x:Name="PickPage">
+      <TextBlock Text="Mit welcher Aufnahme möchtest du starten?" Style="{StaticResource title}"/>
+      <TextBlock Margin="0,5,0,2" Text="Der Assistent erstellt einen neuen Schnitt aus einer einzelnen Originaldatei. Dein offenes Projekt bleibt erhalten."/>
+      <Border Style="{StaticResource box}">
+       <StackPanel>
+        <TextBlock Style="{StaticResource accent}" Text="ORIGINALAUFNAHME" FontSize="12"/>
+        <TextBlock x:Name="FileTitle" Style="{StaticResource title}" FontSize="17" Margin="0,5,0,3" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+        <TextBlock x:Name="FileInfo"/>
+        <WrapPanel Margin="0,13,0,0">
+         <Button x:Name="Browse" Padding="18,9" Margin="0,0,10,0" Content="Datei auswählen …"/>
+         <Button x:Name="UseClip" Padding="18,9" Content="Original des gewählten Clips"/>
+        </WrapPanel>
+       </StackPanel>
+      </Border>
+      <Border x:Name="ShortcutPanel" Style="{StaticResource box}" Background="#123336">
+       <DockPanel>
+        <Button x:Name="DirectBtn" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0" Padding="14,10" Content="Zum Smart Encoder  →"/>
+        <StackPanel><TextBlock Style="{StaticResource accent}" Text="Dein Schnitt ist schon fertig?"/><TextBlock x:Name="Existing" Margin="0,5,0,0"/></StackPanel>
+       </DockPanel>
+      </Border>
+     </StackPanel>
+     <StackPanel x:Name="ScanPage" Visibility="Collapsed">
+      <TextBlock Text="Beste Szenen finden" Style="{StaticResource title}"/>
+      <TextBlock Margin="0,6,0,2" Text="Wähle dein Spiel. Bei „Battlefield 6“ kannst du gezielt nach Gefechten suchen."/>
+      <Border Style="{StaticResource box}">
+       <StackPanel>
+        <TextBlock Text="Spielprofil" Style="{StaticResource accent}"/>
+        <ComboBox x:Name="Profile" Margin="0,7,0,15" Padding="8,7" AutomationProperties.Name="Spielprofil"/>
+        <StackPanel x:Name="BFOptions" Visibility="Collapsed">
+         <WrapPanel>
+          <CheckBox x:Name="BattleMode" IsChecked="True" Margin="0,0,22,9" Foreground="#7FEBDA" Content="Gefechte erkennen" ToolTip="Sucht Hinweise auf Punkte, Abschüsse, Beschuss und Rangaufstiege. Ohne Haken bleibt die bisherige Bewegungssuche aktiv."/>
+          <CheckBox x:Name="UseSound" IsChecked="True" Foreground="#ECF4FF" Margin="0,0,0,9" Content="Spielton auswerten" ToolTip="Sucht auf der ersten Tonspur nach Schuss- und Explosionsgeräuschen. Musik und Sprache können die Erkennung beeinflussen."/>
+         </WrapPanel>
+         <TextBlock FontSize="13" Margin="0,0,0,12" Text="Die Suche schätzt Gefechte anhand von Punkten, Abschusssymbolen, Beschuss und Rangaufstiegen. Das Standard-HUD von Battlefield 6 liefert die besten Hinweise."/>
+        </StackPanel>
+        <DockPanel Margin="0,3,0,7"><TextBlock DockPanel.Dock="Right" x:Name="Percent" Style="{StaticResource accent}"/><TextBlock x:Name="ScanText"/></DockPanel>
+        <ProgressBar x:Name="Meter" Height="7" Foreground="#66E3CC" Background="#34465E" BorderThickness="0" Maximum="1"/>
+       </StackPanel>
+      </Border>
+      <TextBlock Margin="0,18,0,6" Style="{StaticResource accent}" Text="Was passiert mit dem Ton?"/>
+      <TextBlock x:Name="SoundHelp"/>
+      <Button x:Name="Skip" HorizontalAlignment="Left" Content="Ganze Aufnahme ohne Suche verwenden" Margin="0,15,0,0" Padding="12,8"/>
+     </StackPanel>
+     <StackPanel x:Name="CutPage" Visibility="Collapsed">
+      <DockPanel><TextBlock x:Name="Found" Style="{StaticResource accent}" DockPanel.Dock="Right" VerticalAlignment="Center"/><TextBlock Text="Schnitt zusammenstellen" Style="{StaticResource title}"/></DockPanel>
+      <Grid Margin="0,12,0,0">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="1.15*"/><ColumnDefinition Width="1.5*"/><ColumnDefinition Width="1.2*"/></Grid.ColumnDefinitions>
+       <StackPanel Margin="0,0,12,0"><TextBlock Text="Filmlänge bis zu"/><ComboBox x:Name="LengthChoice" Margin="0,5,0,0" Padding="6,6" AutomationProperties.Name="Maximale Filmlänge"/></StackPanel>
+       <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="Schnittart"/><ComboBox x:Name="StyleChoice" Margin="0,5,0,0" Padding="6,6" AutomationProperties.Name="Schnittart"/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Anfang auslassen"/><ComboBox x:Name="Intro" Margin="0,5,0,0" Padding="6,6" AutomationProperties.Name="Anfang auslassen"/></StackPanel>
+      </Grid>
+      <Grid x:Name="BattleTools" Margin="0,12,0,0" Visibility="Collapsed">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="1*"/><ColumnDefinition Width="1*"/><ColumnDefinition Width="1.85*"/></Grid.ColumnDefinitions>
+       <StackPanel Margin="0,0,12,0"><TextBlock Text="Vorlauf"/><ComboBox x:Name="Before" Margin="0,5,0,0" Padding="6,6" AutomationProperties.Name="Vorlauf" ToolTip="Zusätzliche Sekunden vor dem Ereignis. Die Auswahl wird sofort aktualisiert."/></StackPanel>
+       <StackPanel Grid.Column="1" Margin="0,0,12,0"><TextBlock Text="Nachlauf"/><ComboBox x:Name="After" Margin="0,5,0,0" Padding="6,6" AutomationProperties.Name="Nachlauf" ToolTip="Zusätzliche Sekunden nach dem Ereignis. Grenzen und Pausen können die Zeit kürzen."/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Optional mit LM Studio"/><Button x:Name="GemmaBtn" Content="Mit Gemma prüfen …" Padding="6,6" Margin="0,5,0,0" ToolTip="Nach Bestätigung bis zu sechs Einzelbilder lokal bewerten. Kein Ton, keine Dateipfade."/></StackPanel>
+      </Grid>
+      <Border Style="{StaticResource box}" Padding="15,12">
+       <StackPanel>
+        <TextBlock x:Name="Stats" Style="{StaticResource accent}" FontSize="17"/>
+        <TextBlock x:Name="BattleSummary" Foreground="#87C9FD" Margin="0,6,0,0" Visibility="Collapsed"/>
+        <TextBlock x:Name="Hint" Margin="0,6,0,4"/>
+        <Grid Margin="0,10,0,0" Height="24" ClipToBounds="True"><Border Background="#27364D" CornerRadius="3"/><Canvas x:Name="Strip" Background="Transparent"/></Grid>
+        <DockPanel Margin="0,4,0,0"><TextBlock x:Name="EndLabel" DockPanel.Dock="Right"/><TextBlock Text="00:00     ·     Türkis zeigt die gewählten Teile der Aufnahme" FontSize="12"/></DockPanel>
+       </StackPanel>
+      </Border>
+      <TextBlock Text="Der Entwurf öffnet sich in einem neuen Reiter. Schau ihn dir dort mit Ton an. Zum Export klickst du wieder auf „Geführter Einstieg“ und dann auf „Zum Smart Encoder“." Margin="0,13,0,0"/>
+     </StackPanel>
+    </Grid>
+   </ScrollViewer>
+  </Border>
+  <Grid Grid.Row="3" Margin="0,16,0,0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <Button x:Name="Back" Padding="16,10" VerticalAlignment="Center" MinWidth="90"/>
+   <TextBlock Grid.Column="1" x:Name="Notice" Margin="16,0" VerticalAlignment="Center" FontSize="13" AutomationProperties.LiveSetting="Polite"/>
+   <Button Grid.Column="2" x:Name="Go" Padding="18,12" MinWidth="195" VerticalAlignment="Center" IsDefault="True"/>
+  </Grid>
+ </Grid>
+</Window>

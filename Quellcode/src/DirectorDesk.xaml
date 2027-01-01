@@ -1,0 +1,100 @@
+<Window x:Class="Studio.DirectorDesk" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Mehrkamera-Schnitt" Icon="Studio.ico" Background="#0D111B" Foreground="#F3F7FF" FontFamily="Segoe UI" FontSize="13" WindowStartupLocation="CenterOwner" Width="1240" Height="864" MinWidth="940" MinHeight="620" PreviewKeyDown="Keyed" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#C0CDE1"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style x:Key="Topic" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#F2F6FC"/><Setter Property="FontSize" Value="15"/></Style>
+  <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="#77E2D3"/><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="0,14,0,7"/></Style>
+  <Style x:Key="Box" TargetType="Border"><Setter Property="Background" Value="#191F2D"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="14,11"/></Style>
+ </Window.Resources>
+ <DockPanel Margin="18,14">
+  <DockPanel DockPanel.Dock="Top" Margin="2,0,0,12">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+    <Button Content="↶   Zurück" x:Name="UndoEdit" Click="History" ToolTip="Letzten Schritt im Mehrkamera-Schnitt zurücknehmen. Strg+Z"/>
+    <Button Content="↷" x:Name="RedoEdit" Click="History" ToolTip="Rückgängig gemachten Schritt wiederholen. Strg+Y"/>
+    <Button Content="Abbrechen" Margin="18,0,6,0" IsCancel="True" ToolTip="Änderungen an dieser Schnittfassung verwerfen. Bereits gespeicherte Vorlagen bleiben erhalten."/>
+    <Button Content="Übernehmen" Background="#67E2CE" Foreground="#0E2829" Padding="17,8" Click="Apply" x:Name="Accept" ToolTip="Alle Änderungen als einen rückgängig machbaren Schritt in das Projekt übernehmen."/>
+   </StackPanel>
+   <StackPanel><TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" FontWeight="SemiBold" Foreground="#67E2CE" FontSize="11"/>
+    <TextBlock Text="Mehrkamera-Schnitt" FontSize="23" FontWeight="SemiBold" Foreground="#F4F7FF"/></StackPanel>
+  </DockPanel>
+  <TextBlock x:Name="Status" DockPanel.Dock="Bottom" Margin="4,9,0,0" MaxHeight="42"/>
+  <Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="10"/><ColumnDefinition Width="298"/></Grid.ColumnDefinitions>
+   <Grid>
+    <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="10"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Border Style="{StaticResource Box}">
+     <Grid>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="0.35*" MinHeight="82" MaxHeight="151"/></Grid.RowDefinitions>
+      <DockPanel Margin="0,0,0,9">
+       <TextBlock DockPanel.Dock="Right" FontSize="12" Text="Quellvorschau   ·   ohne Ton" Foreground="#9DADC6"/>
+       <TextBlock x:Name="Active" Foreground="#7FE9D8" Style="{StaticResource Topic}"/>
+      </DockPanel>
+      <Border Grid.Row="1" Background="#080B12" CornerRadius="5">
+       <Viewbox Stretch="Uniform"><Canvas x:Name="CanvasView" ClipToBounds="True" Background="Black" Width="800" Height="450"/></Viewbox>
+      </Border>
+      <DockPanel Grid.Row="2" Margin="0,10,0,8"><TextBlock DockPanel.Dock="Right" Text="Klick oder Taste setzt einen Wechsel" FontSize="12"/><TextBlock Text="Perspektiven" Style="{StaticResource Topic}"/></DockPanel>
+      <UniformGrid x:Name="Tiles" Grid.Row="3" Rows="1"/>
+     </Grid>
+    </Border>
+    <Border Grid.Row="2" Style="{StaticResource Box}">
+     <StackPanel>
+      <DockPanel>
+       <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <TextBlock Text="Übergang" Margin="0,0,7,0"/>
+        <ComboBox x:Name="Blend" Width="154" ToolTip="Dauer für den nächsten Kamerawechsel. An einer bestehenden Marke ändert die Auswahl deren Übergang. Der Ton läuft weiter."/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal">
+        <Button Content="◀│" Padding="7,5" Click="StepBack" ToolTip="Ein Bild zurück. Pfeil links."/>
+        <Button Content="▶" Width="48" Padding="7,5" x:Name="Play" Background="#67E2CE" Foreground="#0A1D22" Click="Toggle" ToolTip="Quellvideos ohne Ton durchlaufen lassen oder pausieren. Leertaste."/>
+        <Button Content="│▶" Padding="7,5" Click="StepNext" ToolTip="Ein Bild vor. Pfeil rechts."/>
+        <TextBlock x:Name="Stamp" FontSize="13" FontFamily="Consolas" Margin="10,0,0,0" Foreground="#EAF5FF"/>
+       </StackPanel>
+      </DockPanel>
+      <Slider x:Name="Seek" Margin="1,8,1,1" ToolTip="Zeitpunkt wählen. Mit Pfeil links oder rechts bildweise vorgehen."/>
+      <Canvas Background="#101521" Height="29" ClipToBounds="True" x:Name="Bar" SizeChanged="BarSize" MouseLeftButtonDown="SeekBar" Cursor="Hand" ToolTip="Eine Kameramarke anklicken, um sie zu bearbeiten. Klick auf eine freie Stelle setzt den Abspielkopf."/>
+      <DockPanel Margin="0,8,0,0">
+       <Button DockPanel.Dock="Right" Padding="8,5" x:Name="Erase" Click="Remove" Content="Marke löschen" ToolTip="Den markierten Wechsel entfernen. Entf löscht nur eine Marke an der aktuellen Position."/>
+       <Button DockPanel.Dock="Right" Content="›" Click="Following" ToolTip="Zum nächsten Wechsel springen."/>
+       <Button DockPanel.Dock="Right" Content="‹" Click="Previous" ToolTip="Zum vorherigen Wechsel springen."/>
+       <TextBlock x:Name="Summary" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Margin="1,0,4,0"/>
+      </DockPanel>
+     </StackPanel>
+    </Border>
+   </Grid>
+   <Border Grid.Column="2" Style="{StaticResource Box}" Padding="14,11,6,11">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <StackPanel Margin="0,0,8,0">
+      <TextBlock Text="Bild im Bild" Style="{StaticResource Topic}"/>
+      <Button x:Name="LayoutBtn" Click="UseLayout" Content="0    Alle Einblendungen zeigen" Background="#234844" Foreground="#79EFDD" Margin="0,8,0,6" ToolTip="Ab dieser Stelle zum Bild-im-Bild-Layout zurückkehren. Taste 0."/>
+      <TextBlock Text="Form und Greenscreen gelten für Einblendungen. Die Einzelansicht zeigt die volle Kamera." FontSize="12"/>
+      <StackPanel x:Name="Settings">
+       <TextBlock Text="KAMERASPUR" Style="{StaticResource Section}"/>
+       <ComboBox x:Name="EditCam" ToolTip="Eine Videospur zum Gestalten auswählen. Die Auswahl setzt keinen Schnitt."/>
+       <TextBlock x:Name="EditHint" Margin="0,5,0,0" FontSize="12" Foreground="#FFC374"/>
+       <ComboBox x:Name="Shape" Margin="0,7,0,0" ToolTip="Rechteckig, mit abgerundeten Ecken oder kreisrund mit mittigem Zuschnitt."/>
+       <TextBlock x:Name="SizeLabel" Margin="0,9,0,0"/><Slider x:Name="SizeBar" Minimum="1" Maximum="100" ToolTip="Startbreite in Prozent. Platz für den Zoom wird berücksichtigt."/>
+       <UniformGrid Columns="2" Margin="0,6,0,0"><StackPanel Margin="0,0,7,0"><TextBlock Text="Horizontal"/><Slider x:Name="PosX" Maximum="100" ToolTip="Horizontal zwischen linkem und rechtem Bildrand positionieren."/></StackPanel><StackPanel Margin="7,0,0,0"><TextBlock Text="Vertikal"/><Slider x:Name="PosY" Maximum="100" ToolTip="Vertikal zwischen oberem und unterem Bildrand positionieren."/></StackPanel></UniformGrid>
+       <TextBlock x:Name="ZoomLabel" Margin="0,7,0,0"/><Slider x:Name="Zoom" Maximum="100" ToolTip="Die Einblendung in der ersten Sekunde um bis zu 100 % vergrößern. Danach bleibt die Endgröße erhalten."/>
+       <TextBlock x:Name="OpacityLabel" Margin="0,7,0,0"/><Slider x:Name="OpacityBar" Maximum="100" ToolTip="Deckkraft der Kamera und ihres Rahmens. 0 % macht sie durchsichtig."/>
+       <TextBlock Text="RAHMEN UND SCHATTEN" Style="{StaticResource Section}"/>
+       <DockPanel><Button DockPanel.Dock="Right" x:Name="Ink" Width="44" Click="PickColor" ToolTip="Rahmenfarbe auswählen."/><TextBlock x:Name="EdgeLabel"/></DockPanel>
+       <Slider x:Name="Edge" Maximum="12" ToolTip="Rahmenbreite als Anteil der kürzeren Seite. 0 schaltet den Rahmen aus."/>
+       <CheckBox x:Name="Shadow" Content="Weicher Schatten" ToolTip="Dunklen Schatten außerhalb der Einblendung zeichnen."/>
+       <TextBlock Text="GREENSCREEN" Style="{StaticResource Section}"/>
+       <DockPanel><Button DockPanel.Dock="Right" x:Name="Green" Click="PickColor" Width="44" ToolTip="Hintergrundfarbe wählen, etwa Grün oder Blau."/><CheckBox x:Name="UseKey" Content="Farbe entfernen" ToolTip="Eine einfarbige Fläche transparent machen. Gleichfarbige Kleidung wird ebenfalls durchsichtig."/></DockPanel>
+       <StackPanel x:Name="KeyBox">
+        <Button x:Name="Dropper" Content="Pipette aus Kamerabild" Margin="0,5,0,0" Click="PickPixel" ToolTip="Danach im kleinen Kamerabild links den Hintergrund anklicken."/>
+        <TextBlock x:Name="TolLabel" Margin="0,7,0,0"/><Slider x:Name="Tolerance" Minimum="1" Maximum="80" ToolTip="Bei höherer Toleranz werden mehr ähnliche Farben entfernt."/>
+        <TextBlock x:Name="SoftLabel" Margin="0,6,0,0"/><Slider x:Name="Soft" Maximum="50" ToolTip="Die Grenze zwischen Hintergrund und Motiv glätten."/>
+       </StackPanel>
+       <TextBlock Text="EIGENE VORLAGEN" Style="{StaticResource Section}"/>
+       <DockPanel><Button DockPanel.Dock="Right" Content="Laden" Click="RestoreStyle" ToolTip="Gestaltung und Position auf die gewählte Spur anwenden."/><ComboBox x:Name="Presets" ToolTip="Eine lokal gespeicherte Kameravorlage wählen."/></DockPanel>
+       <DockPanel Margin="0,6,0,0"><Button DockPanel.Dock="Right" Content="Sichern" Click="SaveStyle" ToolTip="Neue Vorlage ohne Videos, Ton oder persönliche Dateipfade speichern. Kein Überschreiben."/><TextBox x:Name="PresetName" MaxLength="55" ToolTip="Namen für die neue Vorlage eingeben."/></DockPanel>
+       <Button Margin="0,9,0,4" Click="ResetStyle" Content="Gestaltung zurücksetzen" ToolTip="Form, Farben, Deckkraft und Zoom zurücksetzen. Position und Breite bleiben erhalten."/>
+      </StackPanel>
+     </StackPanel>
+    </ScrollViewer>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>

@@ -1,0 +1,125 @@
+<Window x:Class="Studio.AssistantDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Schnittassistent" Icon="Studio.ico" Background="#101520" Foreground="#F3F7FF" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="956" Height="806" MinWidth="735" MinHeight="525" UseLayoutRounding="True" PreviewKeyDown="Keyed" Closing="ClosingDialog">
+ <Window.Resources>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#BBC9DD"/>
+  </Style>
+  <Style x:Key="Topic" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#F1F6FF"/><Setter Property="FontSize" Value="16"/>
+  </Style>
+  <Style x:Key="Panel" TargetType="Border"><Setter Property="Padding" Value="16,14"/><Setter Property="Background" Value="#1B2332"/><Setter Property="CornerRadius" Value="9"/></Style>
+ </Window.Resources>
+ <Grid Margin="24,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,12">
+   <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+    <TextBlock Text="●   Lokal auf diesem PC" Foreground="#6AEAD5" HorizontalAlignment="Right"/>
+    <TextBlock x:Name="Source" FontSize="12" Margin="0,4,0,0" HorizontalAlignment="Right"/>
+   </StackPanel>
+   <StackPanel>
+    <TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" FontSize="11" Foreground="#65E5D2" FontWeight="SemiBold"/>
+    <TextBlock Text="Schnittassistent" FontWeight="SemiBold" Foreground="#F3F7FF" FontSize="26"/>
+   </StackPanel>
+  </DockPanel>
+  <ScrollViewer Grid.Row="1" x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <StackPanel Margin="0,0,6,0">
+    <Border Style="{StaticResource Panel}">
+     <StackPanel>
+      <DockPanel>
+       <TextBlock Text="Was soll ich für dich bearbeiten?" Style="{StaticResource Topic}"/>
+      </DockPanel>
+      <TextBox x:Name="Prompt" MaxLength="650" Height="65" TextWrapping="Wrap" AcceptsReturn="True" Padding="10,8" Margin="0,9,0,9" FontSize="15" VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" TextChanged="PromptChanged" AutomationProperties.Name="Schnittauftrag" ToolTip="Schreibe einen Auftrag für die Hauptspur. Strg+Enter startet die Analyse. Es wird keine Datei gespeichert."/>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="AnalyzeBtn" Content="Lokal prüfen" Click="Analyze" ToolTip="Den Auftrag prüfen und auf Wunsch alle V1-Clips lokal analysieren. Der Schnitt bleibt zunächst unverändert.   Strg+Enter"/>
+       <WrapPanel x:Name="Templates" VerticalAlignment="Center">
+        <Button Tag="0" Content="Pausen + YouTube" Click="Fill" ToolTip="Beispiel für ruhige Stellen, weiche Übergänge und 1440p in das Eingabefeld setzen."/>
+        <Button Tag="1" Content="Gaming" Click="Fill" ToolTip="Beispiel für Wischen, 1440p und CQ 16 einsetzen."/>
+        <Button Content="Gaming-Assistent 2.0 …" Click="OpenGameScan23" Background="#20474B" Foreground="#8EF1DC" ToolTip="Öffnet die lokale Suche nach Spielpausen und Highlights. Der bisherige Entwurf wird geschlossen."/>
+       <Button Tag="2" Content="Kino" Click="Fill" ToolTip="Beispiel für den Kinoeffekt, Blenden durch Schwarz und Full HD einsetzen."/>
+       </WrapPanel>
+      </DockPanel>
+     </StackPanel>
+    </Border>
+    <Border Style="{StaticResource Panel}" Margin="0,10,0,0" Background="#201F36" x:Name="ChatPanel">
+     <StackPanel>
+      <DockPanel>
+       <TextBlock Text="Optional   ·   ohne API-Schlüssel" DockPanel.Dock="Right" FontSize="12" Foreground="#C3B4F5" VerticalAlignment="Center"/>
+       <TextBlock Text="Mit Copilot oder ChatGPT planen" Style="{StaticResource Topic}"/>
+      </DockPanel>
+      <WrapPanel Margin="0,9,0,6">
+       <Button Content="1   Auftrag kopieren" x:Name="CopyBtn" Click="CopyRequest" Background="#393451" ToolTip="Deinen Text und die Anleitung für das Antwortformat in die Windows-Zwischenablage kopieren. Es werden keine Projektdaten ergänzt."/>
+       <Button Content="2   Copilot öffnen  ↗" Click="OpenCopilot" Background="#393451" ToolTip="Öffnet Microsoft Copilot entsprechend deiner Auswahl. Dort selbst den Auftrag mit Strg+V einfügen und absenden."/>
+       <Button Content="oder ChatGPT  ↗" Click="OpenChat" Background="#393451" ToolTip="Öffnet ChatGPT entsprechend deiner Auswahl. Das Studio überträgt keinen Auftrag."/>
+       <Button Content="3   Antwort einfügen" x:Name="ImportBtn" Click="PasteResponse" Background="#413661" Foreground="#E8DFFF" ToolTip="Die kopierte SAAROSS1-Zeile aus der Zwischenablage lesen und lokal prüfen. Änderungen erst mit Übernehmen."/>
+      </WrapPanel>
+      <CheckBox x:Name="PreferApp23" Content="Windows-App bevorzugen   ·   bei Bedarf im Browser öffnen" Click="ChangeApp23" ToolTip="Haken entfernen, um immer den Standardbrowser zu verwenden. Die Auswahl wird auf diesem PC gespeichert." Margin="0,3,0,6"/>
+      <TextBlock FontSize="12" Text="Auftrag selbst mit Strg+V einfügen und senden. Danach die Antwortzeile ab SAAROSS1 hier einfügen."/>
+     </StackPanel>
+    </Border>
+
+    <TextBlock x:Name="Status" Margin="2,10,0,10" Foreground="#7FECD8" FontSize="13"/>
+    <Grid x:Name="Review" Visibility="Collapsed">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.06*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+     <Border Style="{StaticResource Panel}">
+      <StackPanel>
+       <TextBlock Text="Schnittvorschläge" Style="{StaticResource Topic}"/>
+       <TextBlock x:Name="Explanation" Margin="0,5,0,8" FontSize="13"/>
+       <StackPanel x:Name="Cuts"/>
+      </StackPanel>
+     </Border>
+     <Border Grid.Column="2" Style="{StaticResource Panel}" VerticalAlignment="Top">
+      <StackPanel>
+       <TextBlock Text="Übergänge, Bild und Ausgabe" Style="{StaticResource Topic}" Margin="0,0,0,5"/>
+       <StackPanel x:Name="Options"/>
+       <Border Height="1" Background="#354155" Margin="0,10,0,10"/>
+       <TextBlock x:Name="Output" FontWeight="SemiBold" Foreground="#74EBDA"/>
+       <TextBlock x:Name="Notes" Margin="0,6,0,0" FontSize="13"/>
+      </StackPanel>
+     </Border>
+    </Grid>
+    <Border x:Name="Intro" Style="{StaticResource Panel}">
+     <StackPanel>
+      <TextBlock Text="So prüfst du den Vorschlag" Style="{StaticResource Topic}"/>
+      <TextBlock Margin="0,9,0,0" Text="Das Studio sucht auf V1 nach wenig Bewegung und sehr leisem Originalton. Auch ein Menü oder ein wichtiges Standbild kann darunter sein. Wähle die Stellen, die du wirklich kürzen möchtest, einzeln aus."/>
+      <TextBlock Margin="0,10,0,0" Text="Mögliche Wünsche sind Pausen, Überblenden, Wischen, durch Schwarz, Kino, Schwarzweiß, Sepia, 720p, Full HD, 1440p, 4K sowie CQ 14, 16, 18 oder 23."/>
+      <TextBlock Margin="0,10,0,0" Text="„Lokal prüfen“ erkennt feste Begriffe ohne Internet. Für frei formulierte Wünsche kannst du oben einen Chat öffnen. Das Studio sendet keine Daten an den Chat und exportiert erst nach deinem Klick auf „Exportieren“."/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+  </ScrollViewer>
+  <Border Grid.Row="2" x:Name="ScanPanel" Visibility="Collapsed" Style="{StaticResource Panel}" Margin="0,8,0,0" Background="#182836" BorderBrush="#2C4F58" BorderThickness="1">
+   <StackPanel>
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Right" x:Name="Percent" Foreground="#7CF0D8" FontWeight="SemiBold" FontSize="23" VerticalAlignment="Center"/>
+     <StackPanel>
+      <TextBlock x:Name="Phase" Style="{StaticResource Topic}"/>
+      <TextBlock x:Name="PositionText" Margin="0,3,0,0" FontSize="13" Foreground="#BAD2E8"/>
+     </StackPanel>
+    </DockPanel>
+    <ProgressBar x:Name="BusyBar" Minimum="0" Maximum="100" Height="12" Margin="0,12,0,10" Foreground="#64E4CF" Background="#34495F" BorderThickness="0" AutomationProperties.Name="Geprüfter Anteil der Bild- und Tonabschnitte" ToolTip="Gesamter geprüfter Anteil. Bild und Ton zählen als getrennte Durchläufe. Die Dauer der Durchläufe kann unterschiedlich sein.">
+     <ProgressBar.Template><ControlTemplate TargetType="ProgressBar">
+      <Grid><Border x:Name="PART_Track" CornerRadius="5" Background="{TemplateBinding Background}"/><Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" CornerRadius="5"/></Grid>
+     </ControlTemplate></ProgressBar.Template>
+    </ProgressBar>
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Right" x:Name="Elapsed" FontSize="13" Foreground="#DAEAF8"/>
+     <TextBlock x:Name="ScanHint" FontSize="13"/>
+    </DockPanel>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" x:Name="ResultPanel" Visibility="Collapsed" Background="#183238" BorderBrush="#2D545B" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,9,0,0">
+   <StackPanel>
+    <TextBlock x:Name="Outcome" FontSize="16" FontWeight="SemiBold" Foreground="#7CECD6"/>
+    <TextBlock x:Name="NextStep" FontSize="14" Foreground="#E1F2F4" Margin="0,4,0,0"/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="3" Margin="0,15,0,0">
+   <Button DockPanel.Dock="Right" x:Name="Apply" Content="Übernehmen" ToolTip="Alle ausgewählten Änderungen gemeinsam anwenden. Mit Strg+Z machst du sie in einem Schritt rückgängig." Click="Accept" IsEnabled="False"/>
+   <Button DockPanel.Dock="Right" x:Name="CancelBtn" Click="Cancel" Content="Schließen" ToolTip="Analyse abbrechen oder ohne Änderung zum Editor zurückkehren.   Esc"/>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock x:Name="Totals" FontSize="16" FontWeight="SemiBold" Foreground="White"/>
+    <TextBlock Text="Originaldateien bleiben erhalten.   ·   Strg+Z macht den Schnitt rückgängig." FontSize="12" Margin="0,3,4,0"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

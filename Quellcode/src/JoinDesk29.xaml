@@ -1,0 +1,84 @@
+<Window x:Class="Studio.JoinDesk29" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Übergangsstudio" Icon="Studio.ico" Background="#0E131E" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="1370" Height="835" MinWidth="940" MinHeight="585" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#C0CDE0"/></Style>
+  <Style x:Key="head" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="17"/><Setter Property="Foreground" Value="#F3F6FF"/></Style>
+  <Style x:Key="card" TargetType="Border"><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="15"/><Setter Property="Background" Value="#192130"/></Style>
+  <Style x:Key="label" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Margin" Value="0,12,0,6"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Foreground" Value="#FFFFFF"/><Setter Property="Background" Value="#0F1622"/><Setter Property="BorderBrush" Value="#3A465A"/><Setter Property="Padding" Value="8,6"/><Setter Property="CaretBrush" Value="White"/></Style>
+ </Window.Resources>
+ <Grid Margin="18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14">
+   <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Orientation="Horizontal">
+    <TextBlock Text="Schnitt auf V1" VerticalAlignment="Center" Margin="0,0,10,0"/>
+    <ComboBox x:Name="Target" Width="239" ToolTip="Schnitt zwischen zwei benachbarten Clips wählen. Beim Wechsel wird der Entwurf für den vorherigen Schnitt verworfen."/>
+   </StackPanel>
+   <StackPanel><TextBlock Text="SAAROSS     /     VIDEO STUDIO PRO" Foreground="#74E5D2" FontWeight="SemiBold" FontSize="11"/>
+    <TextBlock Text="Übergangsstudio" Style="{StaticResource head}" FontSize="25"/></StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="1.08*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource card}"><Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid Margin="0,0,0,9">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="Query" MaxLength="55" ToolTip="Übergänge nach Namen oder Beschreibung suchen."/>
+     <TextBlock Text="Suchen …" Margin="10,0" VerticalAlignment="Center" IsHitTestVisible="False" x:Name="Hint"/>
+     <Button x:Name="Reset" Content="×" Grid.Column="1" ToolTip="Suche und Filter zurücksetzen." Padding="10,4" Margin="4,0,9,0"/>
+     <ComboBox x:Name="Category" Grid.Column="2" ToolTip="Auswahl auf eine Gruppe einschränken."/>
+     <CheckBox x:Name="Stars" Grid.Column="3" Content="★ Favoriten" VerticalAlignment="Center" Margin="10,0,0,0" ToolTip="Nur deine lokal gespeicherten Favoriten anzeigen."/>
+    </Grid>
+    <UniformGrid Grid.Row="1" Rows="3" Columns="3" x:Name="Tiles" Margin="-4,0"/>
+    <TextBlock Grid.Row="1" x:Name="Empty" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30"/>
+    <DockPanel Grid.Row="2" Margin="0,9,0,0">
+     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+      <Button x:Name="Prev" Content="‹" FontSize="18" Padding="12,1,12,4" ToolTip="Vorherige Seite"/>
+      <TextBlock x:Name="Pages" VerticalAlignment="Center" Margin="8,0"/>
+      <Button x:Name="Next" Content="›" FontSize="18" Padding="12,1,12,4" ToolTip="Nächste Seite"/>
+     </StackPanel>
+     <TextBlock x:Name="Count" VerticalAlignment="Center" Foreground="#79DFD1"/>
+    </DockPanel>
+   </Grid></Border>
+   <Border Grid.Column="2" Style="{StaticResource card}">
+    <Grid>
+     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <DockPanel Margin="0,0,0,10">
+      <TextBlock x:Name="Mode" VerticalAlignment="Center" DockPanel.Dock="Right" Foreground="#70E6CF" FontSize="12"/>
+      <TextBlock x:Name="Heading" Style="{StaticResource head}"/>
+     </DockPanel>
+     <Border Grid.Row="1" Background="#080D16" CornerRadius="6"><Image x:Name="Screen" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/></Border>
+     <StackPanel Grid.Row="2">
+      <Slider x:Name="Progress" Minimum="0" Maximum="1" Margin="0,8,0,6" ToolTip="Zum Prüfen eines Einzelbilds ziehen. Die Vorschau pausiert."/>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="Try" Background="#214541" Foreground="#80F8DF" Content="Mit V1 testen" ToolTip="Zeigt die zwei Clips an diesem Schnitt mit dem gewählten Übergang. Ohne Ton, Titel und Zusatzspuren. Das Projekt bleibt unverändert."/>
+       <Button x:Name="Play" Content="Ⅱ" Width="46" ToolTip="Alle Animationen pausieren oder fortsetzen."/>
+       <Button x:Name="Restart" Content="↺" Width="41" ToolTip="Vorschau von vorn abspielen."/>
+       <ComboBox x:Name="Speed" Width="74" Margin="5,0" ToolTip="Vorschautempo einstellen. Die Dauer im Projekt bleibt gleich."/>
+       <TextBlock x:Name="Stamp" TextAlignment="Center" VerticalAlignment="Center" FontFamily="Consolas" FontSize="12" Foreground="#85E9D7"/>
+      </DockPanel>
+      <TextBlock x:Name="Description" Margin="0,10,0,0" MinHeight="38" FontSize="13"/>
+      <Border BorderBrush="#354354" BorderThickness="0,1,0,0" Margin="0,6,0,0" Padding="0,9,0,0">
+       <StackPanel>
+        <DockPanel><TextBlock x:Name="Value" DockPanel.Dock="Right" Foreground="#77F0D8" FontWeight="SemiBold"/><TextBlock Text="Dauer des Übergangs" FontWeight="SemiBold" Foreground="#F6FAFF"/></DockPanel>
+        <Grid Margin="0,4,0,2"><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <Button Content="−" x:Name="Minus" ToolTip="Ein Bild kürzer" Padding="10,3"/>
+         <Slider x:Name="Duration" Grid.Column="1" Margin="8,0" TickFrequency="1" IsSnapToTickEnabled="True" ToolTip="Dauer bildgenau festlegen. Beide Clips begrenzen die Überlappung."/>
+         <Button Grid.Column="2" Content="+" x:Name="Plus" ToolTip="Ein Bild länger" Padding="10,3"/>
+        </Grid>
+        <TextBlock x:Name="Detail" FontSize="12" Margin="0,4,0,0"/>
+       </StackPanel>
+      </Border>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="0,13,0,0">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button IsCancel="True" Content="Schließen" ToolTip="Schließt ohne Änderung am Projekt. Gespeicherte Favoriten bleiben erhalten."/>
+    <Button x:Name="Apply" Content="Übernehmen" ToolTip="Nur diesen Schnitt ändern. Mit Strg+Z kannst du den Schritt rückgängig machen."/>
+   </StackPanel>
+   <TextBlock x:Name="Status" Foreground="#9FDCCD" VerticalAlignment="Center" Margin="0,0,9,0"/>
+  </DockPanel>
+ </Grid>
+</Window>

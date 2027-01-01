@@ -1,0 +1,194 @@
+<Window xmlns:studio="clr-namespace:Studio" x:Class="Studio.ExportGuide" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Hilfe" Icon="Studio.ico" Background="#101520" Foreground="#F3F7FF" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="830" Height="750" MinWidth="580" MinHeight="460" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="TextBlock">
+   <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#C5D1E4"/>
+  </Style>
+  <Style x:Key="Topic" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#F1F6FF"/><Setter Property="FontSize" Value="17"/><Setter Property="Margin" Value="0,17,0,5"/>
+  </Style>
+  <Style TargetType="RadioButton">
+   <Setter Property="Foreground" Value="#BCCBDF"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RadioButton">
+    <Border Name="Tab" Padding="12,9" Margin="0,0,4,0" CornerRadius="6" Background="#1E2636" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Tab" Property="Background" Value="#2C374B"/></Trigger>
+     <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tab" Property="Background" Value="#1B4245"/><Setter Property="Foreground" Value="#7FF6DC"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Tab" Property="BorderBrush" Value="#7FF6DC"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Info" TargetType="Border"><Setter Property="Padding" Value="16,13"/><Setter Property="Background" Value="#1B2536"/><Setter Property="CornerRadius" Value="8"/></Style>
+ </Window.Resources>
+ <Grid x:Name="Page" Margin="24,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <StackPanel>
+   <TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" FontSize="11" Foreground="#65E5D2" FontWeight="SemiBold"/>
+   <DockPanel Margin="0,3,0,8">
+    <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="8,0,0,0">
+     <TextBlock x:Name="Maker241" HorizontalAlignment="Right" Foreground="#7FE9D6" FontWeight="SemiBold" FontSize="14" Text="{x:Static studio:Credits241.Maker}"/>
+     <TextBlock x:Name="Code241" HorizontalAlignment="Right" FontSize="12" Margin="0,2,0,0" Text="{x:Static studio:Credits241.Code}"/>
+    </StackPanel>
+    <TextBlock x:Name="Heading" Text="Export und lokale KI" FontSize="26" VerticalAlignment="Center" Foreground="White" FontWeight="SemiBold"/>
+   </DockPanel>
+   <TextBlock x:Name="Summary" Foreground="#ABD0EE"/>
+  </StackPanel>
+  <WrapPanel Grid.Row="1" Margin="0,17,0,10">
+   <RadioButton x:Name="Modes" Content="Qualität" Tag="0" Checked="TabChanged" ToolTip="CQ und VBR vergleichen und einen passenden Startwert wählen."/>
+   <RadioButton x:Name="KeyMap" Content="Tastenbelegung" Tag="4" Checked="TabChanged" ToolTip="Alle wichtigen Tastenkürzel für Schnitt, Wiedergabe und Projekte nachschlagen."/>
+   <RadioButton x:Name="CameraHelp" Content="Kamerafahrt" Tag="5" Checked="TabChanged" ToolTip="Zoom und Position mit Keyframes animieren und ein Beispiel ausprobieren."/>
+   <RadioButton x:Name="Sizes" Content="Dateigröße" Tag="1" Checked="TabChanged" ToolTip="Aus einer Wunschgröße in MB eine ungefähre Videobitrate berechnen."/>
+   <RadioButton x:Name="Terms" Content="Bild und Ton" Tag="2" Checked="TabChanged" ToolTip="Auflösung, FPS, Videocodecs, NVENC und Ton verstehen."/>
+   <RadioButton x:Name="LocalAI" Content="Lokale KI" Tag="3" Checked="TabChanged" ToolTip="Welche Funktionen laufen lokal und was muss ich dafür einrichten?"/>
+  </WrapPanel>
+  <ScrollViewer Grid.Row="2" x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,10,0">
+   <Grid x:Name="Panels">
+    <StackPanel>
+     <TextBlock Style="{StaticResource Topic}" Text="Was möchtest du beim Export vorgeben?" Margin="0,6,0,10"/>
+     <UniformGrid Columns="2">
+      <Border Style="{StaticResource Info}" Margin="0,0,5,0">
+       <StackPanel>
+        <TextBlock FontSize="16" Foreground="#70EBD5" FontWeight="SemiBold" Text="CQ  ·  Qualitätsziel"/>
+        <TextBlock Margin="0,6,0,0" Text="CQ steht für Constant Quality. Du wählst das Qualitätsziel. Bei einem schnellen Kampf darf das Studio mehr Daten speichern als bei einem ruhigen Menü. Die Dateigröße bleibt offen."/>
+        <TextBlock Margin="0,8,0,0" Foreground="#F1F6FF" Text="Kleinerer CQ-Wert → meist mehr Details und eine größere Datei."/>
+       </StackPanel>
+      </Border>
+      <Border Style="{StaticResource Info}" Margin="5,0,0,0">
+       <StackPanel>
+        <TextBlock FontSize="16" Foreground="#AFC6FF" FontWeight="SemiBold" Text="VBR  ·  Variable Bitrate"/>
+        <TextBlock Margin="0,6,0,0" Text="VBR steht für Variable Bitrate. Du wählst die mittlere Datenmenge pro Sekunde. Die Bitrate schwankt je nach Szene. Das hilft beim Planen der Dateigröße."/>
+        <TextBlock Margin="0,8,0,0" Foreground="#F1F6FF" Text="Höherer Wert → mehr Spielraum für Details bei schnellen Bewegungen."/>
+       </StackPanel>
+     </Border>
+     </UniformGrid>
+     <TextBlock Style="{StaticResource Topic}" Text="Welcher Startwert passt zu meinem Video?"/>
+     <TextBlock Text="Wähle einen Vorschlag aus. Erst mit „Übernehmen“ änderst du die Qualität im Projekt."/>
+     <WrapPanel x:Name="Presets" Margin="0,12,0,5"/>
+     <TextBlock x:Name="Advice" Foreground="#73E6D0" Margin="0,6,0,0"/>
+     <TextBlock Style="{StaticResource Topic}" Text="Woran erkenne ich den Unterschied?"/>
+     <TextBlock Text="Exportiere zehn Sekunden mit viel Bewegung einmal mit CQ 18 und einmal mit CQ 16. Vergleiche kleine Schrift und Konturen bei 100 % Ansicht. Siehst du keinen Unterschied, nimm die kleinere Datei. Auch CQ 10 komprimiert mit Verlusten."/>
+    </StackPanel>
+    <StackPanel Visibility="Collapsed">
+     <TextBlock Style="{StaticResource Topic}" Text="Kann eine kleine Datei gut aussehen?" Margin="0,6,0,6"/>
+     <TextBlock Text="Ja. Bei einer stehenden Titelseite ändern sich nur wenige Bildbereiche. Bei vielen Gegnern, Feuer und Kameraschwenks muss das Studio viel mehr Veränderungen speichern. Auch die Laufzeit zählt."/>
+     <TextBlock Style="{StaticResource Topic}" Text="MB und Mbit/s einfach umrechnen"/>
+     <TextBlock Text="MB (Megabyte) geben die Größe der Datei an. Mbit/s (Megabit pro Sekunde) beschreiben den Datenfluss. Ein Byte hat acht Bit. Multipliziere die mittlere Bitrate mit den Sekunden und teile durch acht."/>
+     <TextBlock Foreground="#73E6D0" Margin="0,8,0,12" Text="24 Mbit/s × 60 Sekunden ÷ 8 = 180 MB für das Bild. Ton und MP4-Dateidaten kommen dazu."/>
+     <Border Style="{StaticResource Info}">
+      <StackPanel>
+       <TextBlock x:Name="CalcTitle" FontSize="16" FontWeight="SemiBold" Foreground="#F1F6FF"/>
+       <WrapPanel VerticalAlignment="Center" Margin="0,12,0,8">
+        <TextBlock Text="Wunschgröße in MB" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        <TextBox x:Name="Goal" Width="100" MaxLength="10" VerticalContentAlignment="Center" ToolTip="Dezimalzahl in Megabyte eingeben, etwa 100 oder 75,5. Ein GB entspricht hier 1.000 MB." AutomationProperties.Name="Wunschgröße in Megabyte" TextChanged="Calculate"/>
+        <TextBlock x:Name="Estimate" Margin="12,0,0,0" VerticalAlignment="Center" Foreground="#7FF6DC" FontWeight="SemiBold"/>
+       </WrapPanel>
+       <TextBlock x:Name="Calculation"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Margin="0,10,0,0" Text="Das ist ein Richtwert. Die Datei kann größer oder kleiner werden. Bei einem festen Uploadlimit prüfe die Dateigröße nach dem Export."/>
+    </StackPanel>
+    <StackPanel Visibility="Collapsed">
+     <TextBlock Style="{StaticResource Topic}" Text="Auflösung und Seitenverhältnis" Margin="0,6,0,6"/>
+     <TextBlock Text="5120 × 1440 bedeutet 5120 Pixel in der Breite und 1440 in der Höhe. Dein 32:9-Bild ist doppelt so breit wie ein 16:9-Bild mit gleicher Höhe. „16:9-Fokus“ zeigt einen Ausschnitt von 2560 × 1440. „Ganzes Bild“ behält bei 100 % Zoom beide Seiten und fügt oben und unten Balken ein."/>
+     <TextBlock Style="{StaticResource Topic}" Text="FPS  ·  Bilder pro Sekunde"/>
+     <TextBlock Text="60 FPS können Bewegungen flüssiger zeigen als 30 FPS. Wähle möglichst die Bildrate der Aufnahme. Aus 30 aufgenommenen Bildern werden durch den Export mit 60 FPS keine zusätzlichen Bewegungsdetails."/>
+     <TextBlock Style="{StaticResource Topic}" Text="MP4, H.264, NVENC und AAC"/>
+     <TextBlock Text="MP4 ist die Datei, die Bild, Ton und Untertitel zusammenfasst. Der Videocodec H.264 komprimiert das Bild. NVENC ist der Teil deiner NVIDIA-Grafikkarte, der diese Arbeit übernimmt. AAC komprimiert den Ton. Das Studio exportiert vorhandenen Ton in Stereo mit einem Ziel von 192 kbit/s."/>
+     <TextBlock Style="{StaticResource Topic}" Text="Encoder und SDR"/>
+     <TextBlock Text="Ein Encoder übersetzt die Bilder in das gewählte Videoformat. Das Studio exportiert in SDR, dem üblichen Helligkeitsbereich für Videos. HDR für einen erweiterten Helligkeitsbereich wird beim Export nicht unterstützt."/>
+     <TextBlock Style="{StaticResource Topic}" Text="H.265 (HEVC) und AV1"/>
+     <TextBlock Text="Diese Videocodecs können bei vergleichbarer Bildqualität weniger Platz brauchen. Das hängt von der Szene und den Einstellungen ab. Der Export in dieser Version verwendet H.264. H.265 und AV1 sind hier keine Exportoptionen."/>
+     <TextBlock Style="{StaticResource Topic}" Text="Vorschau und fertige Datei"/>
+     <TextBlock Text="„Kompakt“ und „Full HD“ über dem Bild ändern nur die Vorschau. Auflösung und Bildrate der MP4 stellst du rechts unter „Ausgabe“ ein."/>
+    </StackPanel>
+    <StackPanel Visibility="Collapsed">
+     <TextBlock Style="{StaticResource Topic}" Text="Sind ChatGPT oder Copilot eingebaut?" Margin="0,6,0,6"/>
+     <TextBlock Text="F2 öffnet den Schnittassistenten. „Lokal prüfen“ erkennt feste Begriffe. Optional kannst du mit „Auftrag kopieren“ und „Copilot öffnen“ oder „ChatGPT“ selbst einen Text im Browser teilen. Kopiere die Antwortzeile ab SAAROSS1 und wähle „Antwort einfügen“. Es gibt keine automatische Verbindung zum Chat. Erst „Übernehmen“ ändert das Projekt."/>
+     <TextBlock Style="{StaticResource Topic}" Text="KI · Szenen"/>
+     <TextBlock Text="„Szenen suchen“ untersucht vier Bilder pro Sekunde und gruppiert Helligkeitsänderungen. Starke Wechsel markiert das Studio als mögliche Schnittstellen. Blitze und schnelle Bewegungen können Fehlalarme auslösen. Du entscheidest, wo geschnitten wird."/>
+     <TextBlock Style="{StaticResource Topic}" Text="Untertitel aus Sprache"/>
+     <TextBlock Text="F3 oder „Untertitel“ und „Automatische Untertitel“ öffnen die Erkennung für den gewählten Clip oder die gesamte Hauptspur. Whisper verarbeitet die erste Originaltonspur auch bei stummem oder abgetrenntem Ton. Korrigiere den Text direkt in der Vorschau. Die markierten Einträge werden erst mit „Übernehmen“ ergänzt."/>
+     <Border Style="{StaticResource Info}" Margin="0,12,0,0">
+      <StackPanel>
+       <TextBlock x:Name="ModelStatus" Foreground="#7FF6DC" FontWeight="SemiBold"/>
+       <TextBlock x:Name="ModelInfo" Margin="0,6,0,0"/>
+      </StackPanel>
+     </Border>
+     <TextBlock Margin="0,12,0,0" Text="Ohne Sprachmodell kannst du Untertitel selbst eingeben oder über „SRT laden“ eine Datei mit Text und Zeitangaben öffnen."/>
+    </StackPanel>
+    <StackPanel x:Name="KeyRows"/>
+    <StackPanel>
+     <TextBlock Text="Vom ganzen Bild ins Detail und zurück" Style="{StaticResource Topic}" Margin="0,6,0,10"/>
+     <Border Style="{StaticResource Info}">
+      <StackPanel>
+       <TextBlock Foreground="#7AEAD4" FontWeight="SemiBold" Text="1   Startpunkt mit K setzen"/>
+       <TextBlock Margin="0,4,0,12" Text="Wähle den Clip auf V1. Für 5120 × 1440 kannst du zuerst rechts „16:9-Fokus“ wählen. Schiebe die gelbe Linie zum Beginn der Bewegung und drücke K. Eine türkise Raute markiert den Keyframe."/>
+       <TextBlock Foreground="#7AEAD4" FontWeight="SemiBold" Text="2   Ziel wählen"/>
+       <TextBlock Margin="0,4,0,12" Text="Gehe zwei Sekunden weiter. Drehe das Mausrad über der gewünschten Bildstelle und ziehe mit der rechten Maustaste. Bei 16:9-Fokus kannst du auch den Regler unter dem Übersichtsbild verschieben. Der nächste Punkt entsteht automatisch."/>
+       <TextBlock Foreground="#7AEAD4" FontWeight="SemiBold" Text="3   Halten und zurückfahren"/>
+       <TextBlock Margin="0,4,0,0" Text="Gehe eine Sekunde weiter und drücke K, um den Ausschnitt bis dahin zu halten. Gehe noch zwei Sekunden weiter und stelle den Bildzoom wieder auf 100 %. Spiele die Fahrt von Anfang an mit der Leertaste ab."/>
+      </StackPanel>
+     </Border>
+     <TextBlock Style="{StaticResource Topic}" Text="Punkte bearbeiten"/>
+     <TextBlock Text="Klicke eine Raute an oder nutze die Pfeile neben dem Keyframe-Knopf. K entfernt den Punkt an der gelben Linie. „Sanft“ bremst an den Punkten ab. „Fixieren“ behält den aktuellen Ausschnitt für den ganzen Clip und entfernt die Fahrt. Strg+Z macht die Änderung rückgängig."/>
+     <TextBlock Text="Neu in 0.30.0  ·  YouTube-Studio" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="Öffne Studio + → YouTube-Studio. Wähle unter Titelbild ein Bild von V1. Mit Ziehen und Mausrad passt du den Ausschnitt an. Unter Texte kannst du eine Vorlage einsetzen und Kapitel prüfen. Speichere JPG und Texte separat. Unter Ausgabe wählst du das Videoformat, Intro und Outro. Für einen Short öffne danach Shorts, suche Highlights oder füge eigene Szenen hinzu und setze die Haken. Öffne den Entwurf als Kopie, prüfe ihn und klicke auf Exportieren. Es erfolgt kein Upload."/>
+     <TextBlock Text="Seit 0.29.0  ·  Übergangsstudio" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="Öffne Übergänge → Übergangsstudio öffnen. Wähle oben den Schnitt auf V1, dann eine Kachel. Stelle die Dauer mit + und − bildgenau ein. „Mit V1 testen“ zeigt die beiden Clips ohne Ton und Zusatzspuren. Erst „Übernehmen“ ändert den Schnitt. Für einen einzelnen Clip setze zuvor mit S einen Schnitt. Mit dem Stern speicherst du einen Favoriten."/>
+     <TextBlock Text="Seit 0.28.0  ·  Titel- und Animationsstudio" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="Lege ein Video auf V1. Wähle Texte → Titelstudio öffnen und links eine Vorlage. Schreibe deinen Text und wähle Anfang, Zeitzeiger oder Ende. Die Animation läuft auf einem Standbild von V1. Mit „Als Spur einfügen“ legst du eine eigene Textspur an. Prüfe das Ergebnis in der Projektvorschau. Für Änderungen wähle die Spur und „Im Titelstudio bearbeiten“. Speichere Projekte mit neuen Vorlagen als Kopie, wenn du 0.27.1 weiter nutzen möchtest."/>
+     <TextBlock Text="Neu in 0.27.0  ·  Gaming-Assistent 2.0" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="F2 → Gaming-Assistent 2.0 → Profil wählen → Analyse starten. Klicke einen Farbbalken an, um die Szene zu prüfen. Bewegungspunkte bewerten Bildänderungen. Gleichmäßige Bewegung kann auch eine Kamerafahrt sein. „Schützen“ sperrt eine Kürzung bis zur nächsten Analyse. „Farbmarken“ öffnet eine Kopie mit allen Treffern."/>
+     <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Text="„Beste Szenen“ wählt aus allen Highlights, „Highlight-Video“ nur aus angehakten. Wähle Dauer, Übergang und Format. Der Short nutzt 9:16. Kontrolliere die horizontale Kamerafahrt unter „Animation“ und feste HUD-Ausschnitte unter „Gaming“. Gekoppelte Tonspuren kannst du mitnehmen. Speichere den neuen Reiter separat."/>
+     <TextBlock Text="Seit 0.26.0  ·  Profi-Schnitt und Audiostudio 2.0" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="Unter Spuren → Spurzentrale öffnen kannst du Spurhöhen, Sperren, Bild und Ton gemeinsam einstellen. Mit Strg + Klick mehrere Clips auf V1 oder mehrere Zusatzspuren auswählen. Im Menü Schnitt gruppieren. Ein farbiger Rahmen zeigt beim senkrechten Ziehen, ob du zwei Inhalte tauschen kannst."/>
+     <TextBlock TextWrapping="Wrap" Text="Für den Gaming-Mix brauchst du Spielton auf V1 und eine eigene Kommentarspur. Unter Audio → Audiostudio 2.0 → Gaming-Mix das Mikrofon wählen, den Mix prüfen und vor dem Übernehmen vergleichen. Nach Änderungen an den Clips erneut prüfen."/>
+     <TextBlock Text="Seit 0.25.1  ·  Hardware-Manager" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="Studio + → Hardware-Manager zeigt die am PC geprüften Encoder. Profile steuern die automatische Clipvorschau. Der freiwillige Test verwendet ein Testmuster und eine temporäre Datei. Ein Hardwarewechsel löst beim nächsten Start eine neue Prüfung aus."/>
+     <TextBlock Text="Seit 0.25.0  ·  Einstellungen und Instant Replay" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="Unter Studio + → Einstellungen wählst du Speicherorte, Decoder, Sicherungsintervall und Replay-Tasten. Der Cache wechselt beim nächsten Start."/>
+     <TextBlock TextWrapping="Wrap" Text="Unter Studio + → Instant Replay wählst du Monitor, Dauer und optional Systemton und Mikrofon. Merken speichert deine Auswahl. Das Mikrofon bleibt beim Öffnen aus. Puffer starten nimmt alles auf dem Monitor auf. Standardmäßig sichert Strg + Umschalt + F8 eine MP4. Warte die Bestätigung ab. Strg + Umschalt + F10 stoppt und löscht den Puffer. Die Tasten gelten nur bei aktivem Puffer."/>
+     <TextBlock TextWrapping="Wrap" Margin="0,6,0,0" Text="Unter F2 → Gaming-Assistent 2.0 → Alle Highlights → Highlight-Video erstellst du ein neues V1-Projekt. Lege Höchstlänge, Übergang und Ausgabe fest und kontrolliere das Ergebnis vor dem Export. Freie Spuren und Untertitel bleiben im Original. In der Vollbildvorschau startet und stoppt die Leertaste das Video. Esc führt zurück."/>
+     <TextBlock Text="Seit 0.23.0  ·  Gaming und Vorschau" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock TextWrapping="Wrap" Text="F2 → Gaming-Assistent 2.0 → Analyse starten. Die Suche schätzt Pausen und Highlights anhand der Bilder. Prüfe die stumme Vorschau mit „Ansehen“. Nur angehakte Stellen werden beim Übernehmen gekürzt oder markiert. Strg+Z macht den Schritt rückgängig. Unter F2 kannst du auch zwischen Windows-App und Browser wählen."/>
+     <TextBlock TextWrapping="Wrap" Text="Für den Schnitt zuerst Full HD wählen. Die Live-Vorschau zielt auf 30 Bilder/s. Bei großen Gaming-Aufnahmen nutzt „Automatisch“ auf geeigneter Hardware bis zu 1440 Pixel Kantenlänge im Standardprofil. „Kompakt“ spart Rechenleistung und zeigt weniger Details. Pausiere für Details aus dem Original. Ultra und Original erhöhen die Auflösung während der Wiedergabe und können mehr Leistung erfordern. Der Export bleibt unabhängig davon."/>
+     <TextBlock Text="Neu in 0.22.0  ·  NVIDIA-Aufnahmen" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Unter Medien → NVIDIA wählst du den lokalen Ordner. Neue Videos erscheinen nach zwei Prüfungen. Klicke auf eine Aufnahme, um sie anzuhängen. Für einen mittigen 16:9-Ausschnitt aktiviere die YouTube-Option vor dem ersten Import ins leere Projekt."/>
+     <TextBlock Text="A1 spielt die erste Tonspur. Weitere eingebettete Spuren lassen sich im Mixer regeln. Rechtsklick auf V1 → Weitere Tonspuren einlesen. Über Studio + → Ultrawide blendest du bei breitem Fenster zusätzliche Werkzeuge ein." Margin="0,6,0,0"/>
+     <TextBlock Text="Studio +  ·  Neu in 0.21.0" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Ziehe den mintfarbenen Griff über der Zeitleiste nach oben. Ein Doppelklick vergrößert sie, der nächste stellt die Höhe wieder her. Rechtsklick löst das Fenster. Mausrad scrollt durch Spuren, Umschalt mit Mausrad entlang der Zeit. Mit Strg zoomst du. Über den Spurnamen kannst du Zusatzspuren anheften und einklappen."/>
+     <TextBlock Text="Studio + öffnet Farbstudio, Bildlabor, Regie, Projektreiter und Hintergrundexport. Vergleiche Clips am Schnitt per Rechtsklick auf den zweiten Clip. Die Regie legt Vorschläge in einem eigenen Reiter an. Das lokale Handbuch im Programmordner erklärt die Werkzeuge und ihre Grenzen." Margin="0,6,0,0"/>
+     <TextBlock Text="Zeitleiste und Zwischenablage" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Unter „Schnitt“ oder „Studio“ findest du die Werkzeuge. Ziehe mit Alt einen Clip auf die Einfügelinie. V1 bleibt lückenlos und teilt den Zielclip bei Bedarf. Zusatzspuren behalten ihre Zeit. Mit Strg und Umschalt ziehst du einen Rahmen über V1 oder über Zusatzspuren. Esc bricht die Auswahl ab."/>
+     <TextBlock Text="Kopiere deine Auswahl und füge sie an der gelben Linie ein, auch nach einem Projektwechsel im selben Fenster. Zum Übertragen von Einstellungen wähle nach dem Kopieren die Ziele und dann „Einstellungen übertragen“. Ein Rechtsklick auf den Spurnamen öffnet „Name, Farbe und Höhe“. Die Spurfarbe erscheint nur im Schnittprogramm." Margin="0,6,0,0"/>
+     <TextBlock Text="Halte die Maus kurz über ein Clipbild, um das Quellbild zu sehen. Arbeitsbereiche speichern Fenster, Werkzeug, Zoom, Magnet und Vorschau. Die aktuelle Tastenbelegung findest du unter „Tastenbelegung“." Margin="0,6,0,0"/>
+     <TextBlock Text="Produktion" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Öffne „Produktion“ über der Zeitleiste oder im Menü „Studio“. Die Qualitätskontrolle prüft Dateipfade, Bildproben und den Ton. Aktiviere die Prüfung vor jedem Export bei Bedarf für die laufende Sitzung. Klicke neben einem Treffer auf die Zeit, um zur Stelle zu springen."/>
+     <TextBlock Margin="0,8" Text="Unter „Textschnitt“ mehrere Zeilen auswählen. „Auswahl herausschneiden“ entfernt die entsprechenden Zeitbereiche samt Bild und Ton. Bei Highlights wählst du dagegen aus, was bleibt. Prüfe immer die Auswahl vor der Bestätigung. Strg+Z macht eine Änderung im aktuellen Schnitt rückgängig."/>
+     <TextBlock Text="Unter „Projekte“ enthält ein Archiv die Originalmedien. Eine Vorlage verknüpft die Dateien und ersetzt die Platzhalter für Titel, Folge und Kanal. Weitere Beispiele findest du in Liesmich.txt."/>
+     <TextBlock Text="Audiostudio und Kommentar" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Im Reiter Audio kannst du an der gelben Linie einen Kommentar aufnehmen oder ein Geräusch aus der Soundbibliothek einfügen. Beim Aufnehmen läuft V1 stumm mit. Mit „Stoppen“ speicherst du die WAV-Datei. Höre sie vor und wähle „Tonspur einfügen“."/>
+     <TextBlock Margin="0,8" Text="Unter „Audiostudio · Klang und Mix“ die Spur wählen und die Punkte der Klangkurve ziehen. Mit „Pegel beibehalten“ kannst du direkt vergleichen. Für automatische Lautstärke erst „Spur analysieren“ wählen. „Hintergrund senken“ benötigt getrennte Spuren für Stimme und Hintergrund."/>
+     <TextBlock Text="Effektstudio" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Über Effekte oder Übergänge das Effektstudio öffnen. Partikel und Titel beginnen an der gelben Linie. Die Vorlage auswählen, Farbe und Tempo anpassen und mit „Spur einfügen“ bestätigen. Über die Eigenschaften der Spur kannst du den Entwurf erneut bearbeiten."/>
+     <TextBlock Margin="0,8" Text="Für eine Blende den rechten Clip eines Paares wählen. Die Vorschau im Effektstudio nutzt Standbilder. Bei sehr kurzen Effekten läuft sie verlangsamt. Im Studio-Menü findest du ein bearbeitbares Beispielprojekt mit allen 18 Vorlagen. Sichere deinen eigenen Schnitt vor dem Wechsel."/>
+     <TextBlock Text="Gaming und Zeitleiste" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Text="Bei 5120 × 1440 im Eigenschaftenbereich Gaming öffnen. Oben ein Rechteck um die Lebensanzeige ziehen, unten verschieben und per Mausrad skalieren. Für die Karte auf + Frei klicken und oben neu zeichnen. Die Smartphone-Vorschau verkleinert nur die Ansicht. Shorts stellt das Projekt auf Hochformat."/>
+     <TextBlock Margin="0,8" Text="Clips mit Strg anklicken oder mit Umschalt einen Bereich wählen. Unten am Namen verschieben, an den hellen Griffen kürzen. Im oberen Bildbereich ziehst du weiter Übergänge auf. Rechtsklick auf den Spurnamen öffnet Sperre, Namen und Sichtbarkeit. Rechtsklick auf die Zeitskala setzt Kommentare."/>
+     <TextBlock Text="Unten links unter Studio findest du die Proxys für große Videos, den Versionsverlauf, die zweite Vorschau und die Arbeitsbereiche. Für eine Wiederherstellung bleiben die Originaldateien erforderlich."/>
+     <TextBlock Text="Animation und Verfolgung" Margin="0,14,0,4" FontSize="16" Foreground="#72E6CE"/>
+     <TextBlock Margin="0,6" Text="Kameraweg anzeigen zeigt den aktuellen Ausschnitt in Türkis, das Ziel in Gelb und einen Richtungspfeil. Bei 100 % ohne Punkte genügt es, die Maus im ganzen Bild zu bewegen. Über „Ziel wählen“ kannst du den Zielzoom mit dem Mausrad einstellen. Ein Klick setzt die Fahrt, Esc bricht die Zielwahl ab. Die Hilfen erscheinen nur im Editor."/>
+     <TextBlock Text="Oben „Animation“ öffnen. Auf V1 ein Motiv anklicken oder die stärkste Bewegung verfolgen. Der Rahmen zeigt den späteren Ausschnitt. Bei Überbreite erzeugt die Verfolgung einen Vorschlag für 2560 × 1440. Prüfe ihn vor dem Übernehmen."/>
+     <TextBlock Margin="0,8" Text="Für eine bewegte Einblendung zuerst die Zusatzspur anklicken. Punkte mit K setzen. In der Vorschau verschieben, an den Ecken skalieren oder am gelben Griff drehen. Bei Video wählt die Pipette die auszustanzende Farbe. Die Projektvorschau zeigt alle Spuren mit Ton."/>
+     <Button Content="Beispiel „Polarlicht“ anhängen" x:Name="TryCamera" Click="DemoCamera" HorizontalAlignment="Left" Padding="16,9" Margin="0,16,0,6" ToolTip="Schließt die Hilfe und hängt einen stummen Testclip mit fünf Keyframes an V1 an. Strg+Z entfernt den Clip."/>
+     <TextBlock Text="6 Sekunden   ·   5 Keyframes   ·   ohne Ton" FontSize="12"/>
+    </StackPanel>
+   </Grid>
+  </ScrollViewer>
+  <DockPanel Grid.Row="3" LastChildFill="True" Margin="0,14,0,0">
+   <Button DockPanel.Dock="Right" x:Name="Use" Content="Übernehmen" ToolTip="Nur die gewählte Exportqualität ändern. Auflösung und Bildrate bleiben gleich. Strg+Z macht die Änderung rückgängig." Click="Accept"/>
+   <Button DockPanel.Dock="Right" IsCancel="True" Content="Schließen" ToolTip="Hilfe ohne Änderung schließen. Auch mit Esc."/>
+   <TextBlock x:Name="Choice" VerticalAlignment="Center" Foreground="#D1DFF0" Margin="0,0,8,0"/>
+  </DockPanel>
+ </Grid>
+</Window>

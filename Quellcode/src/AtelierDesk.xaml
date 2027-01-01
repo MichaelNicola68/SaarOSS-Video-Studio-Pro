@@ -1,0 +1,71 @@
+<Window x:Class="Studio.AtelierDesk" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="SaarOSS Video Studio Pro   ·   Effektstudio" Width="1400" Height="870" MinWidth="980" MinHeight="630" WindowStartupLocation="CenterOwner" Background="#0C101A" Foreground="#EEF5FC" FontFamily="Segoe UI" FontSize="13">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#D7E2F3"/></Style>
+  <Style x:Key="Heading" TargetType="TextBlock"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="16"/><Setter Property="Foreground" Value="#F3F8FF"/></Style>
+  <Style x:Key="Panel" TargetType="Border"><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="14"/><Setter Property="Background" Value="#191F2D"/></Style>
+ </Window.Resources>
+ <DockPanel Margin="16">
+  <DockPanel DockPanel.Dock="Top" Margin="2,0,0,14">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button Content="Abbrechen" IsCancel="True" ToolTip="Das Fenster schließen. Der Schnitt bleibt unverändert."/>
+    <Button x:Name="Accept" Click="Apply" Content="Einfügen" Background="#62E4CC" Foreground="#07141C" Margin="9,0,0,0" ToolTip="Den Entwurf in den Schnitt übernehmen. Strg+Z macht den Schritt rückgängig."/>
+   </StackPanel>
+   <StackPanel><TextBlock Foreground="#69E6CF" FontWeight="SemiBold" FontSize="11" Text="SAAROSS    /    VIDEO STUDIO PRO"/>
+    <TextBlock Text="Effektstudio" FontSize="23" FontWeight="SemiBold" Foreground="White"/></StackPanel>
+  </DockPanel>
+  <Border DockPanel.Dock="Left" Width="253" Style="{StaticResource Panel}" Margin="0,0,10,0">
+   <DockPanel>
+    <StackPanel DockPanel.Dock="Top">
+     <TextBlock Style="{StaticResource Heading}" Text="Bibliothek" Margin="0,0,0,10"/>
+     <UniformGrid Columns="2" Margin="0,0,0,10">
+      <Button x:Name="Tab0" Tag="0" Content="Übergänge" Click="Tab" ToolTip="Zwei benachbarte V1-Clips verbinden. Die Blende gehört zum rechten Clip."/>
+      <Button x:Name="Tab1" Tag="1" Content="Partikel" Click="Tab" ToolTip="Eine transparente Ebene mit bewegten Partikeln erzeugen."/>
+      <Button x:Name="Tab2" Tag="2" Content="Titel" Click="Tab" ToolTip="Einen eigenen Text in Bewegung setzen."/>
+      <Button x:Name="Tab3" Tag="3" Content="★  Eigene" Click="Tab" ToolTip="Auf diesem PC gespeicherte Entwürfe anzeigen."/>
+     </UniformGrid>
+    </StackPanel>
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Shelf"/></ScrollViewer>
+   </DockPanel>
+  </Border>
+  <Border DockPanel.Dock="Right" Width="276" Style="{StaticResource Panel}" Margin="10,0,0,0">
+   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+     <DockPanel><Button DockPanel.Dock="Right" Content="↶" Padding="9,4" Click="Reset" ToolTip="Grundeinstellungen dieser Vorlage wiederherstellen."/><TextBlock Style="{StaticResource Heading}" VerticalAlignment="Center" Text="Gestaltung"/></DockPanel>
+     <StackPanel x:Name="Writing" Margin="0,10,0,0">
+      <TextBlock Text="Titeltext" Margin="0,0,0,4"/>
+      <TextBox x:Name="Words" MaxLength="400" Height="62" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" TextChanged="Adjust" ToolTip="Bis zu 400 Zeichen. Die Schriftart kannst du nach dem Einfügen im Bereich Texte ändern."/>
+     </StackPanel>
+     <TextBlock Text="Akzentfarbe" Margin="0,13,0,6"/>
+     <UniformGrid x:Name="Inks" Columns="6"/>
+     <TextBox x:Name="Hex" MaxLength="7" Margin="0,5,0,0" TextChanged="Adjust" ToolTip="Farbcode im Format #RRGGBB eingeben, zum Beispiel #52EBCE."/>
+     <StackPanel x:Name="Sliders"/>
+     <CheckBox x:Name="Flip" Content="Richtung umkehren" Margin="0,13,0,6" Click="Adjust" ToolTip="Den Effekt in umgekehrter Richtung laufen lassen."/>
+     <Button x:Name="Dice" Click="Shuffle" Content="Neue Verteilung" Margin="0,6" ToolTip="Ein anderes reproduzierbares Partikelmuster erzeugen."/>
+     <Separator Margin="0,12,0,12" Background="#374052"/>
+     <TextBlock Text="Eigene Vorlage" Style="{StaticResource Heading}"/>
+     <TextBox x:Name="PresetName" MaxLength="40" Margin="0,9,0,4" ToolTip="Hier einen Namen eintragen. Das Projekt bleibt beim Speichern der Vorlage unverändert."/>
+     <Button Click="Save" Content="★   Lokal speichern" ToolTip="Eine eigene Vorlage inklusive Titeltext und Farbe in der lokalen Bibliothek ablegen."/>
+     <Button x:Name="Remove" Click="Forget" Foreground="#FFA59D" Content="Vorlage entfernen" ToolTip="Die gewählte eigene Vorlage nach Rückfrage löschen. Eingesetzte Effekte bleiben erhalten."/>
+    </StackPanel>
+   </ScrollViewer>
+  </Border>
+  <Border Style="{StaticResource Panel}">
+   <DockPanel>
+    <DockPanel DockPanel.Dock="Top" Margin="1,0,0,12">
+     <TextBlock DockPanel.Dock="Right" Foreground="#62E4CC" Text="●    Lokal" VerticalAlignment="Center"/>
+     <TextBlock x:Name="Heading" Style="{StaticResource Heading}"/>
+    </DockPanel>
+    <StackPanel DockPanel.Dock="Bottom">
+     <DockPanel Margin="0,12,0,6">
+      <Button DockPanel.Dock="Left" x:Name="Play" Content="Ⅱ" Width="44" Click="Toggle" Background="#62E4CC" Foreground="#07141C" ToolTip="Animation anhalten oder wiederholen."/>
+      <TextBlock x:Name="Clock" FontFamily="Consolas" Foreground="#73E9D1" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+      <Slider x:Name="CursorTime" Maximum="1" Margin="10,0,12,0" ValueChanged="Seek" ToolTip="Die Vorschau an einer bestimmten Stelle anhalten und prüfen."/>
+     </DockPanel>
+     <TextBlock x:Name="Destination" FontWeight="SemiBold" Foreground="#83EBD6" Margin="0,10,0,4" TextWrapping="Wrap"/>
+     <TextBlock x:Name="Info" TextWrapping="Wrap" Foreground="#BFCCE1" MinHeight="36"/>
+    </StackPanel>
+    <Border Background="#080C14" CornerRadius="5"><Image x:Name="Preview" Stretch="Uniform" ToolTip="Die Animation läuft über Standbildern aus V1. Den Film mit allen Spuren siehst du in der Projektvorschau."/></Border>
+   </DockPanel>
+  </Border>
+ </DockPanel>
+</Window>
