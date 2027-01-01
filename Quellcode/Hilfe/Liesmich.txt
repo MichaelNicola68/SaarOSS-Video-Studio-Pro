@@ -1,0 +1,2327 @@
+SaarOSS Video Studio Pro 1.0 RC4  ·  Community Edition  ·  Windows x64
+Stand 1. Januar 2027
+SaarOSS.de – Michael Nicola
+Programmiert von ChatGPT (OpenAI)
+
+START UND INSTALLATION
+
+1. Die bisherige Projektdatei unter einem eigenen Namen sichern. Originalmedien aufbewahren. Alle Fenster von Video Studio Pro schließen. Für den direkten Export genügt das Studio mit lokal eingerichteten Videowerkzeugen. LM Studio ist optional.
+2. Die ZIP-Datei mit der separaten Prüfsumme vergleichen. PowerShell im Downloadordner öffnen und diesen Befehl ausführen
+
+Get-FileHash .\SaarOSS-Video-Studio-Pro-1.0.0-RC4-Community-x64.zip -Algorithm SHA256
+
+3. Das ZIP vollständig entpacken und die MSI im Hauptordner starten. Die Testversion ist nicht digital signiert. Bei abweichenden Prüfsummen abbrechen. Die Installation richtet RC4 Community für das aktuelle Windows-Konto mit eigenem Desktop-Symbol und Startmenüeintrag neben RC1, RC2 und RC3 ein.
+4. Zum Starten „SaarOSS Video Studio Pro 1.0 RC4 Community“ öffnen. Zuvor .NET Desktop Runtime 10 x64 von Microsoft installieren. Videowerkzeuge.exe im entpackten Hauptordner starten und das separat bezogene Gyan-Archiv ffmpeg-9.1-full_build.7z oder die entpackte ffmpeg.exe mit benachbarter ffprobe.exe wählen. Die Einrichtung prüft die Dateien lokal. Siehe README.md für die Bezugsadresse und die Prüfsumme. Hardware unter „Studio + → Hardware-Manager“ prüfen.
+5. Für die Rückkehr RC4 schließen und das gesicherte Projekt in RC3 oder der bisherigen Version öffnen. Über „Einstellungen → Apps → Installierte Apps“ nur „SaarOSS Video Studio Pro 1.0 RC4 Community“ entfernen. Die Versionen teilen sich Einstellungen und Sicherungsverlauf. Diesen Datenordner und die Medien nicht löschen. Bei Bedarf dieselbe MSI für die Reparatur aufrufen.
+
+GEFÜHRTER EINSTIEG
+
+01   Aufnahme wählen
+Unter „Medien“ auf „Geführter Einstieg“ klicken. Wähle eine lokale Originaldatei oder das Original des gerade gewählten Clips. Der Assistent beginnt mit der ganzen Datei und der ersten Tonspur. Zusätzliche Spuren und vorherige Schnitte bleiben im bisherigen Projekt. Wenn du bereits fertig geschnitten hast, klicke für die komplette offene Timeline direkt auf „Zum Smart Encoder“.
+
+02   Beste Szenen finden
+Wähle „Battlefield 6“ und aktiviere „Gefechte erkennen“. „Spielton auswerten“ nutzt die erste Tonspur, sofern vorhanden. Dann „Analyse starten“ anklicken. Ohne Gefechtssuche arbeitet die bisherige Bewegungssuche. „Ganze Aufnahme ohne Suche verwenden“ öffnet einen ungekürzten Entwurf.
+
+Die Gefechtssuche prüft zweimal pro Sekunde das Bild auf typische Formen und Farben des Standard-HUD. Sie schätzt Punkteanzeigen, Abschusssymbole, Beschuss und Rangaufstiege. Kurze Schallspitzen und tiefe Impulse liefern Hinweise auf Schüsse und Explosionen. Spielmusik, Sprache, ein anderes HUD oder eine andere Auflösung können die Auswahl beeinflussen. Sie ist für 5120 × 1440 abgestimmt. Die Werte sind Hinweise, keine bestätigte Spielstatistik.
+
+03   Schnitt prüfen
+Wähle „Gefechte · Battlefield 6“ und zum Beispiel 10 Minuten. Beginne mit 15 Sekunden Vorlauf und 8 Sekunden Nachlauf. Wenn das Gefecht früher beginnt, erhöhe den Vorlauf auf 20 oder 30 Sekunden. Du kannst beide Werte von 0 bis 60 Sekunden wählen. Der Schnitt aktualisiert sich ohne erneute Suche.
+
+Um jedes Ereignis bleibt eine Sekunde als Kern. Überlappungen und Lücken bis zwei Sekunden werden verbunden. Pausen wie die Wiederbelebung, der gewählte Anfang, die Aufnahmegrenzen und die maximale Filmlänge können die Auswahl verkürzen. Bei langen Randzeiten passen weniger Szenen in den Film. Zeige mit der Maus auf einen türkisen Balken, um die Zeit und die stärksten Hinweise zu sehen. Bei zu wenigen Treffern probiere eine andere Schnittart.
+
+Optional kannst du „Mit Gemma prüfen …“ wählen. Lade vorher ein bildfähiges Gemma-Modell in LM Studio und starte den lokalen Server auf 127.0.0.1, Port 1234. Erst nach Bestätigung sendet das Studio bis zu sechs verkleinerte Einzelbilder von Kandidaten mit mittlerer Wertung an diesen Server. Spielernamen und Chat können sichtbar sein. Die Anfrage enthält weder Ton noch Dateipfad. LM Studio kann Anfragen protokollieren. Bei Fehlern oder Abbruch bleibt die bisherige Auswahl erhalten. „Gemma-Wertung zurücknehmen“ stellt die Gewichtung wieder her. Das löscht keine Serverprotokolle.
+
+Alternativ stehen die bisherigen Schnittarten zur Wahl. 10 Minuten sind die Obergrenze. „Mit Spielverlauf“ zeigt Treffer mit Vor- und Nachlauf in bis zu 20 Abschnitten mit jeweils höchstens 40 Sekunden vor dem Zusammenfassen benachbarter Teile. Diese Einstellung eignet sich für lange 32:9-Aufnahmen. „Nur Highlights“ wählt kurze Actionszenen nach Bewegungsstärke aus. Viele kurze Clips können beim Export viel Arbeitsspeicher benötigen. Beide Varianten verwenden direkte Schnitte in zeitlicher Reihenfolge.
+Du kannst die ersten 15, 30, 60 oder 90 Sekunden ausschließen. Die türkise Leiste zeigt die Auswahl. „Als Projekt öffnen“ legt einen neuen Reiter an. Die Projektbildrate beträgt bei Quellen über 45 Bildern/s 60, sonst 30 Bilder/s. Die volle Breite bleibt bei 5120 × 1440 erhalten.
+Prüfe mit der Leertaste Bild und Ton, insbesondere den Einstieg und die Schnittstellen. Bearbeite den Entwurf bei Bedarf und speichere ihn unter einem neuen Namen. Für den Export im Reiter des fertigen Schnitts wieder auf „Geführter Einstieg“ und dann auf „Zum Smart Encoder“ klicken.
+
+04   MP4 exportieren
+Für den ersten Versuch „YouTube Gaming“, „Wie Projekt“, automatischen Codec, Profil „Gaming“ und automatische Bitrate verwenden. „Technik“ prüft die MP4 ohne zusätzlichen Bildvergleich. Die Wunschzeit gilt für das Rechnen und ändert die Filmlänge nicht. Probiere „3 Sekunden der Timeline testen“ aus. LM Studio ist optional. Klicke danach auf „MP4 exportieren …“ und vergib einen neuen Dateinamen.
+
+05   YouTube vorbereiten
+Nach erfolgreichem Export mit dem Ziel „YouTube Gaming“ erscheint der Bereich für Titel, Beschreibung und Kapitel. Prüfe den fertigen Film. Du kannst die Texte lokal speichern und die MP4 später in YouTube Studio auswählen. Ein Upload startet nur nach gesonderter Freigabe. H.266 ist für den lokalen Test vorgesehen.
+
+ZURÜCK ZUM AUSGANGSPROJEKT
+Vor dem Öffnen des Entwurfs kannst du den geführten Einstieg schließen, ohne den Schnitt zu übernehmen. Während der Suche erst „Abbrechen“ anklicken. Später wechselst du einfach auf den ursprünglichen Projektreiter. Bewahre Projektdateien und Originalmedien auf.
+
+ZEHN MINUTEN GAMING FÜR YOUTUBE
+
+1. Die Originalaufnahme auf V1 legen. Die Bildrate im Projekt prüfen. Für Aufnahmen mit 60 Bildern/s auch 60 im Projekt wählen. Beim Import eines 32:9-Videos darauf achten, ob der automatische 16:9-Zuschnitt eingeschaltet ist.
+2. F2 → Gaming-Assistent 2.0 → Spielprofil → Analyse starten → Beste Szenen. Als Zieldauer „10 Minuten“ wählen. Es handelt sich um eine Obergrenze. Bei wenig Material, kurzen Szenen und Übergängen kann der Schnitt kürzer ausfallen. Die Auswahl beruht auf Bewegung. Prüfe die Reihenfolge, wichtige Ereignisse und den Ton im neuen Entwurf.
+3. Für die volle Breite „Wie erster Clip“ und „Bisherigen Ausschnitt behalten“ bei einem unbeschnittenen Original wählen. Für einen Ausschnitt auf normalen Bildschirmen eignen sich 2560 × 1440 und „Bewegung folgen“. Den Bildrand, die Minikarte und Texteinblendungen prüfen.
+4. Mit „Studio + → YouTube-Studio“ kannst du ein Titelbild und eigene Texte vorbereiten. Titelbild und Texte separat speichern. Im gleichen Projektzustand übernimmt der Smart-Dialog beim ersten Öffnen die vorhandenen Textentwürfe. Nach Änderungen des Schnitts die Kapitel kontrollieren.
+5. „Studio + → Smart Encoder“ oder rechts bei der MP4-Ausgabe „Smart Encoder“ öffnen. Der bisherige Knopf „Exportieren“ bleibt der klassische H.264-Weg. Der neue Weg berechnet den fertigen Schnitt aus der Timeline und schreibt die Enddatei mit dem ausgewählten Codec. Für bestimmte Effekte und Übergänge können temporäre Hilfsdateien entstehen.
+6. Als Startpunkt „YouTube Gaming“, 5120 × 1440, HEVC, Gaming, Auto und Technik wählen. Der Export übernimmt die Projektbildrate. Der volle 32:9-Rahmen hebt vorhandene Kameraeinstellungen nicht auf. Bei einem einfachen 16:9-Zuschnitt erscheint für 32:9 ein zusätzlicher Schalter, der nur für die Ausgabe wirkt. Animierte Ausschnitte, Verpixelung und eigene HUD-Layouts im Projekt prüfen. Abweichende Seitenverhältnisse werden eingepasst. Für das Seitenverhältnis des Videos gibt es keine Garantie auf eine bestimmte YouTube-Wiedergabeauflösung.
+7. „3 Sekunden der Timeline testen“ probiert den Anfang mit den gewählten Einstellungen. Die Probe wird entfernt. Die Hochrechnung enthält zehn Prozent Reserve und drei Sekunden Zuschlag. Spätere Effekte und viele Clips können die Laufzeit deutlich ändern. 5, 10, 15 und 30 Minuten sind Ziele. Der laufende Export wird bei Überschreitung fortgesetzt.
+8. „MP4 exportieren …“ wählen und einen neuen Namen vergeben. Der Export funktioniert ohne KI und YouTube-Konto. Ersetze dein Original nie durch die komprimierte Kopie. Die Ausgabe und das Projekt haben getrennte Dateinamen.
+
+CODEC UND PRÜFUNG
+
+Die automatische Codecwahl bevorzugt HEVC für YouTube und lokale Ausgaben sowie AV1 für das Archiv. Das Programm testet den gewählten Codec an der Zielauflösung. Es versucht NVIDIA, Intel, AMD und danach Software. Der Bildaufbau läuft über den Timeline-Filtergraphen. CUDA-Direktübergabe wie bei einer einfachen Umwandlung wird hier nicht vorausgesetzt. H.264 ist in diesem Dialog auf 4096 Pixel Breite begrenzt. H.266 verwendet experimentell VVenC auf der CPU und kann Stunden benötigen. Der Direktupload ist für H.266 deaktiviert.
+
+Die Rust-Analyse untersucht bis zu acht Bildpaare aus den gewählten V1-Ausschnitten vor Effekten. Auflösung, Bildrate, Bewegung, Kanten, Profil und Codec bestimmen die Zielrate. YouTube Gaming berücksichtigt zusätzliche Qualitätsreserve. Dies sind SaarOSS-Richtwerte. „Auto“ abwählen, um einen Wert von 1 bis 240 Mbit/s vorzugeben. Die VBR-Dateigröße kann abweichen. Verwende SDR-Material. Bei vorhandenem Ton wird der Stereomix als AAC ausgegeben. Projektuntertitel werden als zuschaltbare MP4-Textspur eingebettet.
+
+„Technik“ prüft bei jedem Export die resultierende Datei, Bildzahl, Videodauer, Codec und Auflösung sowie vorhandenen Ton und die erwartete Projektuntertitelspur. „Stichprobe“ und „Vollprüfung“ berechnen die Timeline nochmals und vergleichen jedes zwölfte bzw. jedes Bild mit der fertigen MP4 per SSIM in 8 Bit. Titel, Effekte und Übergänge sind Teil der Referenz. Eine Sicht- und Hörkontrolle bleibt sinnvoll.
+
+LOKALE KI UND YOUTUBE
+
+Im Smart Encoder verbindet sich „LM Studio“ mit http://127.0.0.1:1234 und listet geladene Textmodelle. Bei Bedarf zuerst in LM Studio den lokalen Server starten und Gemma laden. Thema eintragen und die technischen Angaben vor dem Senden prüfen. Die Anfrage enthält das eingegebene Thema, Schnitttakte, Messdaten und Einstellungen. Keine Bilder, Dateipfade oder Tonspuren werden automatisch angefügt. Der Dienst kann Anfragen protokollieren. Kein automatischer Wechsel zu einem Online-Modell. Die Schnittstelle benötigt strukturierte JSON-Antworten und einen Server ohne Schlüsselpflicht.
+
+„Übernehmen“ ersetzt nach Bestätigung Codec, Profil, Bitrate, Titel und Beschreibung. Bei drei bis acht gültigen Kapiteln können neue Überschriften vorgeschlagen werden. Die Zeitmarken bleiben erhalten. Die KI sieht keine Spielszenen. Sachangaben, Hashtags und Kapitel prüfen. Bei Fehlern manuell weiterarbeiten. Texte separat speichern, sie gehören nicht zur SVS-Datei.
+
+„YouTube“ bietet zwei Wege. Im Browser „YouTube Studio öffnen“ wählen, dort die erzeugte MP4 und das Titelbild auswählen. Titel, Beschreibung und Kapitel lassen sich aus „Texte speichern“ übernehmen. Dieser Weg benötigt keine eigene API-Konfiguration.
+
+Für „Letzte MP4 privat hochladen“ benötigst du ein Google-Cloud-Projekt mit aktivierter YouTube Data API v3 und einen OAuth-Client vom Typ Desktop-App. Bei einer Test-App dein eigenes Google-Konto als Testnutzer eintragen. JSON lokal speichern, niemals weitergeben oder mit Quellcode veröffentlichen. Bei fehlender Einrichtung den Browserweg verwenden.
+
+Erst die MP4 exportieren. Im gleichen Fenster den Titel, die Beschreibung, die Kapitel und Zielgruppe kontrollieren. Die JSON-Datei auswählen, Anmeldung freigeben, im Systembrowser den richtigen Kanal wählen und die Übertragung im Programm erneut bestätigen. Die Schnittstelle verwendet youtube.upload und eine kurzlebige Rückleitung an 127.0.0.1. Das Studio speichert keine Anmeldedaten oder Zugriffstoken auf der Festplatte. Es überträgt nach Bestätigung die zuletzt exportierte MP4, Titel, Beschreibung mit Kapiteln und Zielgruppe als privates Gaming-Video. Das Titelbild ergänzt du in YouTube Studio. Nach einer Unterbrechung zuerst in YouTube Studio prüfen, ob der Upload bereits eingegangen ist. Eine abgebrochene Übertragung wird nicht selbständig fortgesetzt. Die Veröffentlichung erfolgt anschließend separat bei YouTube.
+
+Dokumentation
+https://developers.google.com/youtube/v3/docs/videos/insert
+https://developers.google.com/identity/protocols/oauth2/native-app
+https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol
+https://support.google.com/youtube/answer/1722171?hl=de
+
+NEUBAU VON RC4
+
+Das vollständig entpackte ZIP enthält die MSI, ihre Prüfsumme und den Ordner Quellcode. In diesem Ordner mit PowerShell 7 aufrufen
+
+.\Bauen.ps1 -Test -MSI
+
+Benötigt werden Windows x64, .NET 10 SDK und .NET Framework 4 mit System.Speech, Rust für x86_64-pc-windows-gnu, Python 3 und WiX 7 mit WixToolset.UI.wixext. Die Beispiele und bisherigen Zusatzprogramme werden aus der geprüften MSI extrahiert. Es wird ein neuer Build-Ordner erstellt. Die Funktionstests erwarten die oben beschriebenen Videowerkzeuge und geeignete NVIDIA-Hardware. Die MSI wird im Ordner Setup-… erstellt und ihr Inhalt mit dem Build verglichen. Eine Installation erfolgt dabei nicht.
+
+BISHERIGE FUNKTIONEN UND VERSIONSHINWEISE
+Für die Einrichtung, den Export über Smart Encoder und den Neubau gelten die obigen RC4-Hinweise.
+
+DER ERSTE SCHNITT
+
+1. Öffne „Testclips hinzufügen“ oder ziehe eine Aufnahme auf die Arbeitsfläche. Lege den gewünschten Clip auf V1. Mit der Leertaste startest und stoppst du die Vorschau.
+
+2. Ziehe die gelbe Linie zum Beginn der Stelle, die du entfernen möchtest. Drücke S. Setze am Ende der Stelle mit S den zweiten Schnitt. Wähle das Mittelstück und drücke Entf. Strg+Z macht den Schritt rückgängig.
+
+3. Wähle den Clip rechts vom Schnitt und öffne „Übergänge“. Wähle beispielsweise Wischen oder Überblenden. Prüfe die Dauer über die Übergangsmarke. Der erste Clip hat keinen Übergang von einem Vorgänger.
+
+4. Füge über „+ Spur“ einen Titel hinzu. Verwende für ein Logo die Bildspur. Achte beim Verschieben und Skalieren in der Vorschau auf die Ränder. Mit Strg und Mausrad über der Zeitleiste zoomst du für genauere Schnitte.
+
+5. Stelle im Audiomixer die Sprachlautstärke im Verhältnis zum Spielton ein. Prüfe mit der Projektvorschau, ob Bild, Übergang und Ton zusammenpassen. Speichere mit Strg+S unter einem neuen Namen. Die SVS-Datei enthält Verweise auf die Originale.
+
+6. Öffne „Studio + → YouTube-Studio“. Bei 5120 × 1440 behält „Ganzes Bild“ die seitlichen Anzeigen im Bild. Beim mittigen 16:9-Ausschnitt fallen rechts und links jeweils 1280 Pixel weg. Prüfe deshalb Minikarte und Spielanzeigen. Öffne die Kopie, kontrolliere den Schnitt und wähle „Exportieren“. Spiele die fertige MP4 außerhalb des Editors ab.
+
+SICHERUNGEN UND WIEDERHERSTELLUNG
+
+Unten in der Statusleiste zeigt „Auto“ die Uhrzeit der letzten automatischen Sicherung. Der Punkt am Projektnamen erinnert an ungespeicherte Änderungen. Mit Strg+S speicherst du selbst. Klicke auf den Status oder öffne „Studio + → Sicherungen und Wiederherstellung“.
+
+Das Studio startet die Sicherung nach etwa 0,9 Sekunden Bearbeitungspause. Bei fortlaufenden Änderungen plant es nach spätestens fünf Sekunden einen Versuch ein. Ein ausgelasteter PC oder langsamer Datenträger kann die Fertigstellung verzögern. Bei einem Fehler erscheint „Sicherung prüfen“. Lies den Hinweis mit der Maus und prüfe freien Platz und Schreibrechte. Das Studio versucht es erneut.
+
+„Stand jetzt sichern“ legt eine zusätzliche Kopie im Versionsverlauf an. Der automatische Verlauf richtet sich nach dem Sicherungsintervall in den Einstellungen. Das Studio behält pro Projekt oder unbenanntem Entwurf bis zu 20 dieser Stände. Bei einem Wechsel des Reiters sichert es geänderte Entwürfe im Verlauf.
+
+Wähle anhand von Datum, Projekt und Herkunft eine Sicherung. „Als Kopie öffnen“ lädt den Stand in einen neuen Reiter. Prüfe Bild und Ton, dann speichere die Kopie unter einem eigenen Namen. Fehlen Medien, nutze „Studio + → Fehlende Medien suchen“ mit dem neuen Originalordner.
+
+Nach einem Absturz kannst du die aktive Sitzung beim nächsten Start wiederherstellen. Ist sie unlesbar, versucht das Studio den Vorgänger. Bei „Nein“ bleiben die Sitzungsdateien als separate Kopien verfügbar. Beim normalen Schließen mit Verwerfen werden die temporären Sitzungsstände entfernt. Eine Sicherung der Medien auf einem weiteren Laufwerk bleibt wichtig.
+
+PRAXISTEST FÜR GAMING
+
+Für den ersten Test wähle unter „Studio + → Einstellungen“ einen lokalen Aufnahme- und Replay-Ordner mit genügend Platz, etwa auf G, sofern vorhanden. Stelle für Replay 60 Sekunden und 30 Bilder/s ein. Vermeide beim ersten Vergleich zwei gleichzeitig laufende Replay-Programme.
+
+Öffne „Studio + → Instant Replay“. Prüfe Monitor, Tonquelle und Mikrofon vor dem Start. Warte, bis die Anzeige den gewünschten Zeitraum abdeckt. Speichere eine Szene, warte einige Sekunden und speichere erneut. Stoppe den Puffer und kontrolliere beide Dateien. Das Studio verwendet abgeschlossene Videostücke, deshalb kann die tatsächliche Länge um knapp zwei Sekunden abweichen.
+
+Teste die normale Aufnahme separat mit einer kurzen Pause und Fortsetzung. Kontrolliere Bild, Spielton und Sprache am Anfang und Ende. Fällt die Vorschau unter Spielelast zurück, teste zunächst Automatisch und anschließend eine Vorschaukopie im Hardware-Manager. Die Vorschauauflösung legt die spätere MP4-Auflösung nicht fest.
+
+Bei einem Hardwarewechsel öffne den Hardware-Manager erneut und starte den Leistungstest. Ein erfolgreicher Dateiexport garantiert noch keine flüssige Live-Aufnahme. Probiere vor einer langen Runde eine kurze Aufnahme mit dem Spiel und deinen üblichen Einstellungen aus.
+
+WENN ETWAS HAKT
+
+Schaltflächen sind grau • Wechsle von der Projektvorschau zurück zum Clip. Wähle eine passende Spur aus und prüfe deren Sperre. Eine Überblendung benötigt zwei benachbarte Clips.
+
+Das Bild wirkt unscharf • Pausiere und warte auf das Originalbild. Vergleiche eine kurze exportierte Sequenz mit deiner Quelle. Prüfe vor dem Hochformat-Export den Ausschnitt im neuen Reiter.
+
+Die Analyse findet nichts • Die Bewegungssuche schätzt interessante Stellen anhand von Bildänderungen. Ändere die Mindestdauer oder markiere eigene Szenen. Ohne bestätigte Auswahl bleibt der Schnitt unverändert.
+
+Die Aufnahme startet nicht • Prüfe Zielordner, freien Speicher, Geräteauswahl und Encoder. Kontrolliere in Windows die Gerätefreigaben. Teste zunächst eine einzelne Quelle.
+
+Das Programm startet nicht • Prüfe, ob noch ein Studio-Fenster offen ist, ob die Desktop Runtime x64 vorhanden ist und ob du das gesamte ZIP entpackt hast. Bei Problemen mit der MSI verwende die separat geprüfte Privat-ZIP. F1 öffnet die Hilfe, F2 den Schnittassistenten und F3 die Untertitel.
+
+SEIT 0.30.0    |    YOUTUBE-STUDIO
+
+Lege dein Video auf V1 und öffne Studio + → YouTube-Studio. Du findest das
+Fenster auch rechts bei der MP4-Ausgabe. Alle Schritte laufen lokal. Du
+brauchst weder ein YouTube-Konto noch einen API-Schlüssel. Das Studio lädt
+nichts hoch.
+
+Wähle unter „Titelbild“ ein Standbild von V1. Mit „Zeitzeiger“ springst du
+an die gelbe Linie zurück. Trage Kanal und Bildtext ein, wähle Layout und
+Akzentfarbe. Ziehen verschiebt den Ausschnitt, das Mausrad vergrößert oder
+verkleinert ihn. „Nur Bild“ blendet den Text aus. Zusatzspuren und Übergänge
+fehlen im Standbild.
+
+Prüfe mit „Desktop“ und „Smartphone“, ob die Überschrift gut lesbar bleibt.
+Die beiden Ansichten simulieren die Größe der Videokarte. Sie zeigen keine
+echte YouTube-Seite.
+
+Unter „Texte“ kannst du ein Thema eintragen und eine Vorlage für
+Kanalvideos, Gaming-Highlights, Builds oder Anleitungen einsetzen. Bildtext,
+Videotitel und Introtext sind getrennt bearbeitbar. Lies die Vorschläge vor
+der Verwendung durch.
+
+Kapitel entstehen aus Marken und Schnitten. Fehlen passende Stellen, ergänzt
+das Studio Zeitabschnitte. Benenne Platzhalter nach dem Inhalt. Die Prüfung
+erwartet mindestens drei Zeiten ab 00:00 in aufsteigender Reihenfolge mit
+jeweils mindestens zehn Sekunden. Unter 30 Sekunden bleibt die Liste leer.
+Entferne alle Zeilen, wenn du keine Kapitel brauchst.
+
+„Titelbild und Texte speichern“ legt einen neuen Ordner mit Titelbild.jpg
+(1280 × 720), Titel.txt und Beschreibung.txt an. Bei vorhandenen Kapiteln
+speichert das Studio zusätzlich Kapitel.txt und fügt die Liste in die
+Beschreibung ein. Speichere diese Dateien vor einem Projektwechsel separat.
+Die Angaben sind kein Bestandteil der SVS-Projektdatei. Die Kapitelliste
+gehört zum ursprünglichen Schnitt.
+
+Unter „Ausgabe“ stellst du Full HD, 1440p oder 4K UHD ein. Die Bildrate
+kommt aus deinem Projekt. Behalte die bisherige Qualität oder wähle CQ 16,
+18 oder 22. Ein größerer Ausgabewert bei der Auflösung erzeugt keine neuen
+Details. Bei einer Aufnahme mit 5120 × 1440 kannst du das ganze Bild zeigen
+oder die mittleren 2560 × 1440 nutzen. Beim Zuschneiden können Anzeigen am
+Rand entfallen. Bestehende Kameraeinstellungen und Verpixelungen bleiben
+erhalten.
+
+Wähle auf Wunsch ein Gaming-Intro und ein Outro. Das Studio legt sie über
+Anfang und Ende des Videos. Sie verlängern den Schnitt nicht. Die beiden
+Textspuren lassen sich im neuen Reiter über das Titelstudio anpassen.
+Qualität und Titel gelten auch für Shorts.
+
+Für einen Short öffne „Shorts“, wähle das Spiel und klicke auf „Highlights
+suchen“. Die lokale Suche wertet Bildbewegung aus. Prüfe deshalb die
+Treffer. Grüne Marken stehen als Vorschläge bereit. Über den Regler und „+
+Szene“ legst du eigene Ausschnitte bis zum jeweiligen Clipende an. Klicke
+einen Eintrag an, um das Standbild zu prüfen. Setze Haken bei den
+gewünschten Szenen und vermeide Überschneidungen.
+
+Wähle 15, 30, 60, 90 oder 180 Sekunden als Obergrenze und einen Übergang.
+Bei Platzmangel priorisiert das Studio manuelle Szenen und hohe
+Bewegungswerte. Die Auswahl läuft chronologisch. Beim Hochformat kannst du
+das Bild einpassen, mittig füllen, der Bewegung folgen oder unter „Eigener
+Ausschnitt“ die Position für alle geeigneten Szenen verschieben. „Bewegung
+und Spielanzeigen“ ergänzt je nach Spiel Bildbereiche. Prüfe sie im Entwurf.
+Die Vorschau im Fenster zeigt jeweils ein Standbild.
+
+„Short als Kopie öffnen“ baut einen eigenen 1080 × 1920-Entwurf aus V1 und
+verknüpftem Ton. Freie Zusatzspuren, Untertitel und Marken werden nicht in
+den Short übertragen. Gib Mehrkamera-Projekte zuerst als MP4 aus. „Video als
+Kopie öffnen“ behält die Spuren des ganzen Projekts bei.
+
+Der neue Reiter ist zunächst ungespeichert. Prüfe Bild, Schnitt und Ton in
+der Projektvorschau, speichere einen eigenen Projektnamen und klicke auf
+„Exportieren“. Zum ursprünglichen Schnitt gelangst du über seinen Reiter
+zurück.
+
+SEIT 0.29.0    |    ÜBERGANGSSTUDIO
+
+Öffne „Übergänge“ und klicke auf „Übergangsstudio öffnen“. Du findest es
+auch unter „Studio +“. Selbst bei einem leeren Projekt kannst du die
+Beispiele vergleichen. Für einen eigenen Übergang brauchst du auf V1 zwei
+benachbarte Clips. Bei einer einzigen Aufnahme kannst du die gelbe Linie an
+die gewünschte Stelle ziehen und mit S teilen.
+
+Wähle oben rechts den Schnitt, zum Beispiel „Clip 1 → 2“. Dort steht der
+bereits verwendete Übergang. Der Wechsel zu einem anderen Schnitt verwirft
+den bisherigen Entwurf. Die Liste bietet 56 Übergänge und den harten
+Schnitt. Mit den Pfeilen blätterst du durch die Seiten mit jeweils bis zu
+neun bewegten Kacheln.
+
+Klicke eine Kachel an, um das Beispiel groß zu sehen. Die Suche findet Namen
+und Beschreibungen. Du kannst zusätzlich eine Gruppe wählen. Mit dem Stern
+speicherst du einen Favoriten direkt auf diesem PC. Er erscheint auch in der
+Seitenleiste. Das Kreuz setzt die Filter zurück.
+
+Pause hält alle Animationen an. Mit dem Regler unter dem Bild prüfst du
+einzelne Momente. Wähle 0,5×, 1× oder 2× für die Vorschau. Die
+Wiedergabegeschwindigkeit im Projekt bleibt unverändert. Die Zeit neben dem
+Player enthält auch den kurzen Vor- und Nachlauf.
+
+Mit „Dauer des Übergangs“ stellst du die Überlappung ein. Mit + und −
+änderst du die Dauer um ein Projektbild. Beide Clips begrenzen die Dauer auf
+höchstens 45 Prozent des kürzeren Clips und maximal zwei Sekunden. Für eine
+Blende sind mindestens 0,1 Sekunden nötig. „Harter Schnitt“ entfernt die
+Überlappung.
+
+„Mit V1 testen“ lädt einen kurzen Ausschnitt aus beiden Clips und spielt ihn
+in einer Schleife ab. Das Studio verwendet verfügbare Vorschaukopien. Die
+Vorschau läuft lokal mit bis zu 640 Pixeln an der langen Seite, stumm und
+ohne Titel oder Zusatzspuren. Nach Änderung der Dauer oder des Übergangs
+siehst du wieder das Beispiel. Klicke erneut auf „Mit V1 testen“, um die
+geänderte Fassung zu prüfen.
+
+„Übernehmen“ ändert den ausgewählten Schnitt. Durch die neue Überlappung
+kann sich die Projektlänge ändern. Prüfe danach Ton, Titel und zusätzliche
+Spuren in der Projektvorschau. Mit Strg+Z machst du den Schritt rückgängig.
+„Schließen“ lässt dein Projekt unverändert. Die Favoriten bleiben
+gespeichert.
+
+Bei gesperrter Video- oder Tonspur bleibt „Übernehmen“ gesperrt. Das gilt
+auch, wenn der gewählte Übergang mit derselben Dauer schon eingerichtet ist.
+
+SEIT 0.28.0    |    TITEL- UND ANIMATIONSSTUDIO
+
+Lege ein Video auf V1 und öffne Texte → Titelstudio öffnen. Links wechselst
+du zwischen Titel, Bauchbinden, Gaming-Intros und Abspann. Jede Gruppe
+enthält drei animierte Vorlagen.
+
+Für ein Gaming-Intro wähle „Arena“, gib einen Titel und eine Unterzeile ein
+und klicke auf „Anfang“. Für eine Bauchbinde schiebe die gelbe Linie vor dem
+Öffnen an die gewünschte Stelle. Wähle „Spielerkarte“ und klicke auf
+„Zeitzeiger“. Über „Ende“ lässt du den Abspann mit dem letzten Bild enden.
+
+Beim Wechsel der Vorlage bleibt selbst eingegebener Text erhalten.
+„Vorlagentext einsetzen“ ersetzt deine Eingabe durch den Beispieltext. Titel
+und Unterzeile dürfen zusammen bis zu 400 Zeichen enthalten. Beim Rolltitel
+steht jeder Eintrag in einer eigenen Zeile. Für „Abspann in Spalten“ trennst
+du Rolle und Name mit einem senkrechten Strich, zum Beispiel Schnitt |
+Michael Nicola.
+
+Wähle Akzentfarbe, Breite, Position und die Zeit für die Blende. Gib Start
+und Dauer in Sekunden ein. Bei vielen Namen verlängere den Rolltitel und
+klicke noch einmal auf „Ende“. Bei einem bestehenden Bewegungspfad bestimmt
+dieser Position und Breite.
+
+Die Vorschau zeigt die Animation auf einem Standbild von V1. Mit dem
+Schieberegler prüfst du einzelne Momente. Der Hilfsrahmen erscheint nur
+hier. „Als Spur einfügen“ erzeugt eine eigene Textspur. Prüfe das
+Zusammenspiel mit den übrigen Spuren und Übergängen in der Projektvorschau.
+
+Wähle die Titelspur und rechts „Im Titelstudio bearbeiten“, um sie zu
+ändern. Mit Strg+Z machst du den letzten Schritt rückgängig. Eigene Stile
+lassen sich mit oder ohne Text speichern.
+
+Bewahre eine Kopie deines alten Projekts auf. Projekte mit den neuen
+Vorlagen verwenden das Projektformat 18. Ältere Studioversionen können diese
+Dateien nicht öffnen. Zum Wechsel zurück öffnest du die unveränderte Kopie
+in 0.27.1.
+
+SEIT 0.27.1    |    WIEDERGABE
+
+Wähle über dem Bild zuerst „Full HD“. Für eine 5120 × 1440-Aufnahme ergibt das bis
+zu 1920 × 540 Pixel in voller Breite oder 1920 × 1080 Pixel bei 16:9-Fokus. Die
+laufende Clipvorschau zielt auf 30 Bilder pro Sekunde. Pausiere für das Standbild
+aus dem Original. Die Ausgabe und ihre Bildrate stellst du weiterhin separat ein.
+
+„Automatisch“ berücksichtigt Hardware, Clip und Spuren. Bei überbreiten Aufnahmen
+mit aktiver GPU-Unterstützung, einer automatischen Hardwaregrenze von mindestens
+1920 Pixeln und weniger als vier Zusatzspuren verwendet das Standardprofil jetzt
+bis zu 1440 Pixel Kantenlänge. Die anderen Leistungsprofile behalten ihre Grenzen.
+„Kompakt“ nutzt bis zu 960 Pixel mit Lanczos-Verkleinerung. Kleine Schrift und
+dünne Linien können dabei weicher bleiben.
+
+„Ultra“ erlaubt bis zu 3840 und „Original“ bis zu 5120 Pixel. Beim Abspielen einer
+Schnittfolge bestimmt auch das Projektformat die Obergrenze. In einem
+1440p-Projekt können beide Stufen deshalb 2560 × 1440 anzeigen. Bei
+Leistungsproblemen mit vielen Effekten nutze „Automatisch“ oder erstelle im
+Hardware-Manager Vorschaukopien. Bereits vorhandene Proxys können die
+Detailauflösung bis einschließlich Full HD begrenzen.
+
+Bei seitlichen Kamerafahrten ohne Zoom wird während der Wiedergabe nur das
+Bildfenster verschoben. Bei geeigneten Schnittfolgen lädt das Studio die nächste
+Gruppe vorab. Aufwendige Spezialübergänge und kombinierte Zoomfahrten können mehr
+Leistung erfordern. Die Auswahl der Highlights, die Übergänge im Projekt und die
+MP4-Berechnung bleiben unverändert.
+
+SEIT 0.27.0    |    GAMING-ASSISTENT 2.0
+
+Lege dein Video auf V1. Öffne F2 → Gaming-Assistent 2.0. Prüfe das vorgeschlagene
+Profil und wähle „Analyse starten“. Für Diablo IV und Battlefield 6 gibt es eigene
+Einstellungen. Rollenspiel, Shooter und Allgemeines Gaming eignen sich für andere
+Titel. Das Profil steuert die Schwellen für Bewegung, Menüs und mögliche Laufwege.
+Nach einer Änderung bitte erneut prüfen.
+
+Die Suche läuft lokal und bewertet zwei Bilder pro Sekunde. Der Spielton bleibt
+unberücksichtigt. Grün zeigt Action, Rot mögliche Kürzungen, Gelb Menüs oder
+Ladebilder und Blau gesperrte Abschnitte. Violette Striche zeigen vorhandene
+Marken. Klicke einen Balken an und prüfe das Originalbild mit „Ansehen“. Die
+Punkte von 1 bis 100 messen Bewegung. Ein heller Effekt kann viele Punkte
+erhalten, ein wichtiger Dialog dagegen wenige.
+
+Mit „Schützen“ sperrst du eine vorgeschlagene Kürzung bis zur nächsten Analyse.
+„Freigeben“ entfernt die manuelle Sperre. Automatische Sperren durch Zusatzspuren
+oder Untertitel bleiben aktiv. „Farbmarken“ erstellt einen eigenen Reiter mit
+allen Fundstellen als Zeitmarken. Sie dienen zur Orientierung und sperren keine
+späteren Schnitte. Vorhandene Marken behalten im Projekt ihre eigenen Farben.
+
+„Beste Szenen“ wählt aus allen Highlights, unabhängig von Haken und Filter.
+„Highlight-Video“ verwendet nur die angehakten Highlights. Beide öffnen zuerst die
+Einstellungen für den Entwurf. Nur „Übernehmen“ unten im Analysefenster verändert
+das aktuelle Projekt. Dabei werden markierte Kürzungen ausgeführt und angehakte
+Highlights als Marken eingetragen. Mit Strg + Z nimmst du diesen Schritt zurück.
+
+Wähle die maximale Dauer, einen Übergang und die Ausgabe. Ein Short hat maximal 60
+Sekunden und 1080 × 1920 Pixel. Daneben gibt es 30, 60 und 120 Sekunden, 3, 5 und
+10 Minuten sowie freie Eingaben von 1 bis 3.600 Sekunden. Die stärksten Treffer
+kommen zuerst in die Auswahl. Der Schnitt folgt dann der Aufnahmezeit und
+berücksichtigt die Überlappungen. Bei wenig Material bleibt das Ergebnis kürzer.
+
+Für 5120 × 1440 wähle 1440p und „Bewegung folgen“. Das Studio verschiebt einen
+2560 Pixel breiten Bildausschnitt horizontal. In 9:16 bleiben etwa 810 Pixel
+Breite. Die Kamera folgt der mittleren Bildbewegung, auch bei schnellen Effekten.
+Prüfe sie im neuen Reiter unter „Animation“. Mit K kannst du Kamerapunkte
+korrigieren. Automatik ersetzt die Kamerafahrt ausschließlich im Entwurf.
+Verpixelte Clips behalten den bisherigen Bildausschnitt.
+
+„Bewegung folgen + HUD-Vorlage“ kopiert feste Bereiche für Karte oder Radar und
+bei Diablo IV oder Rollenspielen im Hochformat zusätzlich die untere Statusleiste.
+Vorhandene HUD-Teile haben Vorrang. Prüfe unter „Gaming“ Position und Größe. Bei
+abweichender Spieloberfläche die Vorlage weglassen oder manuell korrigieren.
+
+„Als Projekt öffnen“ erstellt einen neuen Reiter mit V1 und aktivem Clipton.
+Gekoppelte Tonspuren wie ein Replay-Mikrofon kannst du auf Wunsch mitnehmen. Freie
+Spuren und Untertitel verbleiben im Original. Speichere den Entwurf unter eigenem
+Namen. Bei sehr vielen Clips kann der Export den Grafikspeicher oder die
+Befehlslänge überschreiten. Dann kürzere Abschnitte getrennt ausgeben.
+
+SEIT 0.26.0    |    PROFI-SCHNITT
+
+Öffne nach dem Import „Spuren → Spurzentrale öffnen“. Alternativ findest du das Fenster unter „Schnitt“, „Studio +“ und per Rechtsklick auf den Spurnamen. Alle Einstellungen bleiben ein Entwurf, bis du auf „Übernehmen“ klickst. Mit Strg + Z nimmst du den gesamten Schritt zurück. Beim Testen eines alten Projekts zuerst eine Kopie sichern.
+
+Spuren einstellen. Der Regler rechts verändert die Höhe einer Spur. „Gesperrt“ schützt vor Änderungen, „Sichtbar“ blendet das Bild ein oder aus. Bei einer zusätzlichen Videospur blendet das Ausblenden auch ihren Ton aus. „Stumm“ schaltet nur den Ton ab. V1 und A1 bleiben beim Bildschnitt gekoppelt.
+
+Mehrere Clips auswählen. Halte Strg gedrückt und klicke die Clips auf V1 oder die gewünschten Zusatzspuren an. Mit F4 kannst du in der Standardbelegung einen Auswahlrahmen ziehen. Wähle im Menü „Schnitt“ die passende Gruppierung. Ziehe eine Gruppe am Clipnamen, um sie gemeinsam zu bewegen. V1 bleibt lückenlos. V1 und Zusatzspuren werden getrennt gruppiert.
+
+Zusatzspuren ausrichten. In der Spurzentrale markierst du links die gewünschten Zeilen. „Gruppieren“ verknüpft die Auswahl. „Gruppe lösen“ gibt sie wieder frei. „Zur Linie“ verschiebt die Auswahl gemeinsam an die gelbe Linie. „Lücken schließen“ zieht nur leere Zeit zwischen den ausgewählten Einzelspuren und Gruppen zusammen. Überlappungen und Abstände innerhalb einer Gruppe bleiben erhalten. Mit dem Hauptvideo gekoppelter Ton und Regiekameras bleiben vor Zeitverschiebungen geschützt.
+
+Spuren tauschen. Ziehe einen freien Clip in der Zeitleiste an der Mitte senkrecht auf eine andere Zusatzspur. Ein grüner Rahmen zeigt das Ziel. Bei einem roten Rahmen nennt das Studio den Grund. Beim Loslassen tauschen die Inhalte die Zeilen und behalten Start und Dauer. Das kann die sichtbare Reihenfolge der Ebenen verändern. Jede Zusatzspur enthält weiterhin einen Clip. Tonspuren können untereinander und visuelle Ebenen untereinander tauschen. Bei festen Gruppen zuerst die Gruppe lösen.
+
+AUDIOSTUDIO 2.0    |    GAMING-MIX
+
+Spielton liegt auf V1 / A1, dein Kommentar auf einer separaten hörbaren Tonspur. Bei Instant Replay vor der Aufnahme Systemton und Mikrofon wählen. Nach dem Sichern den Puffer stoppen und „Als Projekt öffnen“ wählen. Für eine bereits gemischte Aufnahme brauchst du einen separaten Kommentar, etwa über „Audio → Kommentar aufnehmen“.
+
+1. Öffne „Audio → Audiostudio 2.0 → Gaming-Mix“. Wähle die Mikrofonspur und prüfe, ob verknüpfte Teile derselben Aufnahme nach dem Schnitt einbezogen werden sollen. Die Funktion verarbeitet alle hörbaren V1-Clips unter dem Kommentar. Zusätzliche Musikspuren kannst du weiterhin über „Hintergrund senken“ bearbeiten.
+
+2. Die schnelle Pegelerkennung reagiert auch auf Tastenanschläge und Raumgeräusche. Beginne mit −38 dBFS. Bei leiser Stimme versuche −46 dBFS, bei vielen Nebengeräuschen −30 dBFS oder „Spracherkennung · Deutsch“. Die Spracherkennung verarbeitet die Tonspur lokal. Der Gaming-Mix arbeitet nach der Aufnahme.
+
+3. Wähle die Restlautstärke des Spieltons und die Rückkehrzeit. Für einen ersten Versuch eignen sich 25 % und 450 ms. Der Spielton wird in den 180 ms vor einem erkannten Abschnitt leiser. Das Studio verbindet dicht aufeinanderfolgende Stellen und überträgt die Kurve auch über Schnittgrenzen. Pro Clip sind höchstens 256 Kurvenpunkte möglich.
+
+4. Optional verbessert der Assistent die Stimme, mindert gleichmäßiges Rauschen und gleicht aktive Kommentarsegmente ab 0,4 Sekunden auf ein Ziel von −16 LUFS an. Die Spitzenreserve hat Vorrang. „Spitzen prüfen“ misst den neuen Mix und senkt bei Bedarf den Master auf maximal −2 dBTP vor der Kodierung. Das ist eine einmalige Pegelkorrektur. Nach weiteren Änderungen am Mix erneut prüfen. Zusätzliche Equalizer-Vorlagen für Headset, Dialog und Rumpeln findest du unter „Spur verbessern“.
+
+5. Klicke „Mix prüfen“. Lila markiert erkannte Abschnitte, Türkis zeigt die geplante Lautstärke des Spieltons. Wähle eine Zeit und höre über „Vorher“ und „Nachher“ dieselbe Stelle an. „Übernehmen“ ersetzt die automatische Absenkung der betroffenen Spielclips. Manuelle Lautstärkepunkte bleiben erhalten. Strg + Z macht den Schritt rückgängig. Prüfe vor dem Export Anfang, Schnitte und Ende des Videos.
+
+SEIT 0.25.1    |    HARDWARE-MANAGER
+
+Öffne Studio + → Hardware-Manager. Beim Start ermittelt das Studio Prozessor, Kerne und Threads, RAM, Grafikadapter mit dediziertem Speicher und den Modus des Hauptmonitors. Windows kann eine etwas kleinere nutzbare Speichergröße als die Verkaufsangabe melden. Die Werte oben zeigen die aktuelle Auslastung. Für die GPU dienen NVIDIA-Messdaten oder der höchste von Windows gemeldete Wert einer GPU-Einheit. Ein Strich steht für einen fehlenden Messwert.
+
+Nach einem Hardwarewechsel startet die Prüfung automatisch erneut. Das Studio verarbeitet kurze lokale Testmuster für H.264 und HEVC. Es prüft das Lesen separat. Je nach Grafikkarte, Treiber und FFmpeg stehen NVIDIA NVENC, AMD AMF, Intel Quick Sync, libx264, libx265 oder Windows Media Foundation zur Wahl. Die ersten Testbilder bestätigen die Grundfunktion. Eine bestimmte Auflösung oder Live-Aufnahme unter Spielelast kann trotzdem zu anspruchsvoll sein.
+
+Automatisch passt die Vorschau an die vorhandenen Ressourcen und den Clip an. Maximale Leistung erlaubt höhere Vorschauauflösungen, Ausgewogen begrenzt sie auf 1280 Pixel, Energiesparend auf 720 Pixel. Benutzerdefiniert bietet die Wahl von Encoder und Vorschaugrenze. Das Bildpufferbudget hängt von Profil und RAM ab. Eine manuelle Vorschaugröße hat Vorrang. „Speichern“ übernimmt das Profil ohne Änderung des Projekts. Die Einstellungen unter Leistung und Sicherung für die Decodierung bleiben separat.
+
+Fehlt der bevorzugte Encoder, wählt das Studio pro Format eine verfügbare Alternative. Der gespeicherte Wunsch bleibt erhalten. Wenn das Lesen oder Schreiben eines Formats nicht funktioniert, prüfe die Treiber sowie die Einrichtung von FFmpeg 9.1 Full mit Videowerkzeuge.exe. Es erfolgt kein automatischer Download. Frühere Hinweise zu NVENC beschreiben den NVIDIA-Betrieb.
+
+„Leistung testen“ verarbeitet 120 synthetische Full-HD-Bilder mit dem angezeigten H.264-Encoder und schreibt kurzzeitig 16 MiB auf das aktive Cache-Laufwerk. Die Messung umfasst den Startaufwand. Sie dient als Orientierung und sagt keine Bildrate im Spiel voraus. Die Empfehlung ändert keine Einstellungen. Nach einem Hardwarewechsel empfiehlt sich zusätzlich ein kurzer Test mit einer eigenen Aufnahme.
+
+Für anspruchsvolle V1-Quellen bietet der Hardware-Manager kleinere Vorschaukopien an. Erst „Proxys erstellen“ startet die Arbeit. Ton und Export nutzen die Originaldateien. Zum Entfernen der Vorschaukopien verwende „Studio → Cache leeren“. Beim Export über „Exportieren“ und beim Stapel erscheint nach der Anlaufphase die geschätzte verbleibende Zeit für das aktuelle Video. Effekte können die Schätzung verändern.
+
+SEIT 0.25.0    |    EINSTELLUNGEN
+
+Öffne Studio + → Einstellungen → Speicherorte. Über „Wählen …“ legst du getrennte lokale Ordner für Aufnahmen, Instant Replay, Projekte, Exporte und Cache fest. Mit ↺ stellst du die jeweilige Vorgabe wieder her. Ohne eigenen Replay-Ordner gilt der Aufnahmeordner. Bestätige mit „Speichern“. Bestehende Dateien werden weder verschoben noch gelöscht.
+
+Für den ersten Test kannst du zum Beispiel G:\Videos\Replays wählen und für die Vorschau G:\Videos\Cache. Lege die Ordner bei Bedarf im Ordnerdialog an. Wähle private Ordner außerhalb der Cloud-Synchronisation. Die Anzeige zeigt den aktuell freien Speicher auf den Laufwerken. Der Cache für temporäre Studio-Dateien und Proxys wechselt beim nächsten Start. Falls er fehlt, weicht das Studio auf den temporären Windows-Ordner aus und weist darauf hin.
+
+Unter „Leistung und Sicherung“ kannst du die GPU für die Vorschau bevorzugen oder den Standarddecoder wählen. Das beeinflusst weder die Exportqualität noch den Aufnahmeencoder. Wähle außerdem die Speicherwarnung und das Intervall für den automatischen Versionsverlauf. Der Verlauf ersetzt keine separate Sicherung deiner Projektdateien und Originalvideos.
+
+Unter „Tasten und Replay“ kannst du die Schnitt-Tasten bearbeiten, zwei verschiedene Replay-Kürzel wählen und einen Windows-Bestätigungston einschalten. Bei Systemton kann dieser Ton im nächsten Replay zu hören sein. Persönliche Einstellungen und die Wiederherstellung bleiben im Windows-Benutzerprofil. Bei beschädigten Einstellungen versucht das Studio, die vorherige Sicherung zu lesen.
+
+Auf dem Startbildschirm und in der F1-Hilfe stehen „SaarOSS.de – Michael Nicola“ und „Programmiert von ChatGPT (OpenAI)“. Beide Zeilen gehören nur zur Oberfläche.
+
+INSTANT REPLAY 2.0
+
+1. Öffne Studio + → Instant Replay. Wähle Bildschirm, Dauer (30, 60, 120, 180 oder 300 Sekunden), Bildrate und Zielordner. Für 5120 × 1440 beginne mit 60 Sekunden, 30 Bildern/s, Originalbreite und CQ 21. „Merken“ speichert die Auswahl ohne Aufnahme. Beim nächsten Öffnen bleibt der Puffer aus. Prüfe vor dem Start den gewählten Bildschirm.
+
+2. CQ passt die Datenrate an das Bild an. Kleinere CQ-Werte erhalten meist mehr Details und benötigen mehr Platz. Der CQ-Modus ist auf 65 Mbit/s begrenzt. Für besser planbare Dateigrößen wähle eine Zielbitrate von 10 bis 100 Mbit/s. Bei hoher Last kannst du die maximale Bildbreite verringern. Das Seitenverhältnis bleibt erhalten. Der angezeigte Platzbedarf enthält eine Reserve für das Sichern.
+
+3. Für Spielton wähle das Ausgabegerät des Spiels. Alle Töne dieses Geräts einschließlich Sprachchat können aufgenommen werden. „Mikrofon aufnehmen“ muss bei jedem Öffnen ausdrücklich aktiviert werden. Bei beiden Quellen erhältst du zwei getrennte AAC-Spuren in der MP4. Manche Player spielen jeweils nur eine Tonspur ab.
+
+4. Der gesamte gewählte Monitor einschließlich Benachrichtigungen wird aufgezeichnet. Schließe vertrauliche Inhalte. „Puffer starten“ speichert die Einstellungen und startet den Puffer. Minimiere das Fenster und wechsle zum Spiel. Bei belegten Kürzeln bleibt die Aufnahme aus. Nach den ersten Sekunden erscheinen die CPU-Last des Aufnahmeprozesses, Puffergröße, Videodatenrate und freier Speicher.
+
+5. Standardmäßig sichert Strg + Umschalt + F8 eine MP4. Alternativ klicke auf „Replay sichern“. Beide Kürzel gelten nur bei aktivem Puffer. Das Studio sichert abgeschlossene Abschnitte ab einem Schlüsselbild. Die jüngsten rund zwei Sekunden können fehlen. Warte nach der Szene kurz und vor dem Stoppen auf die Bestätigung. Am Anfang steht nur die bereits gepufferte Zeit zur Verfügung.
+
+6. Strg + Umschalt + F10 oder „Puffer stoppen“ beendet die Aufnahme. Wähle ein gesichertes Replay und „Als Projekt öffnen“. Bei zwei Quellen kannst du nun Systemton und Mikrofon getrennt regeln. Beim normalen Export werden beide Spuren gemischt. Bewahre die Original-MP4 mit den Einzelspuren auf.
+
+Das Studio puffert HEVC mit dem gewählten Encoder in kleinen MKV-Dateien im gewählten Ordner. Ton bleibt bis zur Sicherung im Arbeitsspeicher. Alte Abschnitte werden fortlaufend gelöscht. Beim normalen Stoppen wird der Sitzungspuffer entfernt. Gesicherte MP4-Dateien bleiben erhalten. Nach einem Absturz können Reste im Unterordner .SaarOSS-Puffer-… liegen. Prüfe sie erst nach dem Schließen des Studios.
+
+Teste vor der ersten langen Runde eine kurze Szene mit Ton. Prüfe die MP4 auf flüssiges Bild und synchronen Ton. Bei schwarzem Bild versuche den rahmenlosen Fenstermodus. Nutze beim Test nur ein Aufnahmeprogramm. Die Bildrate ist ein Ziel. Die NVIDIA-App bleibt unverändert.
+
+HIGHLIGHT-VIDEO UND LIVE-VORSCHAU
+
+Öffne F2 → Gaming-Assistent 2.0 und starte die Suche. Das kleine Analysebild
+stammt aus der laufenden Bildprüfung. Es ist bewusst niedrig aufgelöst.
+Nach der Anlaufphase erscheint die geschätzte Restzeit. Bei großen
+H.264- und HEVC-Aufnahmen versucht das Studio, die Analysebilder
+schon beim Decodieren mit NVIDIA CUVID zu verkleinern.
+
+„Alle Highlights“ und „Spielpausen“ ergänzen die Auswahl über alle Filter.
+Gesperrte Pausen werden ausgelassen. „Leeren“ löscht die Haken.
+Mit „Vollbild“ prüfst du eine Fundstelle stumm. Die Leertaste startet
+und stoppt die Wiedergabe. Esc führt zurück.
+
+„Übernehmen“ kürzt markierte Pausen und setzt Markierungen für die
+gewählten Highlights im bisherigen Projekt. Strg+Z macht dies rückgängig.
+
+„Highlight-Video …“ erstellt stattdessen einen eigenen Projektentwurf.
+Wähle die gewünschte Zieldauer. Bei knappem Platz haben bewegungsreiche Stellen Vorrang.
+Die Szenen bleiben in zeitlicher Reihenfolge. Die Längenberechnung
+berücksichtigt den gewählten Übergang. Fehlende Zeit wird nicht aufgefüllt.
+
+Der Entwurf enthält die ausgewählten V1-Ausschnitte mit aktivem Clipton.
+Freie Spuren und Untertitel bleiben im ursprünglichen
+Projekt. Haken für Kürzungen werden beim Öffnen des Entwurfs verworfen.
+Kontrolliere bei Hochformat die Bildgestaltung über „Gaming“. Speichere
+den neuen Reiter unter eigenem Namen und wähle dann „Exportieren“.
+
+SEIT 0.23.0    |    GAMING-ANALYSE
+
+1. Öffne dein Projekt mit den Spielaufnahmen auf V1. Drücke F2 und
+wähle „Gaming-Assistent 2.0 …“. „Gaming“ daneben ist die bisherige Vorlage
+für einen Textauftrag. Zur Analyse gelangst du auch über „Studio +“.
+
+2. Mit „Analyse starten“ prüfst du die Bilder lokal. Der Fortschritt zeigt
+den aktuellen Clip und die verarbeitete Zeit. Die Voreinstellung sucht
+ruhige Stellen ab 3 Sekunden. Mit 2 Sekunden findest du auch kurze Pausen.
+5 oder 8 Sekunden reduzieren die Zahl der Vorschläge. Der Spielton
+bleibt unberücksichtigt, damit Musik die Pausensuche nicht verhindert.
+
+3. Klicke links auf eine Fundstelle. „Ansehen“ spielt bis zu 12 Sekunden
+ab Beginn der Stelle stumm ab. Die Vorschau zeigt die Quelle ohne Effekte.
+Ein ruhiges Bild kann auch ein Dialog mit wichtigem Ton sein. Höre im
+Zweifelsfall vor dem Kürzen im Hauptfenster noch einmal hinein.
+
+4. Hake nur passende Stellen an. Eine Kürzung entfernt den Zeitbereich
+aus der Schnittfolge. Ein Action-Highlight setzt eine Markierung am
+Anfang der Stelle. Die Auswahl bleibt beim Filtern erhalten. Kontrolliere
+unten die Anzahl und die neue Laufzeit. Erst „Übernehmen“ ändert das
+Projekt. Strg+Z macht den gesamten Schritt rückgängig.
+
+Wie treffsicher ist die Suche? Das Studio prüft zweimal pro Sekunde
+Bewegung, Helligkeit, Farbe und ähnliche Bildfolgen innerhalb eines Clips.
+Spielpause, Ladebild, Menü, Inventar, Wiederbelebung und Wiederholung
+sind Schätzungen. Auch ein schneller Kameraschwenk kann ein Highlight
+ergeben. Das Studio liest keine Spieldaten aus. Clips unter 2,5 Sekunden
+werden übersprungen. Die Liste enthält höchstens 100 mögliche Kürzungen
+und 360 Highlights. Bei überlappenden Zusatzspuren oder Untertiteln ist
+die Kürzung geschützt. Prüfe vor dem Kürzen auch die Spursperren.
+
+Vorschau für breite Aufnahmen. Verwende „Full HD“ für den Schnitt und
+halte das Video für Details an. Nach kurzer Pause lädt die Clipvorschau
+das Standbild aus dem Original nach. Bei der Wiedergabe erlaubt „Ultra“
+bis 3840 und „Original“ bis 5120 Pixel Breite. Bei Rucklern zurück auf
+„Full HD“ wechseln. Die berechnete Projektvorschau bleibt auf höchstens
+3840 Pixel Breite begrenzt. Die Wahl der Vorschau ändert den Export nicht.
+
+Chat-Apps ohne API. Unter F2 versucht „Windows-App bevorzugen“ zuerst,
+die registrierte Copilot- oder ChatGPT-App zu öffnen. Falls der Start
+fehlschlägt, öffnet das Studio die Webseite. Entferne den Haken für
+direkten Browserstart. Das Studio merkt sich die Wahl lokal. Prüfe den
+kopierten Auftrag vor dem Einfügen. Erst wenn du ihn im Chat selbst
+sendest, erhält der Dienst den Text. Das Studio lädt keine Videos hoch.
+
+SEIT 0.22.2    |    AV1-VORSCHAU
+
+Wähle in der Clipvorschau „Full HD“. Beim Abspielen von AV1 versucht
+das Studio, die Grafikkarte über D3D11VA zu nutzen. Der Hinweis
+„Grafikbeschleunigung aktiv“ steht unten im Studio, sobald die ersten
+Bilder bereitstehen. Für gleichmäßige Wiedergabe puffert das Studio
+einige Bilder im Arbeitsspeicher. Die Vorschau läuft mit 30 Bildern pro
+Sekunde. Eine Aufnahme mit 60 Bildern pro Sekunde bleibt im Original
+unverändert. Für einen Export mit 60 Bildern pro Sekunde wähle rechts
+unter „Ausgabe“ die Einstellung „60 Bilder/s“.
+
+Liefert die Hardware beim Start kein Bild, versucht das Studio den
+Standarddecoder. Falls die Vorschau dann stockt, nutze „Studio“ →
+„Proxys für große V1-Videos erstellen“. Diese verkleinerten Arbeitskopien
+gelten nur für die Vorschau. Die Wiedergabe nutzt bevorzugt den
+gemeinsamen Windows-Audioausgang über WASAPI. Die Aufnahme- und
+Exporteinstellungen bleiben erhalten.
+
+Für die Installation und die Rückkehr zur vorherigen Version folge der Anleitung am Anfang dieses Handbuchs. Hebe eine separate Kopie des Projekts auf.
+
+SEIT 0.22.1    |    SCHNITTASSISTENT
+
+Öffne den Schnittassistenten mit F2, wähle „Pausen + YouTube“ und klicke
+auf „Lokal prüfen“. Unten siehst du die Phase, die Stelle im jeweiligen
+Clip, die bisherige Laufzeit und den Fortschritt der Analyse. Diese Anzeige
+bleibt beim Scrollen sichtbar. Bei einem Clip mit Ton zählt die Bildprüfung
+bis 50 Prozent, danach prüft das Studio den Originalton ab dem Clipanfang.
+Die Prozentzahl bezieht sich auf die verarbeiteten Bild- und Tonabschnitte.
+Die beiden Durchläufe können unterschiedlich lange dauern. Stumme Clips
+benötigen nur den Bilddurchlauf. Clips unter drei Sekunden werden übersprungen.
+Die Anzeige meldet separat, wenn Vorschaubilder für Vorschläge geladen werden.
+
+Die Suche erkennt mindestens drei Sekunden mit kaum Bewegung und bei
+Clips mit Ton zugleich sehr leisem Originalton. Auch Geräusche in einem
+Spielmenü können einen Treffer verhindern. Geschützte Bereiche bleiben
+erhalten. Die Erkennungsregeln sind dieselben wie in 0.22.0.
+
+Bei Vorschlägen wähle links die gewünschten Zeitbereiche. Prüfe rechts
+die Optionen und unten die neue Dauer. „Übernehmen“ ändert die Zeitleiste.
+Kontrolliere die Projektvorschau vor dem Export. Strg+Z macht den übernommenen
+Plan rückgängig. „Abbrechen“ beendet eine laufende Analyse ohne Änderung.
+
+Bei null Treffern bleibt der Clip vollständig. Ohne einen Schnitt zwischen
+zwei Clips lässt sich kein Übergang setzen. Sind auch die Einstellungen
+unverändert, bleibt „Übernehmen“ grau. Über „Schließen“ kommst du zurück.
+Um eine Stelle manuell zu entfernen, markiere V1 und setze die gelbe Linie
+auf den Anfang der Stelle. Drücke S, gehe zum Ende und drücke erneut S.
+Klicke auf das Mittelstück und dann auf „Entfernen“. Bei geänderter
+Tastenbelegung gilt die in der Hilfe angezeigte Taste.
+
+Entpacke diese Ausgabe separat. Speichere offene Projekte und beende
+das alte Studio, bevor du die neue Version öffnest. Die Projektformate
+sind gegenüber 0.22.0 unverändert. Zur Rückkehr öffne die gesicherte
+Projektkopie wieder mit der bisherigen Version.
+
+SEIT 0.22.0    |    NVIDIA UND ULTRAWIDE
+
+SCHNELLSTART FÜR DEIN SPIEL
+
+1. Nimm dein Spiel mit der NVIDIA App auf und beende oder speichere
+den Mitschnitt. Das Studio ändert keine Aufnahmeoptionen der NVIDIA App.
+2. Öffne im Studio „Medien“ und klicke auf „NVIDIA“. Wähle bei Bedarf
+den lokalen Aufnahmeordner mit den Spielunterordnern aus. Speichere die
+Einstellungen. Nach zwei Prüfungen erscheinen die fertigen Dateien.
+3. Über das Plus bei einer der drei neuesten Aufnahmen hängst du sie an V1
+an. Für andere Aufnahmen suche im NVIDIA-Fenster nach Spiel, Datum oder
+Dateiname, zum Beispiel „Diablo“ oder „Highlights“. Markiere mehrere
+Treffer mit Strg und wähle „Auswahl einfügen“. Sie werden nach Änderungszeit
+vom ältesten zum neuesten eingefügt.
+4. Spiele die Projektvorschau ab. Stelle im Mixer die Lautstärke der
+Tonspuren ein und prüfe vor dem Export, ob alle Anzeigen zu sehen sind.
+
+LOKALE ORDNERÜBERWACHUNG
+
+Falls Videos\NVIDIA existiert, prüft das Studio diesen Ordner beim ersten
+Start automatisch. Du kannst die Überwachung unter „Medien“ → „NVIDIA“
+abschalten oder einen anderen lokalen Ordner auswählen. Änderungen werden
+mit „Einstellungen speichern“ oder „Auswahl einfügen“ übernommen.
+Die Auswahl gilt für das Studio auf diesem PC und bleibt nach dem Schließen
+erhalten. Es gibt keinen zusätzlichen Hintergrunddienst.
+
+Im Abstand von etwa fünf Sekunden prüft das Studio die Dateiinformationen
+der neuesten 1.000 Videos bis zu acht Unterordner tief. Nach zwei gleichen
+Messungen bei Dateigröße und Änderungszeit prüft es auf Schreibzugriffe.
+Das kann etwa fünf bis zehn Sekunden dauern. Die erste Ordnerebene dient
+als Spielname. Die angezeigte Zeit ist das lokale Änderungsdatum.
+Erst beim Einfügen prüft das Studio die Mediendaten. Bei Problemen bitte
+die Aufnahme in der NVIDIA App beenden und den Ordner kontrollieren.
+Das Studio verschiebt und löscht keine Aufnahmen. Speichere Originaldateien
+dauerhaft am gleichen Ort. Eine Projektdatei enthält Verweise darauf.
+
+GETRENNTE TONSPUREN
+
+„Weitere Tonspuren aus Videos separat einfügen“ ist anfangs aktiv.
+Das gilt auch für „Videos importieren“ und das Hereinziehen von Videos.
+Bei einer mehrspurigen Aufnahme bleibt der erste Ton auf A1. Für jede
+weitere eingebettete Tonspur legt das Studio eine eigene Zeile an.
+Namen wie „Mikrofon“ stammen aus der Datei. Ohne brauchbare Bezeichnung
+steht dort beispielsweise „Tonspur 2“. Höre die Spuren einzeln ab.
+Liegt nur eine fertige Mischung vor, lässt sie sich hier nicht auftrennen.
+
+Beim Teilen von V1 teilt das Studio auch den verbundenen Zusatzton. „V1“ am
+Anfang der Zusatzspur zeigt die Verbindung an. Beim unabhängigen Ändern
+ihrer Zeit löst sich die Spur vom Videoschnitt. Auch im Menü der Spur
+kannst du „Ton vom V1-Schnitt lösen“ wählen. Vor weiteren Schnitten
+gesperrte verbundene Spuren entsperren. Über Rechtsklick auf das Video
+und „Weitere Tonspuren einlesen“ kannst du zusätzliche Spuren nachholen.
+Schon gelöste Spuren bleiben separat bestehen. Achte auf doppelten Ton.
+Der MP4-Export enthält den fertigen Mix.
+
+ULTRAWIDE UND YOUTUBE
+
+„Studio +“ → „Ultrawide“ zeigt rechts eine weitere Leiste mit Zugriff
+auf Aufnahmen, Gaming, Regie, Farbstudio und Ton. Bei wenig Platz
+verschwindet sie vorübergehend. Vergrößere dann das Programmfenster.
+Nutze „Studio“ → „Arbeitsbereich speichern“, um die Ansicht abzulegen.
+
+Der Bildschirm und das Ausgabeformat sind unabhängig. Für YouTube kannst
+du vor dem Einfügen über die NVIDIA-Übersicht die Option für 16:9 aktivieren.
+Bei einer ersten ultrabreiten Aufnahme im leeren Projekt wird dann ein
+mittiger Ausschnitt von 2560 × 1440 vorbereitet. Ab 49 Bildern pro Sekunde
+stellt das Studio 60 ein, sonst 30. Bei 5120 × 1440 liegen zunächst links
+und rechts je 1280 Pixel außerhalb des Bildes. Passe den Ausschnitt an
+oder wähle „Ganzes Bild“, wenn am Rand wichtige Anzeigen stehen.
+Vorhandene Projekte behalten ihre Ausgabegröße.
+
+Die NVIDIA App übernimmt weiterhin die Aufnahme. Ein eigener
+SaarOSS-Instant-Replay-Puffer ist in dieser Ausgabe noch nicht enthalten.
+
+PROJEKTE UND RÜCKKEHR
+
+Speichere zuerst eine Projektkopie unter einem neuen Namen. Projekte
+mit den neuen Tonspurverweisen verwenden Format 17 und benötigen 0.22.0.
+Für die Rückkehr zur vorherigen Version öffne dort das unveränderte
+Original. Beim Ersetzen eines Projekts enthält die .svs.bak-Datei den
+vorigen Stand. Kopiere sie unter neuem Namen mit der Endung .svs.
+Eine Kopie im Format 17 braucht ebenfalls 0.22.0. Sichere die Medien
+zusätzlich. Die folgenden Kapitel beschreiben die bisherigen Funktionen.
+
+SEIT 0.21.0    |    STUDIO +
+
+
+
+MEHR PLATZ FÜR SPUREN
+
+1. Ziehe den mintfarbenen Griff zwischen Vorschau und Zeitleiste nach oben.
+   Doppelklick vergrößert die Zeitleiste. Ein weiterer Doppelklick bringt
+   die vorige Höhe zurück. Die normale Höhe bleibt beim Neustart erhalten.
+2. Rechtsklick auf den Griff → Zeitleiste abdocken. Ziehe das Fenster am
+   Titelbalken auf einen anderen Monitor. Schließe es zum Andocken. F6
+   speichert die Anordnung mitsamt Zeitleiste. „Automatische Höhe“ im
+   Kontextmenü stellt die automatische Größenwahl wieder her.
+3. Über den Spuren scrollt das Mausrad nach oben und unten. Umschalt mit
+   Mausrad bewegt die Ansicht seitlich, wenn die Zeitleiste vergrößert ist.
+   Strg mit Mausrad zoomt am Mauszeiger.
+4. Rechtsklick links auf eine Zusatzspur → Oben anheften oder Einklappen.
+   Die Raute kennzeichnet angeheftete Spuren. Anheften ändert lediglich die
+   Anzeige. Die Reihenfolge für den Export bleibt erhalten.
+5. Mit F4 mehrere Zusatzspuren auswählen und per Rechtsklick gruppieren.
+   Beim Ziehen bleiben ihre Abstände erhalten. Ein Rechtsklick hebt die
+   Gruppe wieder auf. Die Gruppe lässt sich auch gemeinsam einklappen.
+   Auf V1 Clips per Strg-Klick auswählen und mit Rechtsklick verknüpfen.
+   Unten am Clipnamen bewegen. Einzelne Clips bleiben getrennt kürzbar.
+6. Bei eingeschaltetem Magnet zeigt eine mintfarbene Linie das Einrasten.
+   Umschalt unterdrückt es. Die Lücke einer einzelnen Zusatzspur zur
+   vorherigen Ebene derselben Art schließt du über das Kontextmenü.
+   V1 bleibt lückenlos. Rechtsklick auf den zweiten Clip → Schnittbilder
+   vergleichen zeigt das letzte und das erste Bild nebeneinander.
+
+PROJEKTREITER UND SEQUENZEN
+
+Öffne oben links „Studio +“. „Neuer Projektreiter“ lässt die aktuelle
+Arbeit geöffnet. „Weiteres Projekt öffnen“ lädt eine zusätzliche .svs.
+Ein Punkt markiert ungespeicherte Änderungen. Jeder Reiter hat seinen
+eigenen Rückgängig-Verlauf. Speichere jeden Entwurf einzeln, vor allem vor
+dem Schließen des Studios. Reiter liegen im Arbeitsspeicher. Wenn du zwischen
+ungespeicherten Projekten wechselst, legt das Studio einen Stand im Verlauf
+ab. Strg+C und Strg+V funktionieren auch zwischen Reitern.
+
+„Sequenz aus Projekt einsetzen“ rendert ein gespeichertes Teilprojekt in
+eine neue MP4 und fügt sie an der gelben Linie ein. Hebe Teilprojekt,
+Quelldateien und MP4 auf. Mit Rechtsklick auf den Sequenzclip öffnest du
+das Teilprojekt in einem Reiter. Speichere Änderungen im verknüpften
+Teilprojekt und wähle im Hauptprojekt „Sequenz neu rendern“. Verwende einen
+neuen Filmnamen. Die alte Filmdatei bleibt erhalten. Der verwendete
+Ausschnitt bleibt gleich. Kürze ihn vorab, falls die neue Fassung kürzer
+wird. Änderungen werden erst nach diesem Schritt sichtbar. Bei einem
+Archiv das verknüpfte .svs und die Quellen des Teilprojekts separat sichern.
+
+FARBSTUDIO
+
+Wähle einen V1-Clip und setze die gelbe Linie auf ein aussagekräftiges Bild.
+Studio + → Farbstudio öffnet das Standbild ohne weitere Ebenen.
+Ziehe die Trennlinie für den Vergleich. Die Pipette setzt einen angeklickten
+neutralen Weiß- oder Grauton als Referenz. „Automatik“ schätzt einen
+Weißabgleich aus Farbmittelwerten. „An Vorgänger angleichen“ nutzt dafür das
+Endbild des letzten Clips. Prüfe beides besonders bei farbigem Licht.
+
+Ziehe in den Farbrädern den Punkt für Schatten, Mitteltöne oder Lichter.
+Rechtsklick neutralisiert ein Rad. Die Gradationskurve hat drei Regler.
+Die sechs Farbbereiche verändern die Sättigung. Ein Doppelklick stellt den
+jeweiligen Regler zurück. „LUT laden“ liest eine lokale .cube-Datei mit
+2 bis 65 Stufen je Achse und Wertebereich 0 bis 1. Das Studio bettet eine
+auf 17 Stufen je Achse und 8 Bit umgerechnete Tabelle ins Projekt ein.
+Die Korrektur nutzt SDR. Standbild und Export können durch Umrechnung
+geringfügig abweichen. „Übernehmen“ ändert den Clip, Strg+Z macht den
+Schritt rückgängig. Über Strg+C und Strg+Umschalt+V kannst du die Farbe
+weitergeben. Die LUT-Datei muss nach dem Speichern nicht mehr vorliegen.
+
+BILDLABOR
+
+Wähle das Quellbild für die Farbproben mit der gelben Linie. Linksklick
+nimmt eine Motivfarbe auf. Rechtsklick markiert Hintergrundfarben.
+Das Verfahren lernt zusätzlich aus Randpixeln. Kontrolliere die violett
+angezeigten transparenten Stellen. Das Modell trennt ähnliche Farben nur
+bedingt. Es erkennt keine Personen oder Objekte nach ihrem Namen.
+
+„PNG freigestellt“ speichert das Standbild in Laborauflösung mit maximal
+920 Pixeln Kantenlänge. „MOV mit Alpha“ berechnet den gewählten Clip in
+Quellauflösung mit derselben Farbmaske für alle Bilder. Probiere zunächst
+einen kurzen Ausschnitt, da QuickTime Animation große Dateien erzeugt.
+Die MOV-Ausgabe ist für Programme mit Alpha-Unterstützung gedacht. Zur
+Überlagerung eines Einzelbilds im Studio empfiehlt sich das PNG.
+
+„Verbesserte MP4 speichern“ verarbeitet nur den Quellbereich dieses Clips
+und seinen Originalton, ohne Projektspuren oder Farbkorrekturen. Aktiviere
+Rauschminderung und/oder doppelte Auflösung. Der Standard verwendet Lanczos
+mit bildabhängiger Schärfe. Optional lernt ein kleines Regressionsmodell aus
+verkleinerten Beispielen des Standbilds, wie es Kanten ergänzen kann.
+Das Lernen und die Pixelkorrektur laufen auf der CPU, die H.264-Kodierung
+auf NVENC. Maximal 7680 × 4320 nach der Verdopplung. Der Encoder kann
+weitere Grenzen haben. Fehlende echte Bilddetails lassen sich nicht
+zuverlässig rekonstruieren. Es wird kein externes Bildmodell geladen.
+
+LOKALE REGIE UND SPRACHE
+
+Studio + → Regie legt immer eine Arbeitskopie an. Beispiel für das Textfeld
+„5 Minuten Highlights mit sanften Übergängen und Titel“. Die Regelanalyse
+versteht Zieldauer in Sekunden oder Minuten sowie die Schlüsselwörter Titel
+und Übergänge. Sie sortiert Abschnitte nach Bildbewegung und Originalton.
+Die Auswahl läuft chronologisch. Blenden verkürzen die Gesamtdauer etwas.
+Sie werden an neu entstandenen Clipgrenzen angelegt. Bei durchgehenden
+Abschnitten kann eine Blende entfallen. Es gibt keine Erkennung bestimmter
+Gegner, Siege oder Kämpfe. Prüfe Schnitte und Ton vor dem Export. Unter
+Produktion → Highlights kannst du alternativ von Hand auswählen.
+
+„Sprechpausen und Wiederholungen prüfen“ nutzt vorhandene Untertitel oder
+deutsche Whisper-Erkennung. Kommentare markieren lange Pausen, identische
+Nachbarzeilen und mögliche Füllwörter. Prüfe die Fundstellen und entferne
+sie nach Wunsch über Produktion → Textschnitt. Die Sprachverbesserung
+aktiviert Rauschreduktion und Klarheit für den gewählten V1-Clip.
+„Bewegung folgen und zoomen“ schätzt die Bewegung im Bild und erstellt
+Kamerapunkte. Für ein bestimmtes Motiv unter Animation die Verfolgung
+durch Anklicken starten. Kontrolliere Kamerapunkte nach Szenenwechseln.
+
+GAMING UND EINGABEN
+
+Für 5120 × 1440 verwende Gaming → 16:9 mit 2560 × 1440. Versetze wichtige
+Spielanzeigen einzeln. Für Hochformat erzeugt Regie → Shorts einen eigenen
+Entwurf nur aus dem ausgewählten Clip mit Bewegung und 1080 × 1920.
+Gestalte die übrigen Ebenen anschließend für das neue Bildformat.
+
+Unter „Titel, Pfeile und Eingabedaten“ erzeugst du bearbeitbare Ebenen
+für Schaden, Mausmarkierung, Pfeile, Leuchtschrift, Intro, Outro, Flammen,
+Nebel und Blitze. Deren Position und Bewegung kannst du unter Animation
+ändern. Das Effektstudio bietet zusätzlich eigene Vorlagen. Für Eingaben
+importiere eine lokale UTF-8-Textdatei mit Semikolon als Feldtrenner.
+Jede Zeit gilt in Sekunden ab der gelben Linie. Beispiel ohne Kopfzeile
+
+0.5;Leertaste
+1.9;Klick;0.45;0.60
+
+Bei vier Feldern geben die letzten beiden Zahlen die Klickposition in
+Bildanteilen von 0 bis 1 an. Pro Zeile entsteht eine kleine Animation.
+Die Datei darf maximal 256 KB enthalten. Im Projekt sind bis zu 500 Ebenen
+möglich. Die Anwendung zeichnet keine Tastatureingaben im Hintergrund auf.
+
+EXPORT, LEISTUNG UND RETTUNG
+
+Unter Studio + → Projektreiter im Hintergrund exportieren wählst du die
+Filme aus. Jeder Export verwendet den Stand beim Start des Stapels. Danach
+kannst du weiterarbeiten. Über Studio + kannst du den Stapel abbrechen.
+Fertige Dateien bleiben erhalten. Die Einzelprüfung unter Produktion solltest
+du vor dem Stapel je Projekt durchführen. Auch Hintergrundexporte können
+die Wiedergabe bremsen. Für aufwendige Effekte lässt sich eine Sequenz als
+MP4 vorab berechnen.
+
+„GPU und Sicherungsintervall“ zeigt, soweit über das installierte NVIDIA-
+Werkzeug verfügbar, alle zwei Sekunden GPU, NVENC und Grafikspeicher.
+Das Intervall betrifft Verlaufskopien bei Änderungen. Die zusätzliche
+Wiederherstellungsdatei wird wie bisher nach einer Bearbeitungspause
+aktualisiert. Standard für Verlaufskopien sind 30 Sekunden. Du kannst
+10 Sekunden bis 30 Minuten einstellen.
+
+Bei verschobenen Quelldateien wähle „Fehlende Medien suchen“, das Projekt
+und den Ordner mit den Originaldateien. Die Suche prüft Unterordner und
+akzeptiert nur eindeutige Dateinamen. Das Ergebnis wird als Kopie geöffnet.
+Prüfe den Inhalt, da gleichnamige Dateien nicht identisch sein müssen.
+
+PRÜFUNGEN
+
+Der neue Test im beschreibbaren Programmordner lautet
+.\SaarOSS-Video-Studio.exe --test --plus21
+Die Ergebnisse stehen in Pruefung21.txt. Quellcode\Bauen.ps1 baut mit
+dem .NET 10 SDK einen eigenen Ordner auf. Mit -Test laufen weitere Prüfungen.
+Das HTML-Handbuch enthält auch die bisherigen Funktionen nach Version.
+Die Übersicht am Anfang dieses Handbuchs beschreibt die aktuelle Bedienung.
+
+SEIT 0.20.0    |    ZEITLEISTE UND BEDIENUNG
+
+
+
+
+Öffne „Schnitt“ über der Zeitleiste. Bei wenig Platz findest du dieselben
+Befehle unter „Studio“ → „Zeitleiste und Zwischenablage“.
+
+1. Positionieren. Halte Alt und ziehe einen V1-Clip an die gelbe Einfügelinie.
+   Sie zeigt die Zielzeit vor dem Verschieben. Bei Bedarf teilt das Studio
+   den Zielclip. Es lässt mindestens 0,1 s je Teilstück stehen und weist
+   dich auf zu nahe Blenden hin. V1 bleibt lückenlos. Zusatzspuren behalten
+   ihre Projektzeit. Umschalt unterdrückt den Magneten beim Ziehen.
+   Wie bisher kannst du am Clipnamen sortieren und aus dem Vorschaubild
+   in den nächsten Clip ziehen, um eine Überblendung einzustellen.
+
+2. Auswählen. Drücke F4 und ziehe mit der linken Maustaste einen Rahmen.
+   Alternativ halte Strg und Umschalt beim Ziehen. Der Startpunkt bestimmt,
+   ob du V1 mit Originalton oder mehrere Zusatzspuren markierst.
+   Greife die Gruppe in der Mitte einer markierten Zusatzspur, um alle
+   gemeinsam zu verschieben. Strg + Klick ändert die Auswahl. Esc bricht ab.
+   Strg + A wählt alle Hauptclips. Strg + D dupliziert die Auswahl.
+
+3. Kopieren. Strg + C übernimmt die Auswahl für diese Programmsitzung.
+   Speichere das Projekt. Öffne im selben Fenster das Zielprojekt, setze die
+   gelbe Linie und drücke Strg + V. Die Quelldateien müssen verfügbar bleiben.
+   Zusatzspuren behalten ihre Abstände. Alle Starts müssen ins Zielvideo
+   passen. Der Export endet am Ende von V1. Für ein leeres Projekt übernimm
+   zuerst die Hauptclips und kopiere Zusatzspuren in einem zweiten Schritt.
+
+4. Einstellungen. Kopiere eine Quelle, markiere die Ziele und drücke
+   Strg + Umschalt + V. Wähle die gewünschten Eigenschaften aus. Bei V1
+   sind etwa Farblook, Kamerapunkte, Ton und Titel einzeln wählbar.
+   Zusatzspuren müssen vom gleichen Typ sein. Die erste kopierte Spur bzw.
+   der erste kopierte Clip liefert die Werte. Strg + Z macht Änderungen rückgängig.
+
+5. Gestaltung. Rechtsklick auf den Spurnamen → „Name, Farbe und Höhe“.
+   Wähle eine von acht Farben oder die automatische Darstellung und
+   stelle die Höhe ein. „Standard“ setzt Farbe und Höhe zurück. Der Name
+   bleibt erhalten. Die Gestaltung erscheint nur in der Zeitleiste.
+
+6. Lege die Maus kurz über ein Bild auf V1 oder in der Medienliste.
+   Das Quellbild entspricht der Position unter der Maus. Die gelbe Linie
+   bleibt stehen. F5 schaltet die Mausvorschau ein oder aus.
+
+7. F6 öffnet die Arbeitsbereiche. Sichere z. B. „Gaming“ und „Ton“ mit
+   unterschiedlichen Fensterpositionen, Breiten, Werkzeugen, Zoom, Magnet
+   und Vorschau. „Vorherige laden“ holt den Stand vor dem Überschreiben.
+   Speicherort unter %LOCALAPPDATA%\SaarOSS\VideoStudio-0.4\Arbeitsbereiche
+
+8. F7 öffnet die Produktion. F1 → „Tastenbelegung“ zeigt deine gültigen
+   Kürzel. Unter „Studio“ → „Tasten anpassen“ kannst du 23 Aktionen belegen.
+   Die 14 bisherigen Belegungen werden übernommen. Bei Kollisionen weichen
+   die neuen Aktionen auf freie Tasten aus. Die alte Werkzeuge.json bleibt
+   erhalten. Änderungen landen in Werkzeuge20.json im Ordner
+   %LOCALAPPDATA%\SaarOSS\VideoStudio-0.8.
+
+Für den automatisierten Test der Zeitleiste im beschreibbaren Programmordner
+.\SaarOSS-Video-Studio.exe --test --schnitt20
+Das Ergebnis steht in Schnitttest.txt. Der Test verwendet lokale Beispiele.
+
+SEIT 0.19.0    |    PRODUKTION
+
+SCHNELLSTART
+
+1. Lade ein Video oder die Testclips. Wähle über der Zeitleiste „Produktion“.
+   Bei wenig Platz findest du den Eintrag im Menü „Studio“.
+2. Unter „Qualitätskontrolle“ auf „Bild und Ton prüfen“ klicken. Ein Klick auf
+   eine Fundzeit springt zurück zur gelben Linie. Die optionale Prüfung vor
+   dem Export bleibt in dieser Sitzung aktiv, bis du sie wieder abwählst.
+3. Unter „YouTube“ auf „Zeitzeiger“ oder „Bilder vorschlagen“ klicken. Titel,
+   Kanal und Beschreibung eingeben. Danach Titelbild und Text lokal speichern.
+4. Unter „Ausgabe“ die Formate auswählen. Die Warteschlange exportiert ein
+   Video nach dem anderen. Bereits fertige Dateien bleiben beim Abbruch erhalten.
+
+ZEIT UND TON
+
+• Die Qualitätskontrolle wertet vier Bilder je Sekunde der V1-Quellen vor
+  Einblendungen sowie das Mischsignal vor der Begrenzung aus. Kürzere Fehler
+  können entgehen. Textränder, mögliche Pausen und die Dateigröße sind
+  Schätzungen. V1 ist konstruktionsbedingt lückenlos. Die Prüfung kontrolliert
+  auch die Verfügbarkeit der verknüpften Dateien und überstehende Ebenen.
+
+• „Highlights“ versteht Zeitangaben wie „45 Sekunden“ oder „5 Minuten“ und
+  Schlüsselwörter wie „laut“, „Pause“ und „Ladebild“. Es bewertet Bewegung
+  und Originalton in Abschnitten von bis zu sechs Sekunden. Es erkennt keine
+  bestimmten Gegner oder Spielereignisse. Klicke einzelne Vorschläge an oder
+  ab. Bei Highlights bleiben markierte Stellen erhalten. Im Pausenmodus
+  werden die markierten Zeitbereiche entfernt. Vorher Kontrollbild prüfen.
+
+• „Textschnitt“ verwendet vorhandene Untertitel oder eine lokale Transkription
+  der Hauptspur. Wähle vollständige Sprachsegmente und prüfe die Schnittzeiten.
+  Entfernen schneidet zeitgleich V1, Zusatzspuren, Untertitel und Marken.
+  Zeiten werden auf Videobilder gerundet. Reste unter 0,1 s können entfallen.
+  Bei einer betroffenen Blende, gesperrten Spuren oder Mehrkamera-Regie kann
+  der Schnitt blockiert sein. Wieder einsetzende Effekte und Tonblenden nach
+  dem Schnitt prüfen. Strg+Z macht eine Übernahme im aktuellen Projekt rückgängig.
+
+• „Vertonung“ verwendet die installierten Windows-Stimmen. Bei Synchrontext
+  eine Zeile je Untertitel verwenden. Die WAV-Datei beginnt dann bei Projektzeit
+  null und füllt Zwischenräume mit Stille. Freier Text beginnt an der gelben
+  Linie. Für englische Ausgaben kann Whisper die V1-Sprache übersetzen.
+  Andere Sprachen benötigen eigenen übersetzten Text und eine passende Stimme.
+  Passe Tempo und Tonhöhe an und höre die Aufnahme vor. Die neue Spur ergänzt
+  den Originalton. Bei Bedarf die alte Spur im Mixer leiser stellen.
+
+• „Musiktakt“ schätzt ein konstantes Tempo aus den ersten bis zu drei Minuten
+  der ausgewählten Quelle. Bei schwankendem Tempo die Marken prüfen. Tempo
+  und Einsatz lassen sich korrigieren. „Schnitte ausrichten“ nutzt pro Schnitt
+  bis zu 0,4 s Reserve beider Clips und lässt die Zusatzspuren stehen. Die
+  anderen Schaltflächen teilen V1 mit oder ohne Blitz. „Musik anpassen“ kürzt
+  eine zusätzliche Tonspur am Projektende und setzt eine kurze Ein- und Ausblendung.
+
+BILD UND VORLAGEN
+
+• „Ultrawide“ zeigt die Originalquelle und den V1-Ausschnitt am Zeitzeiger.
+  Nach dem Einstellen „Vergleich laden“ wählen. „Bewegung folgen“ entwirft
+  einen neuen Kamerapfad für den aktuellen Clip. Prüfe ihn vor der Übernahme.
+  „Anzeigen platzieren“ öffnet den Gaming-Editor für bis zu sechs Bildbereiche.
+  Übernimm Änderungen vor dem Öffnen eines anderen Fensters. Geräteansichten
+  sind Formatvorschauen. Ein anderes Exportformat allein verschiebt keine HUDs.
+
+• „Effektlabor“ kombiniert bis zu acht Ebenen. Mehrfach anklicken, Vorschau
+  prüfen und neu speichern. Die Vorschau zeigt einen Zeitpunkt. Kamerabeben
+  ersetzt den bisherigen Clip-Look. Für eigene Übergänge das Effektstudio öffnen.
+
+• „YouTube“ speichert JPG und Text. Das Titelbild stammt aus V1 ohne zusätzliche
+  Spuren. Die Kapitel stammen aus Marken oder Clipanfängen. Prüfe sie vor dem
+  Hochladen. Intro und Outro sind animierte Einblendungen. Kein Upload.
+
+• „Vorlagen“ übernimmt Zeiten, Effekte und Spuren. Schreibe {Titel}, {Kanal}
+  und {Folge} direkt in Textspuren oder Cliptitel, bevor du den Schnitt als
+  Vorlage speicherst. Über „Quellen anzeigen“ Video, Logo und Musik bei Bedarf
+  ersetzen. Die Dateien müssen für die Schnittzeiten ausreichend lang sein.
+
+PROJEKTE UND SICHERUNG
+
+Der Verlauf erstellt bei Änderungen mit zeitlichem Abstand Sicherungen und
+bewahrt bis zu 20 Stände pro Projektkennung auf. „Stand prüfen“ zeigt das
+erste V1-Bild und vergleicht den gewählten Stand mit dem aktuellen Schnitt.
+Beim Wiederherstellen eine neue Projektdatei speichern. Ein Archiv enthält
+die vollständigen Quelldateien, auch ungezeigte Szenen und verborgene Medien.
+Genügend freien Platz einplanen und nur eigene vertrauenswürdige Pakete öffnen.
+
+„Archiv erstellen“ kopiert die Medien und prüft SHA-256. Wenn du das Archiv
+verschiebst, öffne es unter „Projekte“ über „Paket prüfen und öffnen“. Wähle
+Archiv.svs. Das Programm prüft die Kopien und verbindet sie am neuen Ort.
+Eine abgebrochene Sicherung ohne vollständige Prüfliste nicht verwenden.
+Eigene Vorlagen, Mischungen, WAV-Dateien und Verlauf getrennt sichern unter
+%LOCALAPPDATA%\SaarOSS\VideoStudio-0.4 sowie in eigenen Aufnahmeordnern.
+
+Das Renderpaket teilt die Arbeit nach Ausgabeformat auf. Kopiere den ganzen
+Ordner auf jeden geeigneten PC. Öffne dort mit „Paket prüfen und öffnen“
+jeweils einen anderen Auftrag und exportiere ihn. Es gibt keine automatische
+Netzwerkverteilung und keine Aufteilung eines einzelnen Films auf Rechner.
+
+Zum Neubau mit .NET 10 SDK Quellcode\Bauen.ps1 ausführen. Mit -Test werden
+zusätzlich die Prüfungen gestartet. Einzeltest in einem beschreibbaren Ordner
+.\SaarOSS-Video-Studio.exe --test --produktion
+Die Ergebnisse stehen in Produktionstest.txt. Der Test verwendet lokale
+Beispiele, Testimpulse und verfügbare Windows-Stimmen.
+
+SEIT 0.18.0    |    AUDIOSTUDIO
+
+Speichere dein Projekt und schließe die bisherige Version. Prüfe den SHA-256-Wert
+des ZIP mit Get-FileHash und vergleiche ihn mit der beiliegenden .sha256-Datei.
+Entpacke das ZIP vollständig in einen eigenen Ordner. Öffne dort
+SaarOSS-Video-Studio.exe und arbeite zuerst mit einer Kopie deiner .svs-Datei.
+Wie bisher werden .NET Desktop Runtime 10 x64, passende Grafiktreiber und die lokalen
+Programme FFmpeg und FFprobe benötigt. Verwende dazu Videowerkzeuge.exe.
+Die Tonbearbeitung läuft lokal ohne API-Schlüssel oder Anmeldung.
+
+KOMMENTAR ZUM SPIEL AUFNEHMEN
+
+1. Lade das Video in die Zeitleiste und ziehe die gelbe Linie zum Einsatz.
+   Öffne „Audio“ und wähle „Kommentar aufnehmen“.
+2. Wähle das Mikrofon, den Speicherordner und den Vorlauf (0, 3 oder 5 Sekunden).
+   Klicke auf „Aufnahme starten“. Erst nach dem Vorlauf öffnet sich der Eingang.
+   Die Hauptspur V1 läuft stumm mit. Beobachte den Pegel beim Einsprechen.
+3. „Stoppen“ oder Esc beendet und speichert die Aufnahme. Im Vorlauf bricht
+   Esc ab. Am Projektende stoppt die Aufnahme automatisch.
+4. Höre die Aufnahme vor und klicke auf „Tonspur einfügen“. Der Kommentar
+   beginnt an der vorher gewählten Position. Auch wenn du den Dialog ohne
+   Einfügen schließt, bleibt die aufgenommene WAV-Datei im Aufnahmeordner.
+
+KLANG EINSTELLEN UND VERGLEICHEN
+
+Öffne unter „Audio“ den Eintrag „Audiostudio · Klang und Mix“. Wähle unter
+„Spur verbessern“ den Kommentar und zum Beispiel „Sprache · klar“. Ziehe die
+fünf Punkte in der Kurve oder nutze die Regler. Links liegen die Bässe, rechts
+die Höhen. Jeder Regler hat eine kurze Erklärung, wenn du mit der Maus darüber
+fährst. Bei gleichmäßigem Hintergrundrauschen zuerst „Sanft“ ausprobieren.
+
+Wähle für den direkten Hörvergleich „Pegel beibehalten“. Für eine automatische
+Anpassung wähle einen Zielwert und klicke auf „Spur analysieren“. LUFS gibt
+die wahrgenommene Lautheit an. −16 LUFS ist lauter als −20 LUFS. dBTP zeigt
+die höchsten Spitzen an. Die Automatik lässt dafür Reserve und kann daher
+unter der gewünschten Lautheit bleiben.
+
+„Vorher“ und „Nachher“ spielen bis zu zehn Sekunden ab. „Nur gewählte Spur
+anhören“ wechselt zwischen Einzelspur und Gesamtmix. „Übernehmen“ bestätigt
+die Änderungen. Prüfe am Ende bei Bedarf den „YouTube-Mix“.
+
+Unter „Hintergrund senken“ wählst du die Sprachspur und eine getrennte Spur
+mit Musik oder Spielton. Die lokale Spracherkennung markiert die Stellen zum
+Absenken. Prüfe den Vorschlag vor der Übernahme. Bereits zusammen aufgenommene
+Musik und Stimme lassen sich damit nicht unabhängig regeln.
+
+SOUNDBIBLIOTHEK
+
+Öffne „Audio“ und „Soundbibliothek“. Wähle eines der zwölf lokal erzeugten
+Geräusche oder füge bis zu 500 eigene Dateien als Verknüpfungen hinzu.
+Suche, höre vor und stelle die Lautstärke ein. „Tonspur einfügen“ setzt das
+Geräusch an die gelbe Linie und kürzt die Spur bei Bedarf am Projektende.
+„Aus Liste entfernen“ lässt deine Originaldatei auf dem Datenträger.
+
+SICHERN UND ZURÜCKKEHREN
+
+Ein aktiver Equalizer verwendet das Projektformat 14. Bewahre die alte Version
+und die ursprüngliche Projektdatei auf. Für die Rückkehr schließe 0.18.0 und
+öffne die unveränderte Projektkopie mit der alten Version. Eine .svs.bak
+kannst du als neue Datei mit der Endung .svs kopieren.
+Sichere die Mediendateien separat, auch eigene Sounds und Aufnahmen. Unter
+%LOCALAPPDATA%\SaarOSS\VideoStudio-0.4 liegen standardmäßig „Kommentare“,
+„Geräusche“ und Soundbibliothek.json. Sichere auch abweichende Aufnahmeordner.
+Für eine ältere Liste schließe das Studio, benenne die aktuelle Liste um und
+kopiere die vorhandene Soundbibliothek.json.bak als Soundbibliothek.json.
+
+Quellcode\Bauen.ps1 baut mit dem .NET-10-SDK in einen neuen Ordner.
+Mit -Test führt das Skript zusätzlich die Programmtests aus. Für den einzelnen
+Audiostudio-Test in einem separaten, beschreibbaren Ordner ausführen
+.\SaarOSS-Video-Studio.exe --test --ton18
+Tontest.txt enthält die Ergebnisse. Der Test verwendet einen simulierten
+Eingang. Prüfe dein Mikrofon mit einer kurzen Probeaufnahme und „Vorhören“.
+
+SEIT 0.17.0    |    EFFEKTSTUDIO
+
+SCHNELLSTART
+
+1. Unten links „Studio“ und „Effektstudio · Beispielprojekt öffnen“ wählen.
+   Vor dem Projektwechsel den eigenen Schnitt speichern. Das Beispiel lädt
+   Polarlicht und Morgenrot und zeigt alle 18 neuen Vorlagen in 21,8 Sekunden.
+   Projektvorschau starten. Die Beispiele enthalten keinen Ton.
+2. Für dein eigenes Projekt die gelbe Linie an die gewünschte Stelle ziehen.
+   Über „Effekte“ oder „Übergänge“ auf „Effektstudio öffnen“ klicken.
+   Alternativ unten links „Studio“ und „Effektstudio“ anklicken.
+3. Links eine Kategorie und ein Muster wählen. Die Vorschau zeigt allein den
+   Entwurf über V1-Standbildern. Unter 1,5 s läuft sie zum Prüfen langsamer.
+   Unter dem Bild pausieren oder am Regler eine Stelle wählen.
+4. Rechts Dauer, Akzentfarbe (auch als #RRGGBB), Größe und Tempo verändern.
+   Bei Partikeln erzeugt „Neue Verteilung“ ein anderes Muster. Die Verteilung
+   bleibt nach dem Speichern und im Export reproduzierbar.
+
+ÜBERGÄNGE
+
+Neonwelle, Sternentor, Splitterband, Wabenfeld, Doppelkeil, Fächerlicht.
+Diese ergänzen die 50 bisherigen Übergänge. Das Schnittziel steht unter dem
+Bild. Bei Auswahl des ersten Clips ist es der Schnitt zum zweiten Clip, sonst
+der Schnitt vor dem ausgewählten Clip. Die maximale Dauer ist zwei Sekunden
+oder 45 % des kürzeren Clips, auf ganze Bilder abgerundet. Bei sehr kurzen
+Clips kann keine Blende eingesetzt werden. „Übergang übernehmen“ ersetzt
+eine gegebenenfalls vorhandene Blende an genau diesem Schnitt.
+Zum Nachbearbeiten die Zeitmarke des Übergangs anklicken und über
+„Übergänge“ das Effektstudio erneut öffnen. Die Dauer lässt sich weiterhin
+direkt mit einem Rechtsklick auf die Sekundenanzeige bearbeiten.
+
+PARTIKEL UND TITEL
+
+Partikel    Glühwürmchen, Sternenstaub, Konfetti, Funkenflug, Lichtwirbel,
+            Schwerelos.
+Titel       Lichtspur, Kinotitel, Signal, Aufklappen, Schlagzeile, Echoschrift.
+
+„Spur einfügen“ legt eine eigene Ebene an. Für die Kombination von Partikeln
+und Titel beide nacheinander an derselben Stelle einsetzen. In der Zeitleiste
+die gewünschte Spur anklicken und rechts „Im Effektstudio bearbeiten“ wählen.
+Schriftfamilie und Schriftfarbe stehen weiterhin unter „Texte“ zur Verfügung.
+Beim Bearbeiten bleiben zusätzliche Bewegungspunkte und Spureinstellungen
+erhalten. Die Projektvorschau zeigt alle Ebenen mit dem tatsächlichen Timing.
+Strg+Z macht eine Änderung im Schnitt rückgängig.
+
+EIGENE BIBLIOTHEK UND RÜCKKEHR
+
+Rechts einen Namen eintragen und „Lokal speichern“ anklicken. Bis zu 60
+Varianten einschließlich eingegebener Titeltexte liegen auf diesem PC in
+%LOCALAPPDATA%\SaarOSS\VideoStudio-0.4\Effektstudio.json.
+Der vorherige Stand bleibt nach einem Austausch als Effektstudio.json.bak
+erhalten. Beim Wiederherstellen das Programm schließen, die JSON-Datei als
+Kopie aufheben und die gewünschte Sicherung unter Effektstudio.json ablegen.
+Das Entfernen einer Vorlage ändert keine bereits gespeicherten Projekte.
+
+Neue Effekte verwenden Projektformat 13. Alte Projekte zuerst unter neuem
+Namen sichern. Für die Rückkehr 0.17.0 schließen und mit der bisherigen
+Version die unveränderte Projektkopie öffnen. Die nachfolgenden Abschnitte
+beschreiben frühere Versionen. Deren Formatnummern gelten für den jeweiligen Stand.
+
+Zum Selbsttest in einem separaten, beschreibbaren Testordner ausführen
+.\SaarOSS-Video-Studio.exe --test --atelier
+Das Ergebnis steht in Ateliertest.txt. Quellcode\Bauen.ps1 baut mit dem
+.NET-10-SDK in einen neuen Ordner. Der Parameter -Test führt auch Tests aus.
+
+SEIT 0.16.0    |    GAMING, ZEITLEISTE UND ARBEITSBEREICH
+
+0.15.1 schließen, den bisherigen Programmordner und deine Projekte behalten.
+Das ZIP vollständig in einen eigenen Ordner entpacken und SaarOSS-Video-Studio.exe
+starten. Kein Installer und kein Austausch von Systemdateien. Wie bisher werden
+.NET Desktop Runtime 10 x64, passende Grafiktreiber und die lokalen Programme FFmpeg
+und FFprobe benötigt. Die Einrichtung wird im Schnellstart beschrieben.
+Der Scanner und LiveStudio werden weder aufgerufen noch verändert.
+
+ERSTER TEST MIT DEINER BREITBILDAUFNAHME
+
+1. Einen V1-Clip mit 5120 × 1440 auswählen. In den Eigenschaften rechts
+   „Gaming · 16:9 / Shorts“ öffnen. Für YouTube wird die Mitte mit
+   2560 × 1440 verwendet. Der horizontale Regler verschiebt den Ausschnitt.
+   Bei aktiver Kamerafahrt bestimmen die Punkte den Ausschnitt.
+2. „+ Leben“ anklicken. Den tatsächlich gewünschten Bereich oben mit
+   gedrückter linker Maustaste neu einrahmen. Unten mit der Maus verschieben
+   und per Mausrad vergrößern. Mit „+ Minikarte“ oder „+ Frei“ wiederholen.
+   Es gibt bis zu sechs feste Ausschnitte je Clip. Die Vorlagen sind
+   Startpositionen. Die Spielanzeigen werden nicht automatisch erkannt.
+3. „Smartphone-Vorschau“ prüft die Lesbarkeit im kleinen Bild.
+   „Shorts“ stellt die Ausgabe auf 1080 × 1920. Bei mehreren Clips gilt
+   das Ausgabeformat für den gesamten Film. „Alle passenden V1-Clips“
+   überschreibt auch die Gaming-Einstellungen anderer Clips gleicher
+   Auflösung. Ohne Haken wird nur der ausgewählte Clip neu eingerichtet.
+4. Übernehmen und die Projektvorschau prüfen. Die Vorschau im Gaming-Fenster
+   zeigt nur die Anordnung am gewählten Zeitpunkt. Die Ausschnitte stammen
+   im Export immer aus dem jeweils aktuellen Originalbild. Unter „Gaming“
+   lässt sich die Anordnung wieder entfernen. Strg+Z macht den Schritt rückgängig.
+
+SCHNEIDEN UND MARKIEREN
+
+• Strg+Klick wählt weitere V1-Clips, Umschalt+Klick einen Bereich.
+  Unten am Clipnamen ziehen, bis die gelbe Einfügelinie am Ziel steht.
+  Die Reihenfolge der Gruppe bleibt erhalten. Entf entfernt die Auswahl.
+• An den hellen Griffen unten links und rechts kürzen oder bis zum
+  Quellrand wieder verlängern. Bei sehr schmalen Clips mit Strg+Mausrad
+  hineinzoomen. V1 schließt die Lücke. Die anderen Spuren und Markierungen
+  bleiben an ihren Projektzeiten. Oben am Clip weiterhin Blenden ziehen.
+• Rechtsklick auf den Clip für Schnittbefehle. Rechtsklick direkt auf die
+  Übergangsmarke öffnet wie bisher die Eingabe der Dauer.
+• Rechtsklick auf den Spurnamen für Sperre, Namen und Sichtbarkeit.
+  V1 und A1 bleiben beim Schnitt gekoppelt. Eine Sperre schützt beide.
+  V1 ausblenden macht das Grundbild schwarz. A1 lässt sich getrennt
+  stummschalten. Eine Zusatzspur kann nach links bis zur gelben Linie rücken.
+• Mit der Fahne einen farbigen Kommentar setzen. Klick auf eine Fahne
+  springt dorthin. Rechtsklick auf Fahne oder Zeitskala zum Bearbeiten.
+
+STUDIO-MENÜ UNTEN LINKS
+
+• Werkzeuge und Eigenschaften lassen sich lösen und frei verschieben.
+  Schließen dockt sie wieder an. Die zweite Vorschau kann auf einen
+  anderen Bildschirm verschoben werden. Doppelklick maximiert das Fenster.
+  „Arbeitsbereich speichern“ merkt sich eine Anordnung. Bei geändertem
+  Monitoraufbau „Alle Fenster andocken“ wählen.
+• „Automatisch“ passt die Kantenlänge der Vorschau an Auflösung, Bildrate
+  und Spuren an. Für große V1-Videos können für diese Sitzung lokale
+  H.264-Proxys bis 1280 Pixel Kantenlänge erstellt werden. Cache leeren
+  wechselt zurück. Für Projektvorschau, Export und Ton sind weiterhin die
+  Originale erforderlich. Die Originaldateien bleiben unverändert.
+• Sicherungen enthalten die Projektbeschreibung und Medienpfade. Nach
+  Änderungen wird die Wiederherstellung nach einer kurzen Bearbeitungspause
+  aktualisiert. Der Verlauf hält bis zu 20 Stände pro Projektpfad bzw.
+  unbenanntem Entwurf. Automatische Verlaufskopien entstehen bei Änderungen
+  mit mindestens 30 Sekunden Abstand. Manuell geht es mit „Projektstand sichern“.
+  Lokaler Speicherort unter %LOCALAPPDATA%\SaarOSS\VideoStudio-0.4\Verlauf.
+  Nach Abbruch die angebotene Wiederherstellung prüfen oder „Versionsverlauf
+  öffnen“ wählen. Einen wiederhergestellten Stand unter neuem Namen sichern.
+
+RÜCKKEHR UND PRÜFUNG
+
+Neue Gaming-Funktionen, Spurinformationen und Kommentare verwenden
+Projektformat 12. Ältere Projekte vor der Bearbeitung als Kopie sichern.
+Für die Rückkehr 0.16.0 schließen und die ursprüngliche Projektdatei
+mit 0.15.1 öffnen. Die nachfolgenden Abschnitte dokumentieren frühere
+Versionen. Deren Formatnummern beziehen sich auf den jeweiligen Stand.
+
+Zum Prüfen in PowerShell im entpackten Hauptordner ausführen
+Get-Content .\SHA256SUMS.txt | ForEach-Object {
+  $hash, $datei = $_ -split '  ', 2
+  if ((Get-FileHash -LiteralPath $datei -Algorithm SHA256).Hash -ne $hash) { throw $datei }
+}
+Der lokale Selbsttest der neuen Funktionen lässt sich so starten
+.\SaarOSS-Video-Studio.exe --test --studio16
+Er schreibt Studiotest.txt sowie die Testbilder Gaming.png und Schnitt16.png
+im aktuellen Verzeichnis. Den Test nur in einem separaten Testordner starten.
+
+SEIT 0.15.1    |    SICHTBARER KAMERAWEG
+
+KAMERAFAHRT IN DER VORSCHAU PLANEN
+
+1. Einen Clip auf V1 wählen und „Animation“ öffnen. „Kameraweg anzeigen“
+   ist eingeschaltet. Türkis markiert den aktuellen Ausschnitt.
+2. Wenn das ganze Bild bei 100 % sichtbar ist und noch kein Punkt besteht,
+   die Maus ins Bild bewegen. Gelb zeigt den möglichen Zielausschnitt.
+   Das ist zunächst nur eine Vorschau. Ein Klick setzt Start und Ziel.
+3. Für genaue Kontrolle zuerst die Dauer einstellen und „Ziel wählen“
+   anklicken. Den gelben Rahmen mit der Maus platzieren. Das Mausrad
+   ändert dabei den Zielzoom, Esc bricht ab. Ein Klick setzt die Fahrt
+   im Entwurf. Vorgabe sind zwei Sekunden und im Vollbild 175 % Zielzoom.
+   Ein früherer nächster Kamerapunkt wird als Ziel verwendet und angepasst.
+   Am Clipende wird die Fahrt gekürzt.
+4. Der Pfeil zeigt die Richtung. Der gestrichelte Rahmen zeigt das nächste
+   Ziel, nach dem letzten Punkt die vorige Position. Wo sich nur der Zoom
+   ändert, zeigen Pfeile an den Ecken die Bewegung.
+5. Leertaste spielt die Fahrt ab. Strg+Z nimmt die Fahrt im Entwurf zurück.
+   Erst „Übernehmen“ ändert das Projekt. Alle Hilfslinien bleiben im Editor.
+
+Zum Verschieben des Bildausschnitts muss in der jeweiligen Richtung
+Platz sein. Bei voller Ansicht zuerst zoomen oder das Ziel auswählen.
+Bei „Motiv anklicken“ zeigt ein gelber Suchrahmen die gewählte Stelle.
+Das Projektformat bleibt unverändert. Zur Rückkehr das Programm beenden,
+0.15.0 öffnen und die aufbewahrte Projektkopie laden.
+
+SEIT 0.15.0    |    ANIMATION UND VERFOLGUNG
+
+DEINE BREITE AUFNAHME FÜR YOUTUBE
+
+1. Einen Clip auf V1 wählen. Für die ganze Szene die gelbe Linie zum
+   Clipanfang ziehen. Oben „Animation“ anklicken.
+2. „Motiv anklicken“ wählen und auf eine markante Kante oder ein kleines
+   kontrastreiches Muster klicken. Alternativ mit „Bewegung automatisch
+   folgen“ das Bild nach den stärksten Veränderungen ausrichten.
+3. Die Suche läuft ab der aktuellen Stelle bis zum Ende des Clips. Bei
+   Überbreite schlägt sie einen 16:9-Ausschnitt und eine Projektausgabe
+   von 2560 × 1440 vor. Bei normaler Breite wird für die Fahrt mindestens
+   155 % Zoom gewählt. Der neue Entwurf ersetzt die Punkte dieses Clips.
+   Vor dem ersten Punkt gilt dessen Position. Die Quelle bleibt unverändert.
+4. Zum Anfang gehen und mit der Leertaste prüfen. Der türkisfarbene Rahmen
+   zeigt, was im fertigen Video sichtbar ist. Zum Korrigieren eine Raute
+   anklicken und den Rahmen verschieben oder den Fokus rechts ändern.
+   Nur „Übernehmen“ ändert das Projekt. Strg+Z macht den Schritt rückgängig.
+
+Die Suche vergleicht lokal Helligkeitsmuster oder Bewegungen. Sie erkennt
+keine Personen oder Spielobjekte anhand ihrer Bedeutung. Schnelle Schwenks,
+Verdeckungen, ähnliche Muster und Schnitte können die Verfolgung stören.
+Bei einem unsicheren Treffer bleibt die Position stehen. Kurze Abschnitte
+mit klar erkennbaren Motiven funktionieren am besten. Aufnahmen bei Bedarf
+an einem Szenenwechsel teilen und je Clip neu starten.
+
+ANIMATION FÜR BILD, TEXT, EFFEKT UND ZUSÄTZLICHE VIDEOS
+
+• Eine sichtbare Zusatzspur wählen und „Animation bearbeiten“ öffnen.
+  Mit K die Ausgangslage festhalten, Zeit wechseln und das Objekt ziehen.
+  An den eckigen Griffen skalieren, am gelben Kreis drehen. Die Regler
+  verändern die Position, Größe, Drehung oder Deckkraft an der aktuellen
+  Zeit. Der erste Ausgangspunkt liegt am Spuranfang. Bis zu 128 Punkte
+  lassen sich setzen. Eine automatische Suche erzeugt bis zu 80 Punkte.
+• „Motiv anklicken“ lässt die gewählte Ebene einem Motiv in V1 bis zum
+  nächsten Schnitt oder Spurende folgen. Die Suche ersetzt ihre Punkte.
+  Große bildfüllende Ebenen werden bei Bedarf dafür verkleinert.
+• „Maske zeichnen“ wählen, auf der Ebene frei ziehen oder mindestens drei
+  Eckpunkte setzen. Mit Enter schließen. Die Maske bewegt sich mit der
+  Ebene. Schatten, Spiegelung und Leuchtkontur gelten für ihre ganze Dauer.
+  Für die Spiegelung unterhalb der Ebene genügend Platz lassen.
+• Bei einer Video-Zusatzspur zeigt die Pipette das ursprüngliche Kamerabild.
+  Den Hintergrund anklicken, Toleranz und weiche Kante einstellen.
+• In der Animationsansicht siehst du die ausgewählte Ebene über V1.
+  Die Bewegungsvorschau läuft stumm mit bis zu 20 Bildern/s zum nächsten
+  Schnitt. Alle Spuren mit Ton und Übergängen in der Projektvorschau prüfen.
+  Animierte Ebenen werden wie bisher bis 1920 Pixel Kantenlänge und 30
+  Bildern/s aufbereitet. Das Hauptvideo behält das gewählte Ausgabeformat.
+  Bei längeren Animationen genügend Speicherplatz für Zwischenfilme lassen.
+
+TASTEN IM ANIMATIONSEDITOR
+
+K / Entf        Punkt setzen oder entfernen
+← / →           Ein Bild zurück oder vor
+Leertaste       Bewegung prüfen oder pausieren
+Mausrad         Größe ändern oder V1 zoomen
+Enter / Esc     Maske schließen oder Modus verlassen
+Strg+Z / Y      Schritt im Entwurf zurücknehmen oder wiederholen
+Esc             Suche abbrechen, sonst den offenen Entwurf verwerfen
+
+PROJEKTE UND RÜCKKEHR
+
+Alte Projekte zuerst kopieren. Projekte mit animierten Zusatzspuren
+verwenden Format 11 und benötigen diese Version. Für die Rückkehr die
+0.16.0 schließen und 0.14.0 mit der unveränderten Projektkopie öffnen.
+Schritte zur Sicherung und zur SHA-256-Prüfung folgen weiter unten.
+StudioCam für Android bleibt auf 0.12.0. Kein Update am Handy nötig.
+
+SEIT 0.14.0    |    EFFEKTE UND ANIMATIONEN
+
+1. Testclips öffnen und die gelbe Linie auf etwa eine Sekunde stellen.
+   Wähle Effekte > Fantasy. Bewege die Maus über das Portal, um ein Beispiel
+   zu sehen. Ein Klick setzt es an die gelbe Linie. Du kannst die Kachel
+   auch direkt auf eine Stelle der Videospur V1 ziehen.
+2. Wähle Effekte > Kanal & Vorlagen > Saarland-Gamer. Die neue Spur liegt
+   über dem Portal. Unter Texte kannst du den Namen, die Schrift und die
+   Farbe anpassen. Sichern merkt sich das Design mit oder ohne Wortlaut.
+   Über Texte > Textanimationen und Vorlagen gelangst du zur Titelauswahl.
+3. Klicke den Balken einer Spur an. Stelle rechts Deckkraft, Start und
+   Dauer ein oder ziehe an den Enden des Balkens. Für Effekte, die das
+   ganze Bild füllen, zuerst die Breite reduzieren, dann verschieben.
+   Der Countdown zählt automatisch die verbleibenden Sekunden seiner Spur.
+4. Zum Überblenden zwei benachbarte Clips verwenden. Den linken Clip in den
+   rechten ziehen und einen Übergang wählen. Ein Rechtsklick auf die
+   Zeitangabe ändert die Länge. Kontrolliere das Ergebnis mit Projektvorschau.
+
+Die Bibliothek hat 50 Übergänge plus harten Schnitt, 20 Clip-Looks plus
+Original, 30 neue Effektspuren und 14 Text- und Kanalvorlagen. Pro Clip ist
+ein Grundlook möglich. Die neuen Spuren lassen sich kombinieren. Die Sterne
+markieren Favoriten. Das × neben der Suche setzt auch die Kategorie zurück.
+Einige Motive enthalten Lichtimpulse, insbesondere Blitz, Gewitter und Glitch.
+
+TEMPO UND STANDBILD
+
+Unter Effekte > Tempokurve und Standbild die Geschwindigkeit für Anfang,
+Mitte und Ende des Quellausschnitts einstellen. Die gestrichelte Linie
+steht für normales Tempo. Der Ton folgt näherungsweise in kleinen Schritten.
+Für ein Standbild die gelbe Linie platzieren und 0,1 bis 600 Sekunden wählen.
+Das Standbild ist stumm. Feste Geschwindigkeiten und Rückwärtslauf findest
+du weiterhin unter Tempo und Rückwärtslauf. Diese Funktionen erzeugen eine
+eigene lokale MP4 aus der Quelle ohne Effekte oder Zusatzspuren. Die Kopie
+wird hinten an V1 angehängt. Bitte die Datei zum Projekt aufbewahren.
+
+QUALITÄT UND WIEDERHERSTELLUNG
+
+Die Animationen werden für den Export lokal als transparente Zwischenfilme
+mit maximal 1920 Pixeln Kantenlänge und 30 Bildern/s berechnet und auf die
+Projektgröße skaliert. Das Hauptvideo behält die gewählte Ausgabeauflösung
+und Bildrate. Bei langen Effekten freien Platz im Windows-Temp-Ordner
+einplanen. Der Export räumt die Zwischenfilme auch nach Abbruch auf.
+
+Alte Projekte zuerst kopieren. Neue Spuren und die neuen Übergänge verwenden
+Projektformat 10. Für die Rückkehr 0.16.0 schließen und die bisherige EXE mit
+der alten Projektdatei starten. Beim erneuten Speichern wird die vorherige
+Fassung als .svs.bak behalten. Diese Datei bei Bedarf unter neuem Namen mit
+Endung .svs kopieren. Quelldateien bleiben separat.
+
+Das ZIP hat einen Hauptordner. Die externe .sha256 neben das ZIP legen.
+In PowerShell im Downloadordner die Prüfsumme vergleichen mit
+Get-FileHash .\SaarOSS-Video-Studio-Pro-1.0.0-RC4-Community-x64.zip -Algorithm SHA256
+Die Liste SHA256SUMS.txt im Hauptordner enthält die Einzelprüfsummen.
+Für den optionalen Neubau mit .NET 10 SDK im Hauptordner PowerShell öffnen
+und .\Quellcode\Bauen.ps1 -Test ausführen. Das erzeugt einen neuen Build-Ordner.
+
+SEIT 0.13.0    |    SCHNELLSTART FÜR DEN MEHRKAMERA-SCHNITT
+
+1. Ein Hauptvideo auf V1 laden. Unter „Spuren“ über „Video im Bild“
+   eine zweite Aufnahme hinzufügen. Mit dem Aufnahmefenster erstellte
+   Kameraspuren kannst du direkt verwenden. Die Android-App 0.12.0
+   bleibt unverändert. Eine Neuinstallation auf dem Handy ist unnötig.
+2. Die gelbe Linie an eine Stelle mit mehreren Kameras ziehen. Über der
+   Vorschau „Mehrkamera“ oder unter „Spuren“ den „Mehrkamera-Schnitt“
+   öffnen. Sind die Clips getrennt aufgenommen worden, bitte zuerst
+   die Startzeiten und Quellausschnitte auf der Zeitleiste ausrichten.
+3. Der kleine Bildschirm unter „Perspektiven“ zeigt jeweils eine Quelle.
+   Klicke das gewünschte Bild an oder verwende die eingeblendete Nummer.
+   Die Tasten gelten nur in diesem Fenster und außerhalb von Textfeldern.
+
+   1              Hauptvideo V1 allein
+   2 bis 4        Die nächsten aktuell sichtbaren Kameras
+   0              Bild im Bild mit allen sichtbaren Einblendungen
+   Leertaste      Abspielen oder pausieren
+   ← und →        Ein Bild zurück oder vor
+   Entf           Marke an der aktuellen Position entfernen
+   Strg+Z / Y     Letzten Schritt zurücknehmen oder wiederholen
+   Esc            Pipette beenden oder Änderungen verwerfen
+
+   Die Nummer links in der Kachel ist die Taste. Die V-Nummer ist die
+   Spur im Schnittprogramm. Die Tasten folgen den sichtbaren Kacheln.
+   Eine fünfte Perspektive kannst du mit der Maus wählen.
+4. Eine Auswahl setzt an dieser Stelle eine Marke. Das Bild bleibt bis
+   zum nächsten Wechsel ausgewählt. Bis zur ersten Marke gilt Bild im
+   Bild. Für einen direkten Einstieg mit Gameplay bei 00:00 Taste 1
+   drücken. Fehlt die gewählte Spur später, erscheint V1 als Ersatz.
+5. „Übergang“ legt den nächsten Schnitt fest. Zur Wahl stehen direkter
+   Schnitt und automatische Überblendungen mit 0,2 / 0,4 / 0,7 / 1 s.
+   An einer vorhandenen Marke ändert die Auswahl diese Marke. Mit ‹ und ›
+   oder Klick auf eine Marke kannst du zu ihr springen. Der Wechsel beginnt
+   an der Marke. Bei kurzen Abständen wird die Blende verkürzt. Am Anfang
+   oder wenn die vorherige Kamera endet, erfolgt ein direkter Schnitt.
+6. „Übernehmen“ fügt die gesamte Bearbeitung als einen Schritt ins Projekt
+   ein. Bis dahin lässt sie sich verwerfen. Nach der Übernahme das Projekt
+   speichern. Die Videodateien und Tonpegel bleiben unverändert.
+
+BILD IM BILD UND GREENSCREEN
+
+• Mit 0 die Einblendungen zeigen und rechts die Kameraspur auswählen.
+  Form, Breite, Position, Deckkraft, Rahmenfarbe, Rahmenstärke und Schatten
+  einstellen. „Kreis“ nimmt den mittleren quadratischen Bildausschnitt.
+  Der Zoom vergrößert die Kamera zu Beginn der Spur innerhalb einer
+  Sekunde bis zur Endgröße. Die Startgröße wird bei Bedarf begrenzt.
+• „Farbe entfernen“ einschalten. Das Farbfeld öffnet eine freie Auswahl.
+  Für die Pipette den Hintergrund im kleinen Bild der gewählten Kamera
+  anklicken. Die Toleranz langsam erhöhen und die Kante weich einstellen.
+  Auch Kleidung in der Zielfarbe kann verschwinden. Ohne einfarbigen
+  Hintergrund ist diese Funktion zur Freistellung nur bedingt geeignet.
+• Eine Vorlage speichert Position, Größe, Zoom, Deckkraft, Form, Rahmen,
+  Schatten und Farbfilter. Unten rechts einen neuen Namen eingeben und
+  „Sichern“ wählen. Vorlagen bleiben auch nach „Abbrechen“ erhalten.
+  Eigene Vorlagen liegen unter
+  %LOCALAPPDATA%\SaarOSS\VideoStudio-0.4\Kameravorlagen
+• Die Großansicht einer einzelnen Kamera zeigt deren unbeschnittenes
+  Bild, inklusive Hintergrund. Die Gestaltung gilt für Bild im Bild.
+  Der Ton der Spuren bleibt unabhängig von der Bildwahl im Audiomixer.
+  Bei Doppelton die nicht gewünschten Mikrofone im Mixer stummschalten.
+
+VORSCHAU, PROJEKTE UND GRENZEN
+
+• Für flüssiges Umschalten zeigt das Mehrkamera-Fenster eine vereinfachte
+  stumme Quellvorschau mit bis zu 12 Bildern/s. Effekte der Hauptspur,
+  Schriften, Bild- und Tonspuren sowie die endgültige Wiedergabe mit
+  Übergängen prüfst du in der Projektvorschau. Die Clipvorschau zeigt
+  die Zusatzvideos als Standbilder. Beim Export gelten 30 oder 60 Bilder/s.
+• Maximal vier gleichzeitig sichtbare Zusatzkameras neben V1 und 300
+  Marken. Marken beziehen sich auf die Projektzeit. Nach dem Verschieben
+  oder Kürzen von Spuren die Positionen kontrollieren. Solange es Marken
+  gibt, liegen zusätzliche Text- und Bildspuren über den Kameras.
+• Kamerawechsel und Kamerastile benötigen Projektformat 9. Eine ältere
+  Projektdatei zuerst unter einem neuen Namen speichern. Für die Rückkehr
+  zu 0.12.0 die alte Programmversion mit dem unveränderten Original öffnen.
+  Beim Überschreiben wird der vorherige Stand als .svs.bak gesichert.
+  Zum Wiederherstellen diese Sicherung über „Öffnen“ laden und unter einem
+  neuen Namen speichern. Die Quellmedien weiterhin am alten Ort lassen.
+
+SEIT 0.12.0    |    STUDIOCAM
+
+HANDYS ALS KAMERAS   /   KURZANLEITUNG
+
+1. Im Ordner Android liegt SaarOSS-StudioCam-0.12.0.apk. Auf das S8 oder
+   S10e kopieren und dort im Dateimanager öffnen. Die App ist für private
+   Installation selbst signiert. Nur diese geprüfte Datei installieren.
+   Falls nötig die Installation aus dieser Quelle vorübergehend zulassen
+   und danach wieder ausschalten. Die App heißt SaarOSS StudioCam und
+   ist unabhängig von ScanCam. Kein USB-Debugging nötig.
+
+2. Wahlweise Handy und PC ins gleiche private Heimnetz bringen oder per
+   USB-Datenkabel verbinden und am Handy USB-Tethering einschalten. Das
+   Kabel allein reicht nicht. Tethering kann auch den Internetzugang des
+   PCs ändern und mobile Daten verbrauchen. Bei zwei gleichen USB-Netzen
+   eines der Handys über das Heimnetz verbinden. Kein Gast-WLAN benutzen,
+   wenn es die Geräte voneinander trennt.
+
+3. Am PC „Aufnahme“ und dann „+ Handy verbinden“ wählen. Den PC-Adapter
+   für das Heimnetz oder die USB-Verbindung auswählen. Erst „Kopplung
+   starten“ öffnet den Empfang für maximal 3 Minuten und fünf Versuche.
+   Pro Handy gilt eine eigene Einladung. Keine Portfreigabe am Router.
+   Windows kann nach der Netzwerkfreigabe für diese EXE fragen. Nur im
+   vertrauenswürdigen privaten Netz erlauben. Die Anwendung verändert
+   weder Firewall noch Netzwerkprofil.
+
+4. Am Handy StudioCam im Querformat öffnen. Die PC-Adresse, den
+   16-stelligen Prüfwert und den neunstelligen Code übernehmen. Leerzeichen
+   im Prüfwert sind optional. Nichts davon veröffentlichen. Zunächst ohne
+   HD testen. Die Rückkamera ist voreingestellt. Auf „Verbinden und Kamera
+   freigeben“ tippen, die Kameraerlaubnis erteilen und bei Bedarf noch
+   einmal tippen. Das Handy zeigt jetzt seine Kamera an. Die App muss
+   im Vordergrund bleiben. Beim Sperren oder App-Wechsel trennt sie sich.
+
+5. Am PC ist das verbundene Handy angehakt. Für das zweite Telefon
+   „+ Zweites Handy verbinden“ wählen und mit den NEUEN Werten koppeln.
+   Die Kameraauswahl lässt sich am PC einzeln abwählen. Die Verbindung
+   bleibt dann bestehen, es werden keine neuen Bilder angefordert.
+   „Trennen“ oder Schließen des Aufnahmefensters beendet die Verbindung.
+   Kameraseite und HD-Modus vor dem Koppeln auf dem Handy einstellen.
+
+6. „Vorschau starten“ zeigt die gewählten Quellen ohne Speicherung.
+   Steht das Handybild auf dem Kopf, die Vorschau beenden und am PC
+   „180° drehen“ anhaken. Für einen ersten Versuch 30 Bilder/s wählen.
+   „Aufnahme starten“ und nach etwa zehn Sekunden stoppen. Bei „Nur
+   Kameras“ ist die erste aktive Kamera das Hauptvideo. Mit Bildschirm
+   liegt der Bildschirm auf V1, die Handys liegen auf Zusatzspuren.
+
+7. „In Zeitleiste übernehmen“ legt pro Aufnahmeabschnitt getrennte Spuren
+   an. In der Clipvorschau die gelbe Linie in den sichtbaren Bereich der
+   Handyspur ziehen, das Standbild anklicken und an den Ecken skalieren.
+   In der Mitte ziehen, um es zu verschieben. Die Projektvorschau zeigt
+   die Bewegung. Mit Strg+Z lassen sich Bearbeitungen rückgängig machen.
+   Zum Abschluss das bearbeitete Projekt unter eigenem Namen speichern.
+
+TECHNIK UND GRENZEN DER HANDYAUFNAHME
+
+• Die Android-App überträgt Kamerabilder ohne Ton und schreibt keine
+  Videodateien auf das Gerät. Mikrofon und Systemton am PC auswählen.
+  Bei einer Pause bleibt das Handy lokal in der Vorschau. Die Kamera
+  wird erst beim Trennen geschlossen. Auf Akkustand und Wärme achten.
+• TLS-Verbindung im lokalen IPv4-Netz. Das Handy vergleicht die ersten
+  16 Hex-Zeichen des SHA-256-Zertifikatfingerabdrucks vor der Codeabgabe.
+  Der PC prüft den Einmalcode. Die Ports sind TCP 38471 und 38472.
+  Prüfen, ob Uhrzeit und Datum auf Handy und PC übereinstimmen.
+• 640 × 480 oder HD 1280 × 720, JPEG-Bilder, höchstens ca. 30 neue
+  Bilder/s je Handy. Das tatsächliche Tempo hängt von Gerät und Verbindung
+  ab. Die lokale Vorschau am Handy kann das Bild gestreckt darstellen.
+  Am PC wird das Quellformat beibehalten. In der Datei werden bei Bedarf
+  Bilder wiederholt, auch bei einer Zielbildrate von 60 Bildern/s.
+• Gemeinsame PC-Zeitbasis ab der ersten erfolgreichen Bildanforderung.
+  Die Kamera- und Netzlatenz wird nicht exakt gemessen. Keine garantierte
+  Lippensynchronität. Eine kurze Probe mit Händeklatschen machen und
+  bei Bedarf die Spur in der Zeitleiste verschieben.
+• Verbindungsverlust während der Aufnahme beendet den laufenden Take.
+  Die Dateien bleiben im Aufnahmeordner. Die letzte vollständige Fassung
+  über Aufnahme.svs oder eine Kopie von Aufnahme.svs.bak laden. Zum
+  Weiterarbeiten das Handy neu koppeln. Bei überlastetem Netz HD abwählen.
+• Die Tests nutzen simulierte Handys und lokales TCP mit TLS. S8 und S10e
+  sowie realer WLAN- und USB-Betrieb sind noch praktisch zu prüfen.
+
+SEIT 0.11.0    |    AUFNAHME
+
+SCHNELLSTART
+
+1. Oben rechts in der Leiste neben den Schnittwerkzeugen „Aufnahme“ öffnen.
+   Die Geräte werden aufgelistet. Dabei wird noch nichts aufgezeichnet.
+2. Unter Bildquelle den Monitor, ein einzelnes Fenster, einen rechteckigen
+   Bereich oder „Nur Kameras“ wählen. „Bildschirmbereich“ bietet zwei Wege.
+   • „16:9 mittig auswählen“ nimmt bei 5120 × 1440 die mittleren 2560 × 1440
+     Pixel auf. Links und rechts entfallen je 1280 Pixel. Vorher prüfen, ob
+     wichtige Anzeigen oder Bedienelemente in der Mitte zu sehen sind.
+   • „Bereich aufziehen“ öffnet eine Auswahl auf dem gewählten Monitor. Mit
+     der Maus ziehen, zum Bestätigen loslassen. Esc oder Rechtsklick bricht ab.
+3. Bei Bedarf Kameras anhaken. Unter Mikrofon und Systemton einzeln die
+   gewünschten Geräte wählen. Beide Tonquellen sind anfangs ausgeschaltet.
+   Systemton beinhaltet ALLE Apps am gewählten Wiedergabegerät. Persönliche
+   Benachrichtigungen ausblenden und keine vertraulichen Inhalte aufnehmen.
+   Bei „Quellen aktualisieren“ die Kamera- und Tonwahl erneut prüfen.
+4. „Vorschau starten“ öffnet die gewählten Bildquellen ohne Ton und ohne
+   Mediendateien zu speichern. Die Vorschau zeigt vier Bilder pro Sekunde.
+   Die Aufnahme selbst verwendet als Ziel 30 oder 60 Bilder pro Sekunde.
+   Für den ersten Versuch 30 Bilder/s und die Kameravorgabe verwenden.
+5. Lokalen Ordner mit genug freiem Platz wählen. Der Start benötigt mindestens
+   500 MB, für längere Sitzungen deutlich mehr. Countdown einstellen und erst
+   dann „Aufnahme starten“ wählen. Das Studio bei Bildschirmaufnahmen auf den
+   zweiten Monitor schieben oder minimieren, damit es nicht mit im Bild ist.
+   Fensteraufnahme braucht ein eindeutig benanntes, sichtbares Fenster.
+   Das Quellfenster offen lassen und die Größe während der Aufnahme beibehalten.
+6. Mit „Pause“ den laufenden Abschnitt abschließen. „Fortsetzen“ öffnet die
+   gleichen Quellen mit neuem Countdown. Die Zeit der Pause wird ausgelassen.
+   „Stoppen und speichern“ beendet die Aufnahme und sichert das Projekt.
+   Die Anzeige nennt die Tastenkürzel, wenn Windows sie freigegeben hat.
+
+   Strg + Umschalt + F9      Pause oder Fortsetzen
+   Strg + Umschalt + F10     Stoppen und speichern
+   Esc                       Countdown oder Vorschau abbrechen
+
+   Die globalen Tasten gelten nur während der Aufnahmesitzung. Sind sie
+   bereits belegt, die Schaltflächen im Aufnahmefenster verwenden.
+7. „In Zeitleiste übernehmen“ hängt die Aufnahme an das bestehende Projekt
+   an. Bei leerem Projekt übernimmt das Studio die Aufnahmebildrate. Der
+   Import ist ein einzelner Rückgängig-Schritt. Aufnahmen bleiben dabei
+   auf der Festplatte. Das bearbeitete Projekt anschließend selbst speichern.
+
+DATEIEN, TON UND WIEDERHERSTELLUNG
+
+Jede Sitzung hat einen eigenen Unterordner mit Datum, Uhrzeit und Kennung.
+V1 ist der Bildschirm oder die erste ausgewählte Kamera. Weitere Kameras
+werden als eigene Bild-im-Bild-Spuren hinzugefügt. Mikrofon und Systemton
+erhalten eigene WAV-Dateien und eigene Tonspuren. Der Ton einer Kamera wird
+nur aufgenommen, wenn ihr Mikrofon separat als Eingang gewählt wurde.
+Jeder Abschnitt erhält eigene Dateien und eigene Zusatzspuren. Die Spuren
+werden anhand der Startzeiten angeordnet. Bei langen Aufnahmen mit mehreren
+Geräten ist eine Drift möglich. Vor längeren Sitzungen eine kurze Probe
+machen, z. B. einmal klatschen, und anschließend Bild und Ton überprüfen.
+
+Im Aufnahmeordner liegt nach dem ersten erfolgreich abgeschlossenen Abschnitt
+„Aufnahme.svs“. Bei weiteren Abschnitten liegt die letzte Fassung zusätzlich
+als „Aufnahme.svs.bak“ vor. Die gespeicherten Projekte verweisen auf die
+Mediendateien. Diese deshalb am ursprünglichen Ort lassen. Auch wenn der
+Import abgebrochen wird, lässt sich die Aufnahme über „Öffnen“ laden.
+Bei Stromausfall oder Geräteausfall können unfertige Dateien zurückbleiben.
+Die letzte abgeschlossene Fassung öffnen. Einzeldateien nur als Kopien
+prüfen. Ein abgebrochener letzter Abschnitt ist nicht garantiert lesbar.
+
+TECHNIK UND GRENZEN
+
+• Bildschirm und Fenster werden mit GDI und HEVC-NVENC aufgenommen. Die
+  Webcam-Aufnahme verwendet DirectShow und H.264-NVENC. Die MKV-Dateien
+  lassen sich nach der Bearbeitung über „Exportieren“ als MP4 ausgeben.
+• Bis zu vier Kameras sind auswählbar. USB-Bandbreite, Treiber und verfügbare
+  NVENC-Sitzungen bestimmen, welche Kombination in Echtzeit funktioniert.
+  Bei schwarzen Bildern ein sichtbares Fenster, den randlosen Fenstermodus
+  oder einen Bildschirmbereich probieren. Manche beschleunigten oder
+  geschützten Inhalte lassen sich nicht mit GDI erfassen.
+• Der Systemton verwendet WASAPI-Loopback. Bei leeren Anzeigen prüfen, ob
+  das Spiel auf dem gewählten Ausgang läuft. Falls eine Kamera oder ein
+  Mikrofon fehlt, die Windows-Datenschutzeinstellungen und die Belegung
+  durch andere Programme prüfen. Lange WAV-Aufnahmen vor etwa 3,8 GB je
+  Datei pausieren und fortsetzen. Die Kamera kann eine niedrigere Bildrate
+  liefern als die eingestellte Zielbildrate.
+• Die mitgelieferten Tests prüfen ein eigenes Fenster und simulierte
+  Bildquellen mit Stille. Sie zeichnen weder den Desktop noch das echte
+  Mikrofon des Benutzers auf.
+• Zum Zurückwechseln das Studio schließen und die bisherige Version mit
+  einer unveränderten Projektkopie starten. Die Aufnahmefunktion braucht
+  kein neues Projektformat.
+
+SEIT 0.10.0    |    AUDIO-ASSISTENT
+
+Die alte Version schließen. Das ZIP vollständig in einen neuen Ordner entpacken
+und SaarOSS-Video-Studio.exe starten. Bisherige Version und Projekt behalten.
+Zuerst eine Projektkopie öffnen. Neue Audioeffekte und die Master-Korrektur
+verwenden Projektformat 8. Für einen Rückweg die Originaldatei mit 0.9.0
+verwenden oder eine Sicherung .svs.bak als neue .svs-Datei kopieren.
+
+Unter Audio den Audio-Assistenten starten. Alles läuft lokal. Die Messungen
+und die Spracherkennung verwenden die vorhandenen Werkzeuge. Der Assistent
+ändert keine Quelldateien. Er zeigt vor jeder Übernahme einen Vorschlag.
+Vorher und Nachher spielen bis zu zehn Sekunden des Projekttons ab. Die
+Startzeit steht über den Tasten. Mit Stoppen oder Esc abbrechen. Durch
+Übernehmen entsteht ein einziger Schritt für Rückgängig (normal Strg+Z).
+
+1   Spur verbessern
+
+    V1-Clip mit verbundenem Ton, Zusatzvideo oder Audiospur wählen. Bei
+    gleichmäßigem Hintergrundrauschen zunächst Sanft ausprobieren. Die
+    Stufen 6, 10 und 16 dB geben die Filterstärke an. Zu viel Filterung
+    kann Sprache metallisch klingen lassen. Die Funktion kann Musik,
+    fremde Stimmen und Hall nicht zuverlässig aus einer Aufnahme lösen.
+    Stimme hervorheben entfernt tiefes Rumpeln, betont den Präsenzbereich
+    und komprimiert laute Silben etwas. Den Klang vor dem Anwenden anhören.
+
+    Pegel beibehalten lässt die bisherige Korrektur stehen. Die anderen
+    Vorgaben korrigieren den Pegel nach einer Lautheitsmessung. Die Analyse
+    umfasst die einzelne Tonquelle mit ihren manuellen Punkten und Filtern
+    vor den übergeordneten Reglern. Die Spitzenreserve beträgt hier 2 dB.
+    Neu messen, falls du Regler, Filter, Quelldauer oder Kurven änderst.
+    FX im Mixer kennzeichnet die Bearbeitung. Im selben Bereich kannst du
+    sie wieder entfernen. Manuelle Lautstärkepunkte bleiben erhalten.
+
+2   Hintergrund senken
+
+    Beispiel für Gameplay mit Kommentar
+    • Kommentar auf A2 hinzufügen. V1/A1 enthält den Spielton.
+    • A2 als Kommentarspur wählen und den passenden V1-Clip als Hintergrund.
+    • Sprache und Restlautstärke festlegen, z. B. Deutsch und 25 %.
+    • Sprache erkennen und die erkannten Bereiche überprüfen. Bei Bedarf
+      einzelne Häkchen entfernen. Die lokale Erkennung kann sich irren.
+    • Mit Nachher prüfen und erst dann übernehmen.
+
+    Zwei getrennte Tonquellen müssen sich zeitlich überlappen. Das Verfahren
+    trennt keine Sprache aus einer fertigen Mischung. Es senkt nur die gewählte
+    Hintergrundquelle ab. Die gestrichelte Linie zeigt die automatische
+    Absenkung. Sie beginnt bis zu 180 ms vor der Stimme und klingt bis zu
+    450 ms danach aus. Nahe Sprachbereiche werden verbunden. Die automatische
+    Kurve wirkt zusätzlich zu den manuellen Punkten. Eine neue Analyse ersetzt
+    nach Übernahme die vorherige Absenkung auf derselben Quelle. Bei einer
+    Änderung des Kommentarzeitpunkts oder der Spur erneut analysieren.
+    Bis zu 64 Bereiche je Durchgang wählen. Längere Aufnahmen bei Bedarf
+    zuerst in kürzere Clips aufteilen. Bei mehreren V1-Clips je Clip anwenden.
+
+3   Pausen schneiden
+
+    Die Suche prüft die Lautstärke beider Kanäle im Originalton eines
+    V1-Clips in 20-ms-Schritten. Der Startwert ist −48 dBFS für mindestens
+    0,8 Sekunden. Am Anfang und Ende der Aufnahme bleibt alles erhalten.
+    Die Suche erkennt nur innere Pausen und lässt mindestens 160 ms auf
+    beiden Seiten stehen. Auch ein leises Bild mit Bewegung kann wichtig
+    sein. Bitte jeden Vorschlag prüfen. Anfangs ist kein Schnitt ausgewählt.
+    Ein Schnitt entfernt Bild und Ton gemeinsam, auf Videobilder gerundet.
+    Zusatzspuren und Untertitel im Bereich verhindern den Schnitt. Spätere
+    Inhalte rücken mit. Maximal 500 Vorschläge und 60 Schnitte je Durchgang.
+
+4   YouTube-Mix
+
+    Diesen Schritt nach dem Abmischen anwenden. Alle hörbaren Spuren gehen
+    mit Reglern, Effekten, Blenden und Lautstärkekurven in die Messung ein.
+    LUFS beschreibt die wahrgenommene Lautheit über die Laufzeit. dBTP
+    berücksichtigt auch Spitzen zwischen den einzelnen Abtastwerten. Für
+    sehr kurze Abschnitte unter 0,4 s oder Stille fehlt ein Messwert.
+    −14 LUFS mit −2 dBTP Reserve ist unser Startwert, keine Uploadvorgabe.
+    Die Reserve hat Vorrang, falls das Lautheitsziel zu hoch liegt.
+    Die Korrektur bleibt zwischen −48 und +18 dB. Der Vorschlag ist vor
+    der AAC-Kodierung berechnet. Die endgültige Datei kann leicht abweichen.
+    Die Master-Korrektur kann im gleichen Fenster zurückgenommen werden.
+    Es gibt hier keine Anmeldung, keine API und keinen automatischen Upload.
+
+SEIT 0.9.0    |    AUDIOMIXER UND LAUTSTÄRKEKURVEN
+
+Die bisherige Version schließen und dieses ZIP vollständig in einen eigenen
+Ordner entpacken. SaarOSS-Video-Studio.exe starten. Das Update ersetzt keine
+Installation. Das bisherige Programm und deine Projektdateien aufbewahren.
+Vor dem Bearbeiten eine Kopie der .svs-Datei anlegen und diese öffnen. Neue
+Mischfunktionen ohne Audio-Assistent verwenden je nach Einstellung
+Projektformat 7. Die alte Version braucht zum
+Wiederherstellen das ursprüngliche Projekt. Beim Überschreiben legt das
+Studio zusätzlich die letzte Fassung als .bak ab. Zum Wiederherstellen diese
+Sicherung unter einem neuen Namen mit der Endung .svs kopieren und öffnen.
+
+Audiomixer
+• Oben "Audio" oder unten "Mixer" öffnen und die Wiedergabe starten.
+  Die Regler wirken beim Abspielen nach einer kurzen Pufferzeit und beim
+  MP4-Export. Der Dialog für die genaue Eingabe pausiert die Wiedergabe kurz.
+• V1/A1 regelt den verbundenen Originalton der gesamten Hauptspur. Der
+  Clipregler verändert nur den ausgewählten Abschnitt. Zusätzliche Videos
+  mit Ton und Tonspuren bekommen je einen Regler. Der Master regelt die Summe.
+  "Stumm" schaltet nur den Ton ab. Mit "Ton an" kehrt der vorige Pegel zurück.
+• Neu eingefügte Zweitvideos haben ihren eigenen Ton. Bei älteren Projekten
+  bleibt der Ton der Zweitvideos zunächst stumm. Falls du früher denselben
+  Ton auf einer eigenen Spur eingefügt hast, lasse nur eine Quelle hörbar.
+• 100 % lässt den Pegel unverändert. 50 % entspricht etwa −6 dB, 200 % etwa
+  +6 dB. Regler wirken nacheinander. Bei 50 % am Clip und 50 % an V1/A1
+  bleiben 25 % vor dem Master. Die Anzeigen messen Spitzen, keine mittlere
+  Lautheit. Gelb beginnt bei −6 dB, Rot bei 0 dB. Bei "Pegel zu hoch" die
+  betroffenen Spuren oder den Master absenken. Vorschau und Export verwenden
+  unterschiedliche Spitzenbegrenzer. Bei sehr hohen Pegeln können sie deshalb
+  unterschiedlich klingen. Viele zeitgleiche Quellen erhöhen die CPU-Last.
+
+Direkt in der Zeitleiste
+• Türkise Linie in A1 oder unten im Balken einer Zusatzspur nach oben oder
+  unten ziehen. Mit Umschalt feiner regeln. Esc bricht den Ziehvorgang ab.
+  Über den Namen der Zusatzspur lässt sich diese wie bisher verschieben.
+• Rechtsklick auf Linie oder Regler öffnet die Eingabe von 0 bis 200 %.
+  Doppelklick setzt den betreffenden Wert auf 100 %. Zum Ein- und Ausblenden
+  im Mixer "Fade" wählen. Die Zeit gilt für beide Enden, höchstens bis zur
+  Mitte. Für unterschiedliche Verläufe die Punkte auf der Linie verwenden.
+• Strg + Klick auf die Linie setzt einen Punkt. Der erste Punkt übernimmt
+  den bisherigen Pegel auch an den Rändern. Danach zeigt Gold die Kurve.
+  Punkte waagerecht für die Zeit und senkrecht für die Lautstärke ziehen.
+  Zwischen den Punkten verläuft der Pegel gleichmäßig. Rechtsklick auf
+  einen Punkt zum Ändern oder Entfernen. Bis zu 256 Punkte sind möglich.
+  Beim Schneiden bleiben Punkte an der jeweiligen Quellzeit verankert.
+• Beispiel für einen Kommentar von Sekunde 5 bis 10 im Spielvideo
+  Auf A1 bei 4,5 / 5 / 10 / 10,5 Sekunden je einen Punkt setzen. Die beiden
+  mittleren auf 25 % ziehen. Der Spielton wird während des Kommentars leiser
+  und steigt danach wieder an. Die Stimme bleibt auf ihrer eigenen Spur.
+• Bei einer goldenen Kurve skaliert der Regler die gesamte Kurve. Über den
+  Prozentwert im Mixer lässt sich die Kurve wieder entfernen. Bei kurzen
+  Clips mit Strg + Mausrad in die Zeitleiste hineinzoomen.
+
+SEIT 0.8.1    |    ÜBERGANGSDAUER PER RECHTSKLICK
+
+1. Mit der rechten Maustaste in V1 auf die kleine Raute mit der Zeit klicken.
+   Es geht auch auf dem Clip, der mit der Blende beginnt, am Griff des
+   Vorgängers und am Zeitwert oder Regler rechts unter Eigenschaften.
+2. Sekunden mit Komma oder Punkt eingeben. Plus und Minus oder die Pfeile
+   hoch und runter ändern die Dauer um ein Bild. Das Ergebnis wird vorab
+   angezeigt. Bei 30 Bildern/s werden aus 1,25 s genau 38 Bilder (1,267 s).
+   Bei 60 Bildern/s sind es genau 75 Bilder (1,25 s).
+3. Enter oder „Übernehmen“ speichert die Änderung im Schnitt. Esc bricht ab.
+   Strg+Z macht die Änderung in der Standardbelegung rückgängig. Während der
+   Wiedergabe startet nach der Änderung eine Vorschau vor dem Übergang.
+
+Wie bisher sind höchstens zwei Sekunden und maximal 45 % des kürzeren Clips
+möglich. Bei sehr kurzen Clips ist die Blende entsprechend kürzer. Ein harter
+Schnitt hat keine Dauer. Die Originaldateien bleiben unverändert.
+
+SEIT 0.8.0    |    EFFEKTE UND ÜBERGÄNGE
+
+Die alte Version schließen und das vollständige ZIP in einen eigenen Ordner entpacken.
+SaarOSS-Video-Studio.exe starten. Zum Ausprobieren unter Medien die beiden
+Testclips laden. Der zweite Clip ist bereits ausgewählt.
+
+1. Übergänge öffnen und "Würfel" suchen. Die Maus über das Bild bewegen,
+   die Kachel anklicken und die Wiedergabe kurz vor dem Schnitt starten.
+   Alternativ die Kachel direkt auf den zweiten Clip in V1 ziehen.
+   Die Dauer stellst du wie bisher am Griff oder rechts ein.
+2. Mit dem Stern merkst du dir eine Kachel. "Nur Favoriten" filtert die Liste.
+   Das × neben der Suche setzt beide Filter zurück. Die Vorschaubilder stammen
+   aus den Testclips. Der Suchtext wird für jeden Reiter getrennt gehalten.
+3. Unter Effekte einen Look wählen. Ein Klick ersetzt den aktuellen Look.
+   "Original" entfernt ihn. Helligkeit und Pixelbereich sind unabhängig.
+   Kamerabeben und Bewegungsspur in Bewegung beurteilen. Der HDR-Look
+   verstärkt den Kontrast des SDR-Bildes. Er erzeugt keine HDR-Metadaten.
+4. Zum Verpixeln "Bereich verpixeln" öffnen und den Haken setzen. Links, Oben,
+   Breite und Höhe beziehen sich auf das sichtbare Clipbild vor den Balken.
+   Die Fläche folgt keiner Person. Auch Kamerafahrten verschieben den Inhalt
+   hinter dem Rahmen. Für Positionswechsel den Clip teilen. Vor dem Teilen
+   mit anderen die exportierte Datei prüfen. Ein Mosaik ist keine Garantie
+   für Anonymität. Titel und weitere Spuren liegen über der Verpixelung.
+5. Unter "Eigene Vorlagen" einen Namen eintragen und "Sichern" wählen.
+   "Anwenden" setzt Look, Helligkeit und Pixelbereich zusammen. Strg+Z macht
+   die Änderung am Clip rückgängig. Die Vorlage bleibt lokal erhalten.
+6. Unter "Tempo und Rückwärtslauf" eine Geschwindigkeit oder Rückwärts wählen.
+   Die neue MP4 enthält den Quellausschnitt mit der Projektbildrate und dem
+   verbundenen Originalton. Die Cliplautstärke wird in V1 übernommen.
+   Die Kopie enthält keine weiteren Spuren, Looks, Kamerafahrten oder Titel.
+   0,25× und 0,5× wiederholen bei Bedarf Bilder, ohne Bilder zu erfinden.
+   Der Rückwärtslauf dreht auch den verbundenen Ton um und braucht temporär
+   Platz für Videoteile im Zielordner. Breite Quellen über 4096 Pixel nutzen
+   für die Zeitkopie HEVC. Für den Projektexport bei 5120 × 1440 wie bisher
+   z. B. 16:9-Fokus und YouTube 2560 × 1440 auswählen.
+   Rückgängig entfernt die Kopie aus V1. Die MP4 bleibt auf der Festplatte.
+7. Hilfe > Tastenbelegung > Tasten anpassen. Auf eine Taste klicken, neue
+   Kombination drücken und speichern. Doppelbelegungen werden abgelehnt.
+   "Standard" und "Speichern" stellen die ursprünglichen Tasten wieder her.
+   Esc, Pfeile im Vollbild und Mausgesten bleiben fest. Die Angaben unten
+   beziehen sich auf die Standardbelegung. In Textfeldern hat die Eingabe
+   Vorrang. Die Hilfe ist auch über den Knopf oben erreichbar.
+
+Die zehn neuen Übergänge sind stilisierte grafische Effekte, darunter Blitz
+und Glitch mit schnellen Helligkeitswechseln. Die schnelle Clipwiedergabe
+nähert die Effekte an. Für die Endkontrolle die berechnete Projektvorschau
+und die MP4 verwenden. Details und Farben können leicht abweichen. Bei hohen
+Auflösungen können die neuen Blenden die Berechnung verlängern. Temporäre
+FFV1-Videoteile benötigen im Ausgabeordner Platz für die Überlappungen.
+Nach Abschluss oder Abbruch werden sie entfernt.
+
+Vorlagen, Sterne und Tasten liegen in
+%LOCALAPPDATA%\SaarOSS\VideoStudio-0.8\Werkzeuge.json
+Die vorherige Fassung liegt nach erneutem Speichern unter Werkzeuge.json.bak.
+Zum Wiederherstellen bei geschlossenem Studio die aktuelle Datei umbenennen,
+dann die .bak als Werkzeuge.json kopieren. Das Projekt bleibt davon unberührt.
+Neue Looks, neue Blenden und Pixelbereiche benötigen Projektformat 6.
+Alte Projekte unter neuem Namen speichern. Für die Rückkehr zur alten Version
+die bisherige EXE und das unveränderte Originalprojekt verwenden. Die MP4s
+zusammen mit den übrigen Medien aufbewahren. Alte Projekte werden beim
+Öffnen nicht umgeschrieben.
+
+SEIT 0.7.0    |    KAMERAFAHRT MIT KEYFRAMES
+
+Zum Ausprobieren F1 drücken und „Kamerafahrt“ öffnen. „Beispiel Polarlicht
+anhängen“ ergänzt die Zeitleiste um einen sechs Sekunden langen Testclip.
+Mit der Leertaste abspielen. Strg+Z entfernt den angehängten Clip.
+
+1. Auf V1 einen Clip wählen. Für einen breiten Monitor unter „16:9-Fokus“
+   den Ausgangsausschnitt einstellen. Das Bildformat gilt für den ganzen Clip.
+2. Die gelbe Linie zum Beginn der Bewegung ziehen. K drücken oder rechts
+   unter Bildzoom auf „Keyframe“ klicken. Erst jetzt ist die Animation aktiv.
+3. Zwei Sekunden weitergehen. Mit dem Mausrad über der gewünschten Stelle
+   zoomen und bei Bedarf mit der rechten Maustaste ziehen. Auch der Regler
+   für den 16:9-Fokus setzt hier automatisch einen weiteren Punkt.
+4. Eine Sekunde weitergehen und K drücken, um die Einstellung zu halten.
+   Zwei Sekunden später den Bildzoom mit dem Kreispfeil zurücksetzen.
+   Für die Rückfahrt bei Bedarf auch „Mitte“ wählen.
+5. Mit den Pfeilen neben dem Keyframe-Knopf oder den türkisen Rauten
+   die Punkte ansteuern. K an einem Punkt entfernt ihn. Bei „Sanft“ fährt
+   die Kamera langsam an und bremst. Ohne Haken bewegen sich die Ränder
+   gleichmäßig. „Fixieren“ ersetzt alle Punkte des Clips durch die aktuelle
+   Ansicht. Strg+Z macht eine Änderung rückgängig.
+
+• Bis zu 128 Punkte pro Clip. Vor dem ersten und nach dem letzten Punkt hält
+  das Bild den jeweiligen Ausschnitt. Ohne Punkte bleibt der Zoom statisch.
+• Beim Trimmen und Teilen bleiben die ursprünglichen Zeitpositionen erhalten.
+  Punkte außerhalb des gewählten Bereichs bleiben für die Berechnung erhalten.
+  Du siehst nur die Punkte im gewählten Abschnitt. Jeder Teil ist separat
+  bearbeitbar. Die Miniaturen der Zeitleiste zeigen weiterhin die Quelle.
+• Die Fahrt betrifft das Bild von V1. Text und zusätzliche Spuren bleiben
+  unabhängig. Der Schnittassistent verfolgt keine Spielfiguren automatisch.
+• In der kompakten Wiedergabe kann das Bild weicher ausfallen. Bei hoher
+  Last die Projektvorschau berechnen. Der Export nutzt die Quellauflösung.
+• Projekte mit Kamerapunkten verwenden das Dateiformat 5. Bitte beim ersten
+  Speichern einen neuen Projektnamen wählen und die bisherige Datei behalten.
+  Ältere Projekte lassen sich öffnen. Für den Rückweg zur alten Programmversion
+  diese mit der ursprünglichen Projektdatei nutzen. Bei Projekten ohne
+  Kamerapunkte und ohne Funktionen aus 0.8.0 bleibt das Dateiformat 4.
+
+SEIT 0.6.1    |    TASTENBELEGUNG
+
+Oben im Hauptfenster kannst du auf die beschrifteten Tasten klicken oder die
+Funktionstasten auf deiner Tastatur drücken. Halte den Mauszeiger über eine
+Schaltfläche, um eine Erklärung zu lesen.
+
+F1    Hilfe zu Export, Bitrate und lokaler KI. „Tastenbelegung“ zeigt weitere Kürzel.
+F2    KI-Assistent für Schnitte, Übergänge und Ausgabe.
+F3    Automatische Untertitel aus dem Originalton von V1. Erfordert einen Clip mit Ton.
+
+SEIT 0.6.0    |    AUTOMATISCHE UNTERTITEL MIT F3
+
+1. Die alte Version schließen. Das ZIP vollständig in einen neuen Ordner entpacken.
+   SaarOSS-Video-Studio.exe starten und ein Video mit Ton importieren.
+2. F3 drücken oder „Untertitel“ und „Automatische Untertitel“ wählen.
+3. Einen Clip oder die gesamte Hauptspur V1 auswählen. Deutsch ist voreingestellt.
+   Englisch und automatische Spracherkennung sind ebenfalls verfügbar.
+4. „Sprache erkennen“ starten. Esc bricht die Erkennung ab.
+5. Text direkt korrigieren und unerwünschte Einträge abwählen. „Übernehmen“
+   ergänzt das Projekt. Strg+Z macht die gesamte Übernahme rückgängig.
+6. Unter „Untertitel“ lässt sich jeder Eintrag nachbearbeiten. „SRT sichern“
+   erstellt Untertitel für YouTube. Die MP4 enthält eine zuschaltbare Textspur.
+
+Whisper Base ist im ZIP enthalten. Kein Konto, kein API-Schlüssel, kein
+weiterer Download. Das Modell läuft lokal auf der CPU. FFmpeg und die
+Systemanforderungen des Editors sind im Abschnitt zur Einrichtung beschrieben.
+
+SEIT 0.5.0    |    SCHNITTASSISTENT MIT F2
+
+1. Video importieren und F2 drücken oder oben „KI-Assistent“ wählen.
+2. Wunsch eingeben oder ein Beispiel wählen. „Lokal prüfen“ oder Strg+Enter
+   startet die Auswertung auf diesem PC. Du kannst sie mit Esc abbrechen.
+3. Vorschläge prüfen. Für jede Kürzung den Haken selbst setzen. Übergänge,
+   Effekt, Format und Qualitätsziel lassen sich einzeln abwählen. Die Dauer
+   unten zeigt, wie viel Zeit durch Schnitte und Blenden entfällt.
+4. „Übernehmen“ fügt alle ausgewählten Änderungen in das Projekt ein.
+   Mit der Leertaste prüfen. Strg+Z nimmt die gesamte Änderung zurück.
+   „Schließen“ verwirft den Vorschlag. Es wird keine MP4 automatisch erstellt.
+5. Mit „Speichern“ den Schnitt sichern und mit „Exportieren“ die MP4 erzeugen.
+
+Beispiel für dein Gaming-Video
+„Schneide die langweiligen Stellen heraus, füge weiche Übergänge ein und
+erstelle eine YouTube-Version in 1440p.“
+Bei 5120 × 1440 ist „Breite Clips mittig auf 16:9 zuschneiden“ optional.
+Prüfe, ob deine Spielanzeigen sichtbar sind. Vorhandene Fokuswerte bleiben
+erhalten. Ohne den Haken kann die Ausgabe oben und unten Balken enthalten.
+
+WAS DAS STUDIO LOKAL ERKENNT
+
+• Die lokale Texteingabe erkennt feste Schlüsselwörter. Sie benötigt kein
+  Sprachmodell. Pro Kategorie nur einen Wunsch angeben. Verneinungen wie
+  „keine“ oder „nicht“ führen zur Bitte um eine positive Formulierung.
+• „Pausen“, „Leerlauf“ oder „langweilige Stellen“ starten die Suche auf V1.
+  Das Studio vergleicht vier verkleinerte Bilder pro Sekunde und prüft bei
+  vorhandener Tonspur die Lautstärke der ersten Originaltonspur. Für Clips
+  ohne Ton genügt ein ruhiges Bild. Die Analyse beurteilt keine Handlung.
+  Sie sucht mindestens drei Sekunden mit wenig Bewegung und sehr leisem
+  Ton. Die ersten 60 passenden Stellen erscheinen mit einem Vorschaubild.
+  Pro Clip bleibt am Anfang und Ende mindestens eine Sekunde erhalten.
+  Bei einer durchgängig ruhigen Aufnahme kann auch ein wichtiges Standbild
+  vorgeschlagen werden. Kürzungen sind deshalb zunächst abgewählt.
+• Überblenden, Wischen oder „durch Schwarz“ gelten für harte Schnittstellen
+  und neue Schnitte. Die neuen Blenden dauern bis zu 0,5 Sekunden. Bereits
+  eingestellte Blenden werden beibehalten. Eine Blende verkürzt das Projekt.
+• Bereiche mit Zusatzspuren oder Untertiteln, auch ausgeblendete Elemente,
+  sind vor Überschneidungen mit den vorgeschlagenen Kürzungen und Blenden
+  geschützt. Spätere Einträge werden zeitlich mitverschoben. Anschließend
+  besonders die Tonblenden, den abgetrennten Ton und die Untertitel prüfen.
+• Kino, Schwarzweiß und Sepia gelten für Clips mit dem Farbeffekt „Original“.
+  Zur Auswahl stehen 720p, Full HD, 1440p oder 4K und CQ 14, 16, 18 oder 23.
+  Die Bildrate bleibt erhalten. Weitere Einstellungen findest du unter Bitrate.
+
+OPTIONAL MIT MICROSOFT COPILOT ODER CHATGPT
+
+• „Auftrag kopieren“ ersetzt den Inhalt der Windows-Zwischenablage durch
+  deinen Text und eine kurze Anleitung für das Antwortformat. Das Studio
+  ergänzt keine Dateipfade oder Medien. Keine privaten Daten hineinschreiben.
+• „Copilot öffnen“ oder „ChatGPT“ öffnet je nach Auswahl die Windows-App
+  oder den Browser. Dort den Text mit Strg+V einfügen, prüfen
+  und selbst senden. Du entscheidest, welche Angaben der Onlinedienst erhält.
+• Kopiere nur die Antwortzeile ab SAAROSS1. Wähle im Studio „Antwort einfügen“.
+  Das Studio akzeptiert lediglich die festgelegten sechs Felder. Bei einer
+  Fehlermeldung im Chat um eine einzelne Zeile im angegebenen Format bitten.
+  Der Inhalt wird als Auswahl von Einstellungen gelesen. Es werden keine
+  fremden Programme oder Anweisungen aus dem Antworttext ausgeführt.
+• Beispiel zum Ausprobieren ohne Onlinekontakt. Die folgende Zeile kopieren,
+  F2 drücken und „Antwort einfügen“ wählen.
+
+SAAROSS1|JA|WEICH|1440|0|0
+
+Die Felder stehen für Formatkennung, Pausensuche, Blende, Bildhöhe, CQ und
+Farbeffekt. 0 bedeutet unverändert. „JA“ startet die Prüfung der Pausen.
+Alle Änderungen vor der Übernahme prüfen, auch bei einer Antwort aus dem Chat.
+Es gibt keine direkte Chat-API, keine automatische Übertragung und keinen
+Download eines KI-Modells. Das Studio startet weder Qwen noch einen KI-Server.
+
+EXPORT ERKLÄRT UND LOKALE KI
+
+F1 öffnet die Hilfe im Editor. Mit der Maus oben „Bitrate“ wählen und
+rechts auf „Export erklärt“ klicken. Beim Öffnen pausiert die Wiedergabe.
+Mit Esc oder „Schließen“ bleiben die Projekteinstellungen unverändert.
+
+• Qualität erklärt CQ und VBR. Bei geladenem Video einen Vorschlag auswählen
+  und „Übernehmen“ anklicken. Es ändert sich nur die Qualitätseinstellung für
+  die MP4. Strg+Z macht das rückgängig. Der Standard bleibt CQ 18.
+• Dateigröße berechnet für eine Wunschgröße in MB eine mittlere Videobitrate
+  in Mbit/s. Ohne Video siehst du ein Beispiel. Mit Video gelten die Laufzeit
+  des Projekts einschließlich Überlappungen und gegebenenfalls 192 kbit/s Ton.
+  Von der Wunschgröße werden 3 % als Reserve abgezogen. Die Videobitrate wird
+  abgerundet und auf 200 Mbit/s begrenzt. Unter 1 Mbit/s gibt es keinen
+  Vorschlag. Die tatsächliche Größe kann vom Ziel abweichen. Bei festen
+  Grenzen die fertige Datei vor einem Upload prüfen.
+• Bild und Ton erklärt Seitenverhältnis, FPS, MP4, H.264, H.265, AV1, NVENC,
+  AAC und SDR. Diese Version exportiert weiterhin mit H.264.
+• Lokale KI zeigt, welche Whisper-Dateien im Ordner Werkzeuge gefunden wurden.
+  Die Dateiprüfung ersetzt keinen Erkennungstest. Über F2 kannst du einen Text
+  für ChatGPT oder Copilot vorbereiten. Für die Hilfe ist kein Internetzugang erforderlich.
+
+Der YouTube-Vorschlag erscheint für 720p, 1080p, 1440p und 2160p mit 30 oder
+60 Bildern/s. Je nach Auflösung handelt es sich um gerundete Werte oder um
+einen Startwert aus dem empfohlenen Bereich für SDR-Uploads.
+Quelle für die Richtwerte
+https://support.google.com/youtube/answer/1722171?hl=de
+
+Der Sicherungsordner bleibt wie in 0.5.0.
+Vor dem Wechsel die alte Anwendung schließen, das ZIP in einen neuen Ordner
+entpacken und die vorherige Version sowie eigene Projekte als Sicherung
+behalten. Für die Rückkehr 0.16.0 schließen und die bisherige EXE starten.
+
+VIDEOQUALITÄT UND BITRATE
+
+1. Oben neben „Exportieren“ auf „Bitrate“ klicken. Die rechte Spalte springt
+   zum Bereich „Ausgabe · MP4“. Auflösung und Bildrate wie gewohnt festlegen.
+2. „Qualitätswert (CQ)“ regelt die gewünschte Bildqualität. CQ 18 bleibt
+   der Standard. Kleinere Werte zielen auf höhere Qualität, größere sparen
+   häufig Speicher. Der Bereich reicht von 10 bis 35. H.264 bleibt hier
+   verlustbehaftet. Ein höherer Datenverbrauch ersetzt keine fehlenden Details
+   der Aufnahme. Für schnelle Spielszenen denselben kurzen Ausschnitt mit CQ 18
+   und CQ 16 exportieren. Bei Originalgröße feine Schriften und Bewegungen prüfen.
+3. „Zielbitrate (VBR)“ wählen, wenn du den Datenverbrauch vorgeben möchtest.
+   Mit dem Regler oder den Pfeiltasten 1 bis 200 Mbit/s für das Video einstellen.
+   Der Wert ist ein Ziel für die mittlere Bitrate. Sie kann bei ruhigen Bildern
+   deutlich kleiner ausfallen. Kurze Spitzen dürfen bis zum Doppelten gehen.
+   Die Größenangabe ist eine grobe Schätzung mit bis zu 192 kbit/s für AAC-Ton.
+   Beispiel für 35 Mbit/s und eine Minute mit Ton sind rund 264 MB.
+4. Die Einstellung gilt für den gesamten MP4-Export und wird im Projekt gesichert.
+   Die Projektvorschau bleibt für schnelle Berechnung komprimiert. Sie eignet
+   sich zum Prüfen des Schnitts. Für die Endqualität die exportierte MP4 ansehen.
+
+BILD, TON UND ZEITLEISTE
+
+• In der Clipvorschau das Mausrad über der gewünschten Stelle drehen. Der Zoom
+  des V1-Clips reicht von 100 bis 500 %. Zum Verschieben bei vergrößertem Bild
+  die rechte Maustaste halten. Rechts mit dem Kreispfeil auf 100 % zurücksetzen.
+  Dieser Zoom wirkt auch beim Export. Für die Zeitleiste gilt Strg + Mausrad.
+• Die Maus über eine wählbare Blende bewegen, um die Animation mit den beiden
+  Beispielclips zu sehen. Für den eigenen Schnitt die Leertaste drücken.
+• Die kleine Raute mit Sekundenangabe am Anfang des rechten Clips anklicken.
+  Sobald sie gelb ist, entfernt Entf nur die Blende. Beide Clips bleiben erhalten.
+• Der Magnet wirkt beim Verschieben oder Kürzen von Zusatzspuren. Er greift an
+  Schnittstellen, Spurkanten und der gelben Linie. Zum freien Ziehen Umschalt
+  festhalten oder den Haken bei „Magnet“ entfernen. V1 bleibt lückenlos.
+• Auf V1 den Clip auswählen. Unter „Audio“ auf „Ton vom Video trennen“ klicken.
+  Der Originalton wird auf A1 stummgeschaltet und eine separate Spur angelegt.
+  Diese lässt sich unabhängig verschieben, teilen, kürzen und in der Lautstärke
+  anpassen. Sie bleibt an ihrer Projektzeit, auch wenn du V1 später veränderst.
+  Die automatische Tonüberblendung zwischen V1-Clips gilt nur für A1. Nach dem
+  Trennen die Mischung prüfen. Strg+Z macht die Trennung direkt rückgängig.
+  „Originalton aktivieren“ behält die Zusatzspur bei. Doppelten Ton vermeiden.
+
+UNTERTITEL
+
+• „Untertitel“ öffnen. „Neu ab hier“ beginnt einen Entwurf an der gelben Linie.
+  Start und Ende sind Sekunden ab Projektbeginn. „Übernehmen“ speichert den
+  Eintrag im Projekt. Vor dem Wechsel auf „Übernehmen“ klicken. Über die Liste
+  lassen sich Zeit und Text ändern und einzelne Einträge entfernen.
+• „SRT laden“ ergänzt vorhandene Einträge mit lokalen UTF-8-Untertiteln.
+  Bis zu 4 MB, 10.000 Einträge, maximal 1.000 Zeichen pro Eintrag, keine
+  Zeitüberschneidungen. Nach dem Schnitt die Projektzeiten kontrollieren.
+• „SRT sichern“ erstellt eine neue Untertiteldatei, z. B. für den separaten
+  Upload bei YouTube. Die MP4 erhält eine zuschaltbare mov_text-Spur.
+  Die Sprachkennung der Spur ist bei englischer Erkennung Englisch, bei
+  automatischer oder gemischter Erkennung unbestimmt, sonst Deutsch.
+  Die Anzeige hängt vom Player ab. Die Schrift ist nicht ins Bild eingebrannt.
+• F3 analysiert die erste Originaltonspur der V1-Quellen innerhalb des
+  gewählten Schnitts. Lautstärke, Stummschaltung, abgetrennter Ton und
+  zusätzliche Spuren verändern diese Analyse nicht. Keine Mikrofonaufnahme.
+• Bei der gesamten Hauptspur wechselt die Erkennung in der Mitte jeder
+  Blende zum nächsten Clip. Einzeln wird der volle Ausschnitt berücksichtigt.
+  Clips ohne Tonspur und komplett stille Abschnitte werden übersprungen.
+• Lange Aufnahmen werden in etwa zehn Minuten lange Abschnitte zerlegt.
+  Zwischendateien werden nach jedem Abschnitt entfernt. Im Modus „Automatisch“
+  bestimmt Whisper je Abschnitt die Sprache. Es findet keine Übersetzung statt.
+  An Schnittgrenzen können Wörter fehlen. Prüfe besonders Eigennamen,
+  Dialekt, Spielgeräusche und Stellen mit mehreren Stimmen.
+• Vorschläge, die bestehende Untertitel überlappen, werden ausgelassen.
+  Insgesamt sind bis zu 10.000 Untertitel möglich. Eine erneute Analyse
+  ersetzt die Vorschau erst nach Bestätigung. Beim Schließen der Vorschau
+  ohne Übernahme gehen deren Entwürfe verloren. Das Projekt bleibt erhalten.
+• Die mitgelieferten Whisper-Dateien im Ordner Werkzeuge werden vor der
+  Erkennung per SHA-256 geprüft. Fehlende oder beschädigte Dateien durch
+  vollständiges Entpacken in einen neuen Ordner wiederherstellen.
+  Fehlen CLI oder Modell, ist alternativ die installierte deutsche Windows-
+  Desktopspracherkennung verwendbar. Die Quellen stehen in Whisper-Lizenz.txt.
+
+KURZHILFEN, BILDER UND ÜBERGÄNGE
+
+Kurzinfos
+Den Mauszeiger etwa eine halbe Sekunde auf einer Schaltfläche, einem Regler,
+einem Eingabefeld oder einer Spur ruhen lassen. Auch bei gesperrten Werkzeugen
+erklären die Hinweise häufig, was für die Verwendung noch fehlt.
+
+Bilder und Logos
+• Die Wiedergabe pausieren und in der Clipvorschau das eingefügte Bild oder
+  den Spurnamen B1 anklicken. Die vier türkisfarbenen Eckgriffe werden sichtbar.
+• Eine Ecke mit gedrückter linker Maustaste ziehen. Die gegenüberliegende Ecke
+  bleibt bei einem stehenden Bild an ihrem Platz. Die Proportionen bleiben
+  erhalten. Zum Verschieben das Bild zwischen den Griffen anfassen.
+• Mit Esc das Ziehen abbrechen. Nach dem Loslassen macht Strg+Z die Änderung
+  rückgängig. Der Rahmen und die Griffe erscheinen nur im Editor.
+• Der Regler „Breite“ ist weiter verfügbar. Ein zweites Video lässt sich über
+  diesen Regler skalieren. Ab 0.12.0 gibt es auch für Videospuren Eckgriffe.
+
+Zwei Clips verbinden
+1. Auf V1 zwei aufeinanderfolgende Clips verwenden. Bei einer einzigen Aufnahme
+   zuerst an der passenden Stelle mit S teilen.
+2. Den linken Clip mit der Maus nach rechts in den nächsten ziehen. Als Griff
+   dient auch der kleine türkise Pfeil an der rechten Clipkante. Eine farbige
+   Markierung zeigt die Überlappung. Die Anzeige nennt die Dauer in Sekunden.
+3. Loslassen. Der rechte Clip ist ausgewählt. Links „Wischen“, „Schieben“
+   oder eine andere Blende anklicken. Die eingestellte Dauer bleibt erhalten.
+   Die 20 Blenden und der harte Schnitt sind lokal verfügbar.
+4. Zum Verkürzen nach links ziehen. Bei null wird der Übergang zum harten
+   Schnitt. Alternativ rechts die Dauer einstellen. Esc bricht das Ziehen ab.
+   Es gelten weiterhin höchstens zwei Sekunden oder 45 % des kürzeren Clips.
+   Eine Blende verkürzt die Gesamtdauer. Zusatzspuren bleiben auf ihrer
+   bisherigen Projektzeit. Deshalb danach die Einblendungen überprüfen.
+
+Wiedergabe
+Play oder die Leertaste spielt über die Schnittstelle hinaus. Die schnelle
+Clipvorschau zeigt Übergänge auf V1 und mischt A1 mit Zusatzton. Beim Wechsel
+der Blende während der Wiedergabe startet der Übergang mit kurzem Vorlauf.
+Bei vielen Clips werden die nächsten Abschnitte gruppenweise geladen. Je nach
+Rechner, Aufnahme und Decoder kann eine kurze Ladepause auftreten. Für einen
+vollständigen Eindruck mit Zusatzton und bewegtem Bild im Bild weiterhin
+„Projektvorschau“ verwenden. Das Standbild der Clipansicht zeigt die einzelne
+Quelle. Die Überblendung siehst du beim Abspielen.
+
+SCHNEIDEN UND TEXT EINBLENDEN
+
+• Mit gedrückter Strg-Taste das Mausrad über der Zeitleiste drehen. Nach oben
+  vergrößern, nach unten verkleinern. Die Zeit unter dem Mauszeiger bleibt so
+  weit wie möglich an derselben Stelle. Der Regler funktioniert weiterhin.
+• Die gelbe Linie am Griff oder direkt auf der Linie mit der linken Maustaste
+  ziehen. Du kannst auch direkt in die Zeitskala klicken und weiterziehen.
+  Die Wiedergabe pausiert. Die Zeit folgt sofort, die Bilder laden während
+  des Ziehens nach. Beim Loslassen bleibt die gewählte Position erhalten.
+• Video schneiden. Links auf „V1 Video“ klicken, die gelbe Linie setzen und
+  „V1 teilen“ oder S drücken. Bei eingeblendetem Text bleibt die Textspur
+  unverändert. In der Projektvorschau teilt „V1 teilen“ direkt das Hauptvideo.
+• Zusatzspur einfügen. Nach dem Videoimport unten „+ Text“, „+ Bild / Logo“,
+  „+ Video im Bild“ oder „+ Ton“ wählen. „+ Spuren“ öffnet die Auswahl links.
+  Die erste Textspur heißt T1. Mit „+ Text“ oder „+ Spur“ in der Werkzeugleiste
+  weitere Elemente ergänzen. Jede Zusatzspur entsteht mit ihrem Inhalt.
+• Beispiel für eine fünfsekündige Einblendung. Auf der Skala zu Sekunde 10
+  gehen, „+ Text“ anklicken, Text schreiben und rechts bei „Dauer (s)“ 5
+  eingeben. Enter drücken. V1 läuft weiter, der Text steht von 10 bis 15 s.
+• Die Spurnamen links sind anklickbar. Die Schere zeigt, welche Spur geteilt
+  wird. Steht der Cursor noch im Textfeld, zuerst die Spur anklicken.
+• In der Projektvorschau wechselt ein Klick auf einen Werkzeugreiter zur
+  Bearbeitung an der aktuellen Projektzeit. Für einen Übergang brauchst du
+  zwei Abschnitte auf V1. Den zweiten Abschnitt auswählen und unter „Übergänge“
+  die Blende wählen. Änderungen in der neu berechneten Projektvorschau prüfen.
+
+SCHNELLSTART
+
+1. ZIP vollständig in einen eigenen lokalen Ordner entpacken, am besten auf D:.
+   SaarOSS-Video-Studio.exe starten. Kein Setup und keine Administratorrechte nötig.
+2. „Testclips öffnen“ lädt zwei eigens erstellte, stumme Landschaftsanimationen.
+   „Projektvorschau“ berechnet die gemeinsame Vorschau. Die Überblendung startet
+   nach 5 Sekunden. Die beiden 6-Sekunden-Clips ergeben gemeinsam 11 Sekunden.
+3. „Zurück zum Clip“ wählen. Klick in die Zeitleiste wählt Clip und Quellposition.
+   Mit S teilen, mit I den Anfang oder mit O das Ende setzen. Mit ↺ den gesamten
+   Quellbereich wiederherstellen. Der kürzeste Ausschnitt beträgt 0,1 Sekunden.
+4. Über „Videos importieren“ oder per Drag & Drop eigene lokale Dateien hinzufügen.
+   Die Schaltfläche beim Medium fügt eine weitere Kopie in die Zeitleiste ein.
+   Mit den Pfeilen lässt sich die Reihenfolge ändern. Entfernen ändert nur den Schnitt.
+5. „Speichern“ schreibt das Schnittprojekt. „Exportieren“ erstellt ein eigenes MP4.
+   Für jeden Export einen neuen Dateinamen wählen. Das Studio überschreibt keine Videos.
+
+YOUTUBE MIT EINEM 5120 × 1440 MONITOR
+
+1. Video importieren und unten den Hauptclip V1 wählen. Rechts erscheint bei
+   Quellen breiter als 16:9 der Bereich „YouTube · 16:9“.
+2. „16:9-Fokus“ zeigt einen Ausschnitt von 2560 × 1440 ohne Verzerrung. Bei
+   „Mitte“ entfallen links und rechts jeweils 1280 Pixel. Im kleinen Übersichtsbild
+   markiert ein Rahmen den ausgewählten Bereich. Mit dem Regler lässt sich der
+   Ausschnitt verschieben. Die große Vorschau zeigt die gewählte Stelle im Clip.
+3. Für eine weiche Bewegung mit K arbeiten. Für einen Sprung mit S teilen. Für den nächsten Abschnitt
+   beispielsweise „Rechts“ wählen, wenn du dort das Inventar erklärst. Nach einem
+   weiteren Schnitt wieder „Mitte“ wählen. Es gibt keine automatische Verfolgung.
+4. „Ganzes Bild“ erhält die volle Breite. In der 16:9-Ausgabe sind oben und unten
+   schwarze Balken zu sehen. Das ist sinnvoll, wenn beide Ränder wichtig sind.
+5. Beide Tasten stellen die Ausgabe des gesamten Projekts auf 2560 × 1440. Der
+   gewählte Bildausschnitt gilt nur für den markierten Clip. Bei mehreren breiten
+   Clips je Clip prüfen. Unter „Ausgabe“ kannst du danach auch Full HD wählen.
+6. In der Projektvorschau prüfen, ob wichtige Spielanzeigen sichtbar sind. Danach
+   MP4 exportieren. Alle Dateien bleiben lokal. Das Studio lädt nichts hoch.
+
+Die ursprüngliche Einstellung „Wie erster Clip“ kann bei 5120 Pixeln Breite
+auf diesem Rechner nicht mit dem H.264-NVENC-Encoder exportiert werden. Für
+32:9-Aufnahmen wurde eine HEVC-Testquelle mit 5120 × 1440 geprüft. Die Lesbarkeit
+hängt vom Aufnahmeformat ab. Mit einem kurzen Stück deiner Aufnahme beginnen.
+
+TEXTE, BILDER UND ZUSÄTZLICHE SPUREN
+
+Zuerst ein Video auf V1 platzieren. Die Hauptspur mit den zugehörigen Tönen
+auf A1 bestimmt die Projektdauer. „Texte“ oder „Spuren“ öffnen. Eine neue
+Spur beginnt am Abspielkopf. Jede Einblendung hat eine eigene Zeile. So können
+mehrere Titel, Logos, Videos und Tonspuren gleichzeitig laufen.
+
+• „Textspur hinzufügen“ anklicken. Bis zu 400 Zeichen eingeben. Die Änderung
+  ist direkt sichtbar. Die Liste enthält die für WPF verfügbaren Windows-Schriften.
+  Der Größenregler bezieht sich auf 1080 Pixel Bildhöhe. Langer Text wird
+  umgebrochen und bei Bedarf verkleinert. F, K und U schalten Fett, Kursiv
+  und Unterstreichen um. Über das Farbfeld oder einen Hexwert wie #79F5D7
+  die Schriftfarbe wählen. Schatten, schwarze Kontur und Hintergrund sind
+  einzeln abschaltbar. Der Hintergrund hat eine eigene Farbe und Deckkraft.
+• Zur Wiederverwendung einen Namen unter „Eigene Textvorlagen“ eingeben und
+  „Sichern“ wählen. Gespeichert werden Gestaltung, Position, Deckkraft und
+  Animation. „Wortlaut mitspeichern“ nimmt auch den Text auf. „Laden“ wendet
+  die Vorlage auf die gewählte Textspur an. Start und Dauer bleiben erhalten.
+  Für eine geänderte Vorlage einen neuen Namen vergeben. Die Vorlagen liegen in
+  %LOCALAPPDATA%\SaarOSS\VideoStudio-0.4\Vorlagen
+  Vorlagen aus VideoStudio-0.3 werden ebenfalls gelesen.
+• „Spuren“ bietet auch „Bild oder Logo“ (PNG, JPG, BMP), „Video im Bild“ und
+  „Tonspur“. Für transparente Logos PNG verwenden. Bilder und Videos lassen
+  sich über den Größenregler skalieren. Das Seitenverhältnis bleibt erhalten.
+• Sichtbare Elemente mit der Maus direkt im Bild verschieben oder X und Y
+  rechts einstellen. Eine Animation auswählen. Neben dem Ein- und Ausblenden
+  gibt es Einfahrten von links oder unten und eine Laufschrift nach links.
+  Bei der Laufschrift steuert die Dauer die Geschwindigkeit. Y legt die Höhe fest.
+• Die Mitte eines Balkens in der Zeitleiste ziehen, um ihn zeitlich zu verschieben.
+  Die Ränder ändern die Dauer. Alternativ rechts Sekunden eingeben und mit
+  Enter bestätigen. „Quelle ab“ setzt den Start innerhalb einer Video- oder
+  Tondatei. „Nach vorn“ und „Nach hinten“ ändern die Reihenfolge der Ebenen.
+  „Zum Clip“ wechselt zu den Einstellungen der Hauptspur.
+• Zeitangaben der Zusatzspuren gelten für das gesamte Projekt. Nach Kürzungen
+  auf V1 die Einblendungen überprüfen. Über das Projektende hinausragende
+  Teile werden beim Export abgeschnitten. Sie bleiben im Projekt gespeichert.
+• In der Clipvorschau ist ein zweites Video als Standbild sichtbar. Für seine
+  Bewegung die Projektvorschau berechnen.
+  Ein Video im Bild mit Ton erhält einen eigenen Regler im Audiomixer.
+  "Stumm" schaltet nur seinen Ton aus.
+• „Cliptitel wie in 0.2.0“ bleibt für frühere Projekte verfügbar. Bei dieser
+  Funktion den Entwurf vor dem Wechsel ausdrücklich mit „Titel übernehmen“
+  bestätigen. Ein solcher Titel gilt für den gesamten Clip.
+
+Die bisherige Version als Rückfallmöglichkeit behalten und 0.16.0 separat
+entpacken. Projekte aus 0.1.0 bis 0.3.2 öffnen als Kopie. Einen neuen Namen
+zum Speichern verwenden. Ältere Versionen lesen das neue Projektformat nicht.
+
+Die Trennlinien links und rechts der Vorschau mit der Maus verschieben.
+Die dunkle Titelleiste verwendet die Windows-Fensterverwaltung. Das Erscheinungsbild
+kann je nach Windows-Version und den Kontrasteinstellungen abweichen.
+
+Die Vorschau lässt sich vor der Wiedergabe zwischen Kompakt (bis 960 Pixel)
+und Full HD (bis 1920 Pixel Kantenlänge) umschalten. Kleinere Quellen bleiben
+in ihrer Auflösung. F11 öffnet das Vollbild. Mit Leertaste starten oder pausieren,
+mit den Pfeilen einzelne Bilder prüfen, mit F11 oder Esc zurückkehren.
+Die Auflösung der exportierten Datei wird weiterhin rechts festgelegt.
+
+Medien      Import, Testclips und erneutes Einfügen in die Zeitleiste.
+Audio       Mixer, Lautstärkekurven, Stummschaltung und Tonblenden.
+            Die gewählte Dauer gilt jeweils für Anfang und Ende und wird maximal
+            auf die halbe Cliplänge begrenzt.
+Texte       Textspuren, Vorlagen und bisherige Cliptitel.
+Spuren      Neue Text-, Bild-, Video- und Tonspuren.
+Übergänge   Ab dem zweiten Clip eine Blende wählen. Dauer rechts einstellen.
+Effekte     Eine der 20 Varianten oder „Original“ wählen.
+KI · Szenen Lokale Szenenerkennung. Die violetten Markierungen zeigen mögliche
+            Schnitte. Einen Vorschlag auswählen, prüfen und bei Bedarf teilen.
+
+BEDIENUNG
+
+F1              Hilfe und Tastenbelegung
+F2              KI-Schnittassistent
+F3              Automatische Untertitel
+K               Keyframe für die Kamera setzen oder entfernen
+F11             Vollbild öffnen oder verlassen
+Leertaste       Start oder Pause
+S               Am Abspielkopf teilen
+I / O           Anfang / Ende setzen
+Entf            Markierten Übergang, Clip oder ausgewählte Zusatzspur entfernen
+Strg+Z / Strg+Y Rückgängig / Wiederholen
+Strg+S / Strg+O Projekt speichern / öffnen
+Esc             Laufende Berechnung abbrechen
+
+Die Clipzeiten beziehen sich auf die Originaldatei. Die Zeitleiste zeigt die
+Projektdauer mit Überlappungen. Überlappungen sind optisch je zur Hälfte auf die
+beiden angrenzenden Clips verteilt. Die Miniaturen werden aus dem zeitlichen
+Verlauf des Ausschnitts erzeugt. Die Bilder laden nach dem Import im Hintergrund.
+Die Tonzeile zeigt die Spitzen der ersten Audiospur. Bei einer stummen Spur
+erscheint eine flache Linie. Clips ohne Audiospur sind mit „Ohne Ton“ markiert.
+Die Pegel sind eine optische Orientierung vor der Mischung mit Nachbarclips.
+Auf V1 kann der Originalton getrennt werden. Zusatzton hat eine eigene Spur.
+Die Wiedergabe im Editor ist auf 30 Bilder/s ausgelegt. Die Einzelbildtasten
+bewegen die Position im Raster der Ausgabe. Bei variabler Bildrate und am Ende
+des Clips kann das angezeigte Bild vom exakten Quellbild abweichen.
+
+Der Übergang gehört zum nachfolgenden Clip. Beim ersten Clip ist er deaktiviert.
+Die Dauer wird auf maximal 45 % des kürzeren Nachbarclips begrenzt und auf das
+Ausgaberaster abgerundet. Beim Übergang wird auch der Ton überblendet.
+Der Regler für die Lautstärke geht von 0 bis 200 %. Bei Verstärkung kann es
+zu Übersteuerung kommen. Die erste Tonspur der Datei wird verwendet.
+
+„Szenen suchen“ untersucht den gewählten Clip lokal mit vier Stichproben pro
+Sekunde. Ein Zweigruppenverfahren (K-Means) trennt schwache und starke Änderungen
+der Helligkeitsverteilung. Bis zu 30 mögliche Schnitte lassen sich einzeln anwählen.
+Bei schnellen Kamerabewegungen sind Fehlmarkierungen möglich. Prüfe den Vorschlag
+vor dem Teilen mit S. Es gibt keinen automatischen Upload. Alle Berechnungen laufen auf dem PC.
+
+AUSGABE UND GRENZEN
+
+Mehrspurprojekt mit einem Video als Grundlage. Ausgabe als H.264 über NVIDIA
+NVENC mit 30 oder 60 Bildern/s. Bei vorhandener Tonspur wird AAC-Stereo exportiert.
+Querformat, Quadrat und Hochformat passen den gewählten Bildbereich ein. Bei
+abweichendem Seitenverhältnis erscheinen schwarze Balken. Die Effekte arbeiten
+in 8-Bit-SDR. Für HDR ist diese Version nicht ausgelegt. Die Projektvorschau wird
+vor dem Abspielen lokal in kleinerer Auflösung berechnet. Bei langen Aufnahmen
+genügend Platz auf dem Systemlaufwerk und dem Ziellaufwerk freihalten.
+Große Projekte mit vielen Clips benötigen viel Grafikspeicher und können an
+Decoder- oder Windows-Grenzen stoßen. Zunächst mit kurzen Aufnahmen ausprobieren.
+Bei knappen Ressourcen einzelne Abschnitte separat exportieren.
+
+SYSTEM UND WERKZEUGE
+
+Windows x64 mit .NET Desktop Runtime 10 x64 und aktuellem Grafiktreiber. Der klassische Export kann vorhandene Werkzeuge weiterverwenden. Der direkte Smart-Export prüft FFmpeg und FFprobe per SHA-256. FFmpeg wird separat eingerichtet. Einzelne Abbildungen und Hinweise im Nachschlageteil stammen aus früheren Versionen. Für diese Ausgabe gilt die Installationsanleitung am Anfang.
+
+SICHERUNG UND WIEDERHERSTELLUNG
+
+Ein .svs-Projekt enthält die absoluten Dateipfade der verwendeten Clips, Schnitte
+und Einstellungen. Videos, Bilder und Tondateien bleiben separat. Die Medienliste wird beim Laden
+aus den verwendeten Clips aufgebaut. Für eine vollständige Sicherung die .svs
+und die zugehörigen Originale zusammen aufbewahren. Originale am selben Ort lassen.
+Nur eigene oder vertrauenswürdige Projekte und Videodateien öffnen.
+
+Beim erneuten Speichern derselben Projektdatei bleibt der vorige Stand als
+.svs.bak erhalten. Über „Öffnen“ wählen, danach unter neuem Namen speichern.
+Nach Änderungen wird die Sitzung zeitversetzt lokal gesichert. Nach einem Absturz
+bietet das Studio die Wiederherstellung an. Beim Ablehnen bleibt eine Kopie unter
+%LOCALAPPDATA%\SaarOSS\VideoStudio-0.4 als Sitzung-*.svs. Beim bewussten Verwerfen
+einer Sitzung wird deren automatische Sicherung entfernt. Bei einem normalen
+Abbruch wird kein unvollständiges Zielvideo freigegeben. Bei einem Rechnerabsturz
+können temporäre .svs-*.mp4 im Zielordner und SaarOSS-Video-* unter %TEMP% bleiben.
+
+Zur Deinstallation das Studio schließen und den entpackten Programmordner nach
+Sicherung eigener Dateien entfernen. Andere Programme wurden nicht installiert.
+Die Anwendung ist eine unsignierte private Entwicklungsversion.
+
+QUELLCODE UND PRÜFUNG
+
+Quellcode enthält den WPF-Editor in C#, die Erzeugung der Testclips und Tests.
