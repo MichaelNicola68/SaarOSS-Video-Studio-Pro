@@ -1,0 +1,45 @@
+<Window x:Class="Studio.PhonePair" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS StudioCam   ·   Handy verbinden" Icon="Studio.ico" Background="#0D121D" Foreground="#F3F7FF" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" Width="616" Height="625" MinWidth="490" MinHeight="460">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#B4C3D9"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Topic" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#F3F7FF"/><Setter Property="FontSize" Value="16"/></Style>
+  <Style x:Key="Value" TargetType="TextBlock"><Setter Property="FontFamily" Value="Consolas"/><Setter Property="Foreground" Value="#78EFDA"/><Setter Property="FontSize" Value="22"/><Setter Property="Margin" Value="0,6"/></Style>
+ </Window.Resources>
+ <DockPanel Margin="24,18">
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+   <Button DockPanel.Dock="Right" Content="Schließen" IsCancel="True" ToolTip="Offene Einladung verwerfen. Bereits verbundene Kameras bleiben erhalten."/>
+   <TextBlock x:Name="Status" VerticalAlignment="Center" Margin="0,0,9,0"/>
+  </DockPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+   <StackPanel Margin="0,0,6,0">
+    <TextBlock Text="SAAROSS    /    STUDIOCAM" FontSize="11" Foreground="#65E5D2" FontWeight="SemiBold"/>
+    <TextBlock Text="Handy als Kamera" FontWeight="SemiBold" Foreground="#F3F7FF" FontSize="25" Margin="0,2,0,10"/>
+    <TextBlock Text="Installiere die StudioCam-APK aus dem Ordner Android auf dem Handy. Öffne die App und halte das Telefon im Querformat."/>
+    <Border Background="#192130" Padding="16,14" CornerRadius="9" Margin="0,14,0,10">
+     <StackPanel>
+      <TextBlock Style="{StaticResource Topic}" Text="1   Verbindung wählen"/>
+      <TextBlock Margin="0,7,0,10" Text="Nutze dasselbe Heimnetz oder verbinde das Handy per USB und aktiviere USB-Tethering. Wähle den passenden PC-Adapter."/>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="Reload" Content="Aktualisieren" Margin="8,0,0,0" Click="Refresh" ToolTip="Private IPv4-Adressen neu laden, etwa nach Anschluss eines USB-Kabels."/>
+       <ComboBox x:Name="Adapter" AutomationProperties.Name="Netzwerkadapter" ToolTip="Der Empfang wird nur auf der gewählten privaten PC-Adresse geöffnet."/>
+      </DockPanel>
+      <Button x:Name="Invite" Click="Start" Background="#61E3CE" Foreground="#0C2426" Margin="0,12,0,0" Padding="15,8" Content="Kopplung starten" ToolTip="Drei Minuten lang auf ein Gerät warten. Der Code gilt für eine Verbindung."/>
+     </StackPanel>
+    </Border>
+    <Border Background="#192130" Padding="16,14" CornerRadius="9">
+     <StackPanel>
+      <TextBlock Style="{StaticResource Topic}" Text="2   Werte in StudioCam eingeben" Margin="0,0,0,6"/>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="114"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+       <TextBlock VerticalAlignment="Center" Text="PC-Adresse"/><TextBlock x:Name="Host" Grid.Column="1" Style="{StaticResource Value}" Text="–"/>
+       <TextBlock VerticalAlignment="Center" Text="Prüfwert" Grid.Row="1"/><TextBlock x:Name="Pin" Grid.Row="1" Grid.Column="1" Style="{StaticResource Value}" Text="–"/>
+       <TextBlock VerticalAlignment="Center" Text="Code" Grid.Row="2"/><TextBlock x:Name="Code" Grid.Row="2" Grid.Column="1" Style="{StaticResource Value}" Text="–"/>
+      </Grid>
+      <TextBlock Text="Werte vertraulich behandeln. Auf dem Handy „Verbinden und Kamera freigeben“ antippen. Der PC fordert erst zur Vorschau oder Aufnahme Bilder an." Margin="0,7,0,0" FontSize="13"/>
+     </StackPanel>
+    </Border>
+   </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

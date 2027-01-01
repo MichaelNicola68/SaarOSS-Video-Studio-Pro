@@ -1,0 +1,78 @@
+<Window x:Class="Studio.SpeechDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Automatische Untertitel" Icon="Studio.ico" Background="#101520" Foreground="#F3F7FF" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="940" Height="685" MinWidth="744" MinHeight="525" UseLayoutRounding="True" PreviewKeyDown="Keyed" Closing="ClosingDialog">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="Foreground" Value="#BBC9DD"/><Setter Property="TextWrapping" Value="Wrap"/></Style>
+  <Style x:Key="Topic" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Foreground" Value="#F1F6FF"/><Setter Property="FontSize" Value="16"/></Style>
+ </Window.Resources>
+ <Grid Margin="24,18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,15">
+   <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+    <TextBlock Text="●   Lokal auf diesem PC" Foreground="#6AEAD5" HorizontalAlignment="Right"/>
+    <TextBlock x:Name="Model" FontSize="12" Margin="0,4,0,0" HorizontalAlignment="Right"/>
+   </StackPanel>
+   <StackPanel>
+    <TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" FontSize="11" Foreground="#65E5D2" FontWeight="SemiBold"/>
+    <TextBlock Text="Automatische Untertitel" FontWeight="SemiBold" Foreground="#F3F7FF" FontSize="25"/>
+   </StackPanel>
+  </DockPanel>
+  <Border Grid.Row="1" Padding="16,12" Background="#1B2332" CornerRadius="9">
+   <StackPanel>
+    <Grid x:Name="Setup">
+     <Grid.ColumnDefinitions><ColumnDefinition Width="1.55*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <StackPanel Margin="0,0,14,0">
+      <TextBlock Text="Bereich" Margin="1,0,0,6"/>
+      <ComboBox x:Name="Scope" SelectionChanged="Changed" ToolTip="Ausgewählten Clip oder alle V1-Clips mit Originalton untersuchen. Übergänge werden zeitlich aufgeteilt." AutomationProperties.Name="Bereich"/>
+     </StackPanel>
+     <StackPanel Grid.Column="1" Margin="0,0,14,0">
+      <TextBlock Text="Gesprochene Sprache" Margin="1,0,0,6"/>
+      <ComboBox x:Name="Lang" SelectionChanged="Changed" ToolTip="Bei deutschen Aufnahmen Deutsch wählen. Automatisch bestimmt die Sprache je Abschnitt und übersetzt nichts." AutomationProperties.Name="Gesprochene Sprache"/>
+     </StackPanel>
+     <Button x:Name="Start" Grid.Column="2" Content="Sprache erkennen" Padding="18,8" VerticalAlignment="Bottom" Click="Analyze" ToolTip="Startet die Analyse auf diesem PC. Das Projekt bleibt bis zur Übernahme unverändert."/>
+    </Grid>
+    <TextBlock x:Name="Info" FontSize="12" Margin="0,10,0,0" Text="Erste Originaltonspur von V1, auch bei getrenntem oder stummem Ton. Zusatzspuren bleiben außen vor."/>
+   </StackPanel>
+  </Border>
+  <DockPanel Grid.Row="2" Margin="0,17,0,10">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" x:Name="Selection">
+    <Button Content="Alle" Click="Pick" Tag="1" ToolTip="Alle neuen Untertitel für die Übernahme markieren." Padding="13,5"/>
+    <Button Content="Keine" Click="Pick" Tag="0" ToolTip="Alle Häkchen entfernen. Die Vorschläge bleiben sichtbar." Padding="13,5"/>
+   </StackPanel>
+   <TextBlock Style="{StaticResource Topic}" Text="Vorschläge prüfen" VerticalAlignment="Center"/>
+   <TextBlock Text="Text zum Korrigieren anklicken" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="6,0,12,0" FontSize="12"/>
+  </DockPanel>
+  <Border Grid.Row="3" Background="#171F2E" CornerRadius="9" Padding="10">
+   <Grid>
+    <ListBox x:Name="Rows" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled" VirtualizingPanel.VirtualizationMode="Recycling" AutomationProperties.Name="Untertitelvorschläge">
+     <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border Padding="4,7" BorderThickness="0,0,0,1" BorderBrush="#293348"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+     <ListBox.ItemTemplate><DataTemplate>
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="125"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <CheckBox VerticalAlignment="Center" IsChecked="{Binding Keep,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" ToolTip="Nur markierte Texte werden ins Projekt übernommen." ToolTipService.ShowDuration="15000" AutomationProperties.Name="Untertitel übernehmen"/>
+       <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock Text="{Binding From}" FontFamily="Consolas" Foreground="#6AEAD5"/>
+        <TextBlock Text="{Binding To}" Foreground="#C3CEE1" FontFamily="Consolas" FontSize="12" Margin="0,3,0,0"/>
+       </StackPanel>
+       <TextBox Grid.Column="2" Text="{Binding Words,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" MaxLength="1000" MinHeight="45" TextWrapping="Wrap" Padding="10,6" ToolTip="Text direkt korrigieren. Nach der Übernahme kannst du in der Untertitelansicht auch die Zeiten ändern." AutomationProperties.Name="Text korrigieren"/>
+      </Grid>
+     </DataTemplate></ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel x:Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="530">
+     <TextBlock Text="▂ ▅ ▇ ▃ ▆ ▂ ▅ ▃" HorizontalAlignment="Center" FontSize="22" Foreground="#61DFC8"/>
+     <TextBlock x:Name="Message" TextAlignment="Center" Style="{StaticResource Topic}" Margin="0,12,0,5" Text="Bereit für deine Aufnahme"/>
+     <TextBlock x:Name="Hint" Text="Wähle oben den Bereich und starte die Erkennung. Hier kannst du anschließend jeden Vorschlag bearbeiten oder abwählen." TextAlignment="Center"/>
+     <ProgressBar x:Name="Bar" Height="4" Margin="20,14,20,0" Foreground="#66E2CE" Background="#303B53" BorderThickness="0" Visibility="Collapsed"/>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <TextBlock Grid.Row="4" x:Name="Status" Margin="1,10,0,15" Foreground="#B6C5DE" FontSize="13"/>
+  <DockPanel Grid.Row="5">
+   <Button x:Name="Apply" DockPanel.Dock="Right" Click="Accept" Content="Übernehmen" ToolTip="Ausgewählte Untertitel ergänzen. Strg+Z macht die gesamte Übernahme rückgängig." Padding="19,9"/>
+   <Button x:Name="CancelBtn" DockPanel.Dock="Right" Click="Cancel" Content="Schließen" ToolTip="Erkennung abbrechen oder die Vorschau ohne Übernahme schließen." Padding="16,9"/>
+   <StackPanel VerticalAlignment="Center">
+    <TextBlock x:Name="Count" FontWeight="SemiBold" Foreground="#E8EFFD" FontSize="15"/>
+    <TextBlock FontSize="12" Margin="0,3,0,0" Text="Bestehende Untertitel bleiben erhalten.   ·   Strg+Z zum Rückgängigmachen"/>
+   </StackPanel>
+  </DockPanel>
+ </Grid>
+</Window>

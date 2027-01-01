@@ -1,0 +1,42 @@
+<Window x:Class="Studio.TrackDesk26" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Spurzentrale" Icon="Studio.ico" Background="#0E131E" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="1060" Height="750" MinWidth="920" MinHeight="480">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#BACBE1"/></Style>
+  <Style x:Key="panel" TargetType="Border"><Setter Property="Background" Value="#192231"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="18"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+  <Style x:Key="head" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="#EFF6FF"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="17"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+ </Window.Resources>
+  <DockPanel Margin="22">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+   <TextBlock x:Name="Count" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#72E4D0"/>
+   <StackPanel><TextBlock Text="SAAROSS    /    PROFI-SCHNITT" Foreground="#72E4D0" FontSize="11" FontWeight="SemiBold"/>
+    <TextBlock Text="Spurzentrale" FontWeight="SemiBold" Foreground="White" FontSize="26" Margin="0,2,0,0"/></StackPanel>
+  </DockPanel>
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+   <Button x:Name="Apply" Content="Übernehmen" DockPanel.Dock="Right" Click="Accept" ToolTip="Änderungen in einem Schritt übernehmen. Strg + Z macht sie rückgängig." Padding="17,9"/>
+   <Button IsCancel="True" Content="Abbrechen" DockPanel.Dock="Right" Margin="0,0,9,0" Padding="15,9" Click="Dismiss" ToolTip="Alle Änderungen in diesem Fenster verwerfen."/>
+   <TextBlock x:Name="Info" Text="Entwurf   ·   Dein Projekt bleibt bis zur Übernahme unverändert." VerticalAlignment="Center" Margin="0,0,12,0"/>
+  </DockPanel>
+  <TextBlock DockPanel.Dock="Bottom" Margin="0,9,0,4" Text="Ziehe einen Clip in der Zeitleiste waagerecht, um die Zeit zu ändern. Ziehe ihn senkrecht auf eine andere Zusatzspur, um die Inhalte zu tauschen. V1 und A1 bleiben gekoppelt." FontSize="13"/>
+  <Border DockPanel.Dock="Top" Style="{StaticResource panel}" Padding="12">
+   <WrapPanel>
+    <Button Content="Alle Zusatzspuren" Tag="all" Click="Command26" ToolTip="Alle Zusatzspuren für die gemeinsame Bearbeitung auswählen."/>
+    <Button Content="Keine" Tag="none" Click="Command26" ToolTip="Markierung entfernen."/>
+    <Button Content="Gruppieren" Tag="link" Click="Command26" ToolTip="Markierte Zusatzspuren dauerhaft verbinden. Bestehende Gruppen werden vollständig einbezogen."/>
+    <Button Content="Gruppe lösen" Tag="free" Click="Command26" ToolTip="Die Gruppierung aller markierten Spuren lösen."/>
+    <Button Content="Lücken schließen" Tag="pack" Click="Command26" ToolTip="Leere Zeit zwischen markierten Zusatzspuren entfernen. Abstände innerhalb einer Gruppe und Überlappungen bleiben erhalten."/>
+    <Button x:Name="Go" Content="Zur gelben Linie" Tag="move" Click="Command26" ToolTip="Den Beginn der Auswahl an die gelbe Linie schieben. Abstände bleiben erhalten."/>
+    <Button Content="Zurücksetzen" Tag="reset" Click="Command26" ToolTip="Den gesamten Entwurf zurücksetzen."/>
+   </WrapPanel>
+  </Border>
+  <DockPanel DockPanel.Dock="Top" Margin="12,3,28,8">
+   <TextBlock Width="48" Text="Wahl"/><TextBlock Width="92" Text="Spur"/>
+   <TextBlock DockPanel.Dock="Right" Width="155" Text="Höhe"/>
+   <TextBlock DockPanel.Dock="Right" Width="85" Text="Stumm"/>
+   <TextBlock DockPanel.Dock="Right" Width="88" Text="Sichtbar"/>
+   <TextBlock DockPanel.Dock="Right" Width="88" Text="Gesperrt"/>
+   <TextBlock DockPanel.Dock="Right" Width="145" Text="Start  /  Dauer"/>
+   <TextBlock Text="Inhalt"/>
+  </DockPanel>
+  <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Visible" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Rows"/></ScrollViewer>
+ </DockPanel>
+</Window>

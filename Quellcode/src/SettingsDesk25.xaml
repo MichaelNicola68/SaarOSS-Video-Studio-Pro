@@ -1,0 +1,77 @@
+<Window x:Class="Studio.SettingsDesk25" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   Einstellungen" Icon="Studio.ico" Background="#0E131E" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="870" Height="754" MinWidth="690" MinHeight="480">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#BACBE1"/></Style>
+  <Style x:Key="panel" TargetType="Border"><Setter Property="Background" Value="#192231"/><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="18"/><Setter Property="Margin" Value="0,0,0,12"/></Style>
+  <Style x:Key="head" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="#EFF6FF"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="17"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+ </Window.Resources>
+ <DockPanel Margin="21">
+  <StackPanel DockPanel.Dock="Top">
+   <TextBlock Text="SAAROSS    /    VIDEO STUDIO PRO" Foreground="#72E4D0" FontSize="11" FontWeight="SemiBold"/>
+   <TextBlock Text="Einstellungen" FontWeight="SemiBold" Foreground="White" FontSize="26" Margin="0,2,0,14"/>
+   <WrapPanel Margin="0,0,0,14">
+    <Button x:Name="Locations" Content="Speicherorte" Click="Page" ToolTip="Standardordner und freien Speicherplatz prüfen." Padding="16,8"/>
+    <Button x:Name="SystemPage" Content="Leistung und Sicherung" Click="Page" ToolTip="Decodierung, Sicherungen und Warnschwelle festlegen." Padding="16,8" Margin="8,0"/>
+    <Button x:Name="Keys" Content="Tasten und Replay" Click="Page" ToolTip="Tasten für den Schnitt und für Instant Replay anpassen." Padding="16,8"/>
+   </WrapPanel>
+  </StackPanel>
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+   <Button x:Name="Apply" Content="Speichern" DockPanel.Dock="Right" Click="Accept" ToolTip="Die gewählten Standardwerte lokal speichern." Padding="19,9" Margin="8,0,0,0"/>
+   <Button Content="Abbrechen" IsCancel="True" DockPanel.Dock="Right" Padding="14,9" ToolTip="Alle noch nicht gespeicherten Werte verwerfen."/>
+   <TextBlock x:Name="Info" Text="Die Einstellungen gelten für dein Windows-Konto." Margin="0,0,12,0" VerticalAlignment="Center"/>
+  </DockPanel>
+  <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+   <Grid>
+    <StackPanel x:Name="Paths">
+     <Border Style="{StaticResource panel}">
+      <StackPanel>
+       <TextBlock Text="Standardordner" Style="{StaticResource head}"/>
+       <TextBlock Text="Ordner für neue Dateien auswählen. Bestehende Dateien bleiben an ihrem bisherigen Ort." Margin="0,0,0,9"/>
+       <StackPanel x:Name="Rows"/>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource panel}">
+      <StackPanel><TextBlock Text="Freier Speicher" Style="{StaticResource head}"/>
+       <StackPanel x:Name="Drives"/>
+       <TextBlock Text="Der neue Cache-Ordner gilt ab dem nächsten Start für temporäre Studio-Dateien und Proxys. Persönliche Einstellungen und die Wiederherstellung bleiben im Windows-Benutzerprofil." FontSize="13" Margin="0,9,0,0"/>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+    <StackPanel x:Name="Performance" Visibility="Collapsed">
+     <Border Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Text="Clipvorschau und Gaming-Assistent 2.0" Style="{StaticResource head}"/>
+      <ComboBox x:Name="Decoder" ToolTip="Bei fehlerhaften Vorschaubildern kannst du den Standarddecoder ausprobieren."/>
+      <TextBlock Text="Das Studio nutzt den Standarddecoder nur, wenn er verfügbar ist. Unter Studio + → Hardware-Manager findest du Profile und den Leistungstest." Margin="0,9,0,0"/>
+     </StackPanel></Border>
+     <Border Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Text="Automatische Projektsicherung" Style="{StaticResource head}"/>
+      <ComboBox x:Name="History" ToolTip="Mindestabstand zwischen den Projektständen im Versionsverlauf."/>
+      <TextBlock Text="Nach Änderungen bleiben bis zu 20 Projektstände im Versionsverlauf. Die schnelle Sitzungswiederherstellung bleibt aktiv. Deine Originalvideos musst du separat sichern." Margin="0,9,0,0"/>
+     </StackPanel></Border>
+     <Border Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Text="Speicherwarnung" Style="{StaticResource head}"/>
+      <ComboBox x:Name="Warn" ToolTip="Bei knappem Platz erscheint beim Programmstart ein Hinweis."/>
+      <TextBlock Text="Der Replay-Puffer prüft den Platz zusätzlich vor der Aufnahme und im laufenden Betrieb." Margin="0,9,0,0"/>
+     </StackPanel></Border>
+    </StackPanel>
+    <StackPanel x:Name="ControlsPage" Visibility="Collapsed">
+     <Border Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Text="Instant Replay" Style="{StaticResource head}"/>
+      <TextBlock Text="Die globalen Tasten gelten nur bei aktivem Puffer. Strg und Umschalt gedrückt halten und die jeweilige Funktionstaste drücken." Margin="0,0,0,14"/>
+      <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel><TextBlock Text="Replay sichern" Margin="0,0,0,6"/><ComboBox x:Name="SaveKey" ToolTip="Die letzten Sekunden als MP4 sichern."/></StackPanel>
+       <StackPanel Grid.Column="2"><TextBlock Text="Puffer stoppen" Margin="0,0,0,6"/><ComboBox x:Name="StopKey" ToolTip="Aufnahme und temporären Puffer beenden."/></StackPanel>
+      </Grid>
+      <CheckBox x:Name="Beep" Content="Nach erfolgreichem Sichern einen Windows-Hinweiston abspielen" Margin="0,16,0,8" ToolTip="Der Ton kann bei aktivem Systemton im nächsten Replay hörbar sein."/>
+      <TextBlock Text="Dauer, Qualität und Tonquellen wählst du unter Studio + → Instant Replay."/>
+     </StackPanel></Border>
+     <Border Style="{StaticResource panel}"><StackPanel>
+      <TextBlock Style="{StaticResource head}" Text="Schnitt und Wiedergabe"/>
+      <Button Content="Tastenbelegung anpassen …" HorizontalAlignment="Left" Click="EditKeys" ToolTip="Öffnet den vorhandenen Tasteneditor. Änderungen werden dort separat gespeichert."/>
+      <TextBlock Text="Der Tasteneditor speichert seine Änderungen separat." Margin="0,10,0,0"/>
+     </StackPanel></Border>
+    </StackPanel>
+   </Grid>
+  </ScrollViewer>
+ </DockPanel>
+</Window>

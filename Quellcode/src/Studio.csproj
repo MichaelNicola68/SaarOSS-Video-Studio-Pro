@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>WinExe</OutputType>
+  <TargetFramework>net10.0-windows</TargetFramework>
+  <UseWPF>true</UseWPF><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
+  <AssemblyName>SaarOSS-Video-Studio</AssemblyName>
+  <Company>SaarOSS.de - Michael Nicola</Company><Version>1.0.0-rc.4.community.1</Version>
+  <ApplicationIcon>Studio.ico</ApplicationIcon>
+  <DebugType>none</DebugType><PathMap>$(MSBuildProjectDirectory)=/_/studio</PathMap>
+  <PlatformTarget>x64</PlatformTarget>
+ </PropertyGroup>
+<ItemGroup><EmbeddedResource Include="WhisperHashes.txt" LogicalName="Studio.WhisperHashes"/><Resource Include="Studio.ico"/><Resource Include="Logo.png"/><Resource Include="Symbol.png"/><Reference Include="NAudio.Core"><HintPath>../lib/NAudio.Core.dll</HintPath></Reference><Reference Include="NAudio.Wasapi"><HintPath>../lib/NAudio.Wasapi.dll</HintPath></Reference><Reference Include="NAudio.WinMM"><HintPath>../lib/NAudio.WinMM.dll</HintPath></Reference></ItemGroup><ItemGroup><Content Include="../Rust/SaarOSS.Analysis.dll" Link="SaarOSS.Analysis.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/></ItemGroup>
+</Project>

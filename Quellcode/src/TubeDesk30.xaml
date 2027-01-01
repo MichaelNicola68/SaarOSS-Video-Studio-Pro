@@ -1,0 +1,112 @@
+<Window x:Class="Studio.TubeDesk30" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="SaarOSS Video Studio Pro   ·   YouTube-Studio" Icon="Studio.ico" Background="#0E131E" Foreground="#F1F6FC" FontFamily="Segoe UI" FontSize="14" WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Width="1360" Height="864" MinWidth="940" MinHeight="585" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Foreground" Value="#C0CDE0"/></Style>
+  <Style x:Key="head" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="FontSize" Value="17"/><Setter Property="Foreground" Value="#F3F6FF"/></Style>
+  <Style x:Key="card" TargetType="Border"><Setter Property="CornerRadius" Value="9"/><Setter Property="Padding" Value="15"/><Setter Property="Background" Value="#192130"/></Style>
+  <Style x:Key="label" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Margin" Value="0,12,0,6"/><Setter Property="FontSize" Value="13"/></Style>
+  <Style TargetType="TextBox"><Setter Property="Foreground" Value="#FFFFFF"/><Setter Property="Background" Value="#0F1622"/><Setter Property="BorderBrush" Value="#3A465A"/><Setter Property="Padding" Value="8,6"/><Setter Property="CaretBrush" Value="White"/></Style>
+ </Window.Resources>
+ <Grid Margin="18">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,14">
+   <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center"><TextBlock Text="●   Lokal auf diesem PC" Foreground="#6AECD3" HorizontalAlignment="Right"/><TextBlock x:Name="Info" HorizontalAlignment="Right" Margin="0,4,0,0"/></StackPanel>
+   <StackPanel><TextBlock Text="SAAROSS     /     VIDEO STUDIO PRO" Foreground="#74E5D2" FontWeight="SemiBold" FontSize="11"/>
+    <TextBlock Text="YouTube-Studio" Style="{StaticResource head}" FontSize="25"/></StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="1">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="2*" MinWidth="374"/><ColumnDefinition Width="12"/><ColumnDefinition Width="3*"/></Grid.ColumnDefinitions>
+   <Border Style="{StaticResource card}"><DockPanel>
+    <UniformGrid DockPanel.Dock="Top" Rows="1" Margin="-3,0,-3,14">
+     <Button x:Name="A" Content="Titelbild" Padding="4,8" ToolTip="Bild aus einem Clip wählen und gestalten."/>
+     <Button x:Name="B" Content="Texte" Padding="4,8" ToolTip="Videotitel, Beschreibung und Kapitel vorbereiten."/>
+     <Button x:Name="C" Content="Shorts" Padding="4,8" ToolTip="Highlights suchen und einen eigenen 9:16-Schnitt erstellen."/>
+     <Button x:Name="D" Content="Ausgabe" Padding="4,8" ToolTip="Intro, Outro und Ausgabeprofil für einen neuen Projektentwurf wählen."/>
+    </UniformGrid>
+    <ScrollViewer x:Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <Grid Margin="0,0,9,0">
+      <StackPanel x:Name="Design">
+       <TextBlock Text="Titelbild gestalten" Style="{StaticResource head}"/>
+       <TextBlock Text="Bild von V1 wählen" Style="{StaticResource label}"/>
+       <DockPanel><Button DockPanel.Dock="Right" x:Name="Here" Content="Zeitzeiger" ToolTip="Auf das Bild an der gelben Linie zurückspringen."/><TextBlock x:Name="Moment" Foreground="#74E5D2" VerticalAlignment="Center"/></DockPanel>
+       <Slider x:Name="Position" Margin="0,6" ToolTip="Durch das Video fahren. Das Studio lädt ein Standbild der Hauptspur."/>
+       <TextBlock Text="Kanal" Style="{StaticResource label}"/>
+       <TextBox x:Name="Channel" MaxLength="55" Text="Saarland-Gamer.de"/>
+       <TextBlock Text="Text auf dem Bild" Style="{StaticResource label}"/>
+       <TextBox x:Name="Headline" MaxLength="78"/>
+       <TextBlock Text="Layout" Style="{StaticResource label}"/><ComboBox x:Name="Layout"/>
+       <TextBlock Text="Akzentfarbe" Style="{StaticResource label}"/><UniformGrid x:Name="Swatches" Rows="1" Height="33" Margin="-3,0"/>
+       <DockPanel Margin="0,16,0,3"><Button DockPanel.Dock="Right" x:Name="Center" Content="Zurücksetzen" Padding="9,4" ToolTip="Zoom und Position des Bildes zurücksetzen."/><TextBlock x:Name="ScaleInfo" VerticalAlignment="Center"/></DockPanel>
+       <Slider x:Name="Zoom" Minimum="1" Maximum="3" Value="1" ToolTip="Den Bildausschnitt bis auf das Dreifache vergrößern."/>
+       <TextBlock Margin="0,10,0,0" FontSize="13" Text="Ziehe das Bild mit der Maus oder zoome mit dem Mausrad. Die Änderung gilt nur für das Titelbild."/>
+      </StackPanel>
+      <StackPanel x:Name="Words" Visibility="Collapsed">
+       <TextBlock Text="Videotext und Kapitel" Style="{StaticResource head}"/>
+       <TextBlock Text="Thema für die Vorlage" Style="{StaticResource label}"/><TextBox x:Name="Topic" MaxLength="66"/>
+       <DockPanel Margin="0,8,0,0"><Button x:Name="UseText" DockPanel.Dock="Right" Content="Einsetzen" ToolTip="Videotitel und Beschreibung durch die gewählte Vorlage ersetzen. Kapitel bleiben erhalten."/><ComboBox x:Name="Theme"/></DockPanel>
+       <TextBlock x:Name="TitleCount" Style="{StaticResource label}"/><TextBox x:Name="VideoTitle" MaxLength="100"/>
+       <TextBlock x:Name="BodyCount" Style="{StaticResource label}"/><TextBox x:Name="BodyText" MaxLength="5000" TextWrapping="Wrap" AcceptsReturn="True" Height="124" VerticalScrollBarVisibility="Auto"/>
+       <DockPanel Margin="0,13,0,6"><Button x:Name="Suggest" Content="Neu vorschlagen" DockPanel.Dock="Right" Padding="9,5" ToolTip="Kapitel aus Marken und Schnitten bilden. Falls nötig werden Zeitabschnitte ergänzt."/><TextBlock Text="Kapitel" VerticalAlignment="Center"/></DockPanel>
+       <TextBox x:Name="Chapters" AcceptsReturn="True" MaxLength="5000" Height="102" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap"/>
+       <TextBlock x:Name="Check" FontSize="13" Margin="0,7,0,0"/>
+       <Button x:Name="Copy" Content="Beschreibung mit Kapiteln kopieren" Margin="0,12,0,0" ToolTip="Nur den angezeigten Text in die Zwischenablage kopieren."/>
+      </StackPanel>
+      <StackPanel x:Name="Shorts" Visibility="Collapsed">
+       <TextBlock Text="Short aus Highlights" Style="{StaticResource head}"/>
+       <TextBlock Margin="0,6,0,10" Text="Suche nach Bewegung oder wähle eigene Szenen. Die stärksten Treffer haben bis zum Zeitlimit Vorrang. Im Short laufen sie in zeitlicher Reihenfolge." FontSize="13"/>
+       <DockPanel><Button x:Name="Scan" DockPanel.Dock="Right" Content="Highlights suchen" Background="#214541" Foreground="#81F9DF" ToolTip="V1 lokal auf Bewegung prüfen. Erneut klicken zum Abbrechen."/><ComboBox x:Name="Game"/></DockPanel>
+       <ProgressBar x:Name="Bar" Height="6" Margin="0,8,0,4" Maximum="1" Foreground="#69E4CA" Background="#34465B" BorderThickness="0"/>
+       <TextBlock x:Name="Report" FontSize="12"/>
+       <TextBlock Text="Eigene Szene ab aktueller Bildposition" Style="{StaticResource label}"/>
+       <DockPanel><Button x:Name="Add" DockPanel.Dock="Right" Content="+ Szene" ToolTip="Ab dieser Position bis zum Ende des Clips oder zur gewählten Länge hinzufügen."/><ComboBox x:Name="Span" Width="85" DockPanel.Dock="Right"/><Slider x:Name="Start" VerticalAlignment="Center" ToolTip="Beginn einer eigenen Szene wählen."/></DockPanel>
+       <DockPanel Margin="0,10,0,6"><Button DockPanel.Dock="Right" x:Name="None" Content="Keine" Padding="7,4"/><Button DockPanel.Dock="Right" x:Name="All" Content="Alle" Padding="7,4"/><TextBlock x:Name="Picked" VerticalAlignment="Center" Foreground="#83E6D0"/></DockPanel>
+       <ScrollViewer Height="136" Background="#101722" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="Hits" Margin="6"/></ScrollViewer>
+       <TextBlock Text="Maximale Länge und Übergang" Style="{StaticResource label}"/>
+       <DockPanel><ComboBox x:Name="Limit" DockPanel.Dock="Left" Width="107" Margin="0,0,8,0"/><ComboBox x:Name="Transition"/></DockPanel>
+       <TextBlock Text="Hochformat  ·  1080 × 1920" Style="{StaticResource label}"/><ComboBox x:Name="Reframe" ToolTip="Einpassen zeigt das vorhandene Bild. Bewegung folgen verwendet die lokale Analyse. Mit eigenem Ausschnitt verschiebst du den sichtbaren Bereich für alle Szenen."/>
+       <DockPanel x:Name="OffsetRow" Margin="0,6,0,0" Visibility="Collapsed">
+        <TextBlock Text="Links" VerticalAlignment="Center"/><TextBlock Text="Rechts" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+        <Slider x:Name="Offset" Margin="9,0" Minimum="0" Maximum="1000" Value="500" ToolTip="Horizontalen Ausschnitt aller geeigneten Szenen verschieben. Die Mitte entspricht 50 Prozent."/>
+       </DockPanel>
+       <TextBlock FontSize="12" Margin="0,9,0,0" Text="Übernimmt V1 mit Clipton und verknüpftem Ton. Freie Zusatzspuren und Untertitel bleiben im Original. Intro und Outro wählst du unter Ausgabe."/>
+      </StackPanel>
+      <StackPanel x:Name="Output" Visibility="Collapsed">
+       <TextBlock Text="Entwurf vorbereiten" Style="{StaticResource head}"/>
+       <TextBlock Text="Querformat für das ganze Video" Style="{StaticResource label}"/><ComboBox x:Name="Profile"/>
+       <TextBlock Text="Qualität für Video und Short" Style="{StaticResource label}"/><ComboBox x:Name="Quality"/>
+       <TextBlock x:Name="QualityInfo" FontSize="13" Margin="0,7,0,0"/>
+       <CheckBox x:Name="CropWide" Content="Überbreite Clips mittig auf 16:9 zuschneiden" ToolTip="Nur für breite Clips ohne eigenen Ausschnitt, Verpixelung oder Kamerapfad. Seitliche Inhalte können entfallen."/>
+       <TextBlock Text="Gaming-Intro" Style="{StaticResource label}"/><ComboBox x:Name="Intro"/>
+       <TextBlock Text="Text im Intro" Style="{StaticResource label}"/><TextBox x:Name="FirstText" MaxLength="78"/>
+       <TextBlock Text="Outro" Style="{StaticResource label}"/><ComboBox x:Name="Outro"/>
+       <TextBlock Text="Text im Outro" Style="{StaticResource label}"/><TextBox x:Name="EndText" Text="Danke fürs Zuschauen!" MaxLength="78"/>
+       <TextBlock Margin="0,12,0,0" FontSize="13" Text="Intro und Outro liegen als animierte Textspuren über den ersten und letzten Sekunden. Du kannst sie im Titelstudio weiter bearbeiten. Für einen Short wechselst du danach zu „Shorts“."/>
+      </StackPanel>
+     </Grid>
+    </ScrollViewer>
+   </DockPanel></Border>
+   <Border Style="{StaticResource card}" Grid.Column="2">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <DockPanel><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><Button x:Name="Desktop" Content="Desktop"/><Button x:Name="Phone" Content="Smartphone"/></StackPanel><TextBlock x:Name="Caption" Style="{StaticResource head}" VerticalAlignment="Center"/></DockPanel>
+     <Grid Grid.Row="1" Margin="0,12">
+      <Border x:Name="Device" Background="#0B101B" CornerRadius="12" Padding="12">
+       <Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Image x:Name="Picture" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <StackPanel Grid.Row="1" Margin="4,10,4,5"><TextBlock x:Name="PreviewTitle" Style="{StaticResource head}" TextTrimming="CharacterEllipsis" MaxHeight="51"/><TextBlock x:Name="PreviewSub" Margin="0,4,0,0" FontSize="13"/></StackPanel>
+       </Grid>
+      </Border>
+      <TextBlock x:Name="Busy" HorizontalAlignment="Center" VerticalAlignment="Center" Background="#EE101928" Foreground="#89F3E0" Padding="12"/>
+     </Grid>
+     <StackPanel Grid.Row="2"><TextBlock x:Name="Hint" FontSize="13" Margin="0,0,0,10"/><Button x:Name="Save" Content="Titelbild und Texte speichern …" Background="#214541" Foreground="#86F7DE" Margin="0" ToolTip="Speichert JPG, Titel und Beschreibung mit Kapiteln in einem neuen lokalen Unterordner. Kein Upload."/></StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="0,13,0,0">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button IsCancel="True" Content="Schließen" ToolTip="Ohne neuen Projektreiter schließen. Speichere Titelbild und Texte vorher bei Bedarf lokal."/>
+    <Button x:Name="Apply" Content="Video als Kopie öffnen" ToolTip="Erstellt einen neuen Projektreiter. Dort kannst du das Ergebnis prüfen und als MP4 exportieren."/>
+   </StackPanel>
+   <TextBlock x:Name="Status" VerticalAlignment="Center" Foreground="#99E6D9" TextTrimming="CharacterEllipsis" MaxHeight="44" Margin="0,0,12,0"/>
+  </DockPanel>
+ </Grid>
+</Window>
